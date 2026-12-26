@@ -56,7 +56,7 @@ const SITE = {
       make: ['A ball that bounces the way a real one does', 'A box of balls that collide with each other', 'Planets that stay in orbit, or fly off if you get it wrong'],
       meet: ['Position, velocity and acceleration', 'Breaking motion into small steps', 'How to tell whether a simulation can be trusted'],
       read: [] },
-    { id: 'graphics', img: 'threed.svg', title: 'The Math Behind 3D and AI', level: 'Intermediate and up', line: 'The same math drives video games, animated films and artificial intelligence. Learn it by making a cube turn.',
+    { id: 'graphics', img: 'threed.svg', title: 'The Math Behind 3D and AI', level: 'Intermediate and up', line: 'The same math drives video games, animated films and artificial intelligence. Build it up yourself, from first principles.',
       about: `There’s a corner of school math that many people find abstract and boring, right up until they need it to move something on a screen. Then it’s useful, interesting, and a lot easier to understand.
 
 You start with a cube. To turn it, you have to work out where every corner goes, and the math that does that is the math behind computer graphics. It’s also at the heart of artificial intelligence, which runs on the same kind of calculation at an enormous scale.
