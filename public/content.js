@@ -82,7 +82,7 @@ This one is for students who have already written some programs of their own. If
     title: 'What do you do when you don’t know what to do?',
     intro: 'School is good at teaching what to know and how to do things. But what do you do when both run out? That is where creativity, persistence and judgment come from, and it’s what you’ll practice here.',
     ideas: [
-      { img: 'ally.svg', title: 'You get an ally, not a judge', text: 'It is hard to take risks in front of someone who is grading you. You won’t get grades. You will learn to do difficult things.' },
+      { img: 'ally.svg', title: 'You get an ally, not a judge', text: 'It is hard to take risks in front of someone who is grading you. You won’t get grades, but you will learn to do difficult things.' },
       { img: 'process.svg', title: 'The process matters more than the product', text: 'Coaches watch, give feedback and watch again. We work the same way, and you keep a journal of drafts, wrong turns and fixes. That record shows what you learned.' },
       { img: 'maths.svg', title: 'Real questions come without an answer key', text: 'You will make guesses, test them and sometimes be wrong. Slow, careful thinking and second tries count for more here than quick right answers.', read: 'maths' },
       { img: 'joint.svg', title: 'You learn by making things', text: 'Every course ends in something you built and can show to people. If you don’t care about the thing you are making, we change the thing.' },
