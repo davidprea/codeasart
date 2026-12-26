@@ -94,7 +94,7 @@ This one is for students who have already written some programs of their own. If
       title: 'Learning with other people',
       items: [
         { title: 'Learning with peers', text: 'Peers are critical for learning. In a group, you help each other solve problems, without needing a teacher.', groups: true },
-        { title: 'Showing your work to an audience', text: 'Public performance matters in learning, an idea that owes a lot to <a href="https://hthgse.edu/podcasts/s03e22-ron-berger-on-presentations-of-learning/">Ron Berger</a>. You’ll present what you’re working on to other learners. Later, there will be a showcase of student projects, each introduced and explained by its author, with no real names.', planned: true },
+        { title: 'Showing your work to an audience', text: '<a href="https://hthgse.edu/podcasts/s03e22-ron-berger-on-presentations-of-learning/">Public performance matters in learning.</a> You’ll present what you’re working on to other learners. Later, there will be a showcase of student projects, each introduced and explained by its author, with no real names.', planned: true },
       ],
     },
   },
