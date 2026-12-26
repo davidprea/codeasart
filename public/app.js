@@ -115,13 +115,14 @@ function mandel() {
 
 /* ---------- router ---------- */
 let sizer = null, first = true;
+const homeTitle = document.title; // set in index.html, for search engines
 const links = [['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['about', 'About']];
 function go() {
   sizer?.disconnect(); sizer = null;
   const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
   $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
   for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
-  const name = p.title || links.find(l => l[0] === at)?.[1]; document.title = name ? `${name} | ${SITE.name}` : `${SITE.name}: ${SITE.what.toLowerCase()}`;
+  const name = p.title || links.find(l => l[0] === at)?.[1]; document.title = name ? `${name} | ${SITE.name}` : homeTitle;
   p.run?.(); if (h === 'fit') { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
 }
 $$('.brand').forEach(b => b.innerHTML = `${SITE.name}<small>${SITE.tagline}</small>`);

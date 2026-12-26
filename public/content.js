@@ -3,11 +3,11 @@ const SITE = {
   name: 'Code as Art',
   tagline: 'Seeing in Patterns, Thinking in Code',
   email: 'hello@codeasart.com',
-  what: 'Personal and small-group online mentoring in coding and math', // shown on course pages and in the footer
+  what: 'Personal and small-group mentoring in coding and math', // shown on course pages and in the footer
 
   hero: {
     title: 'Don’t just follow instructions. Write them.',
-    sub: 'Personal and small-group online mentoring in coding and math.',
+    sub: 'Personal and small-group mentoring in coding and math. And life.',
     text: 'Each set of lessons is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
   },
 
@@ -15,7 +15,7 @@ const SITE = {
   teacher: {
     title: 'I’m David, and I’ll be your mentor',
     text: 'I’ve taught computer science and physics at Exeter and Andover, and in the physics and architecture departments at the University of Colorado. I have a master’s in education from Harvard.',
-    short: 'I’m David. I offer personal and small-group online mentoring in coding and math.',
+    short: 'I’m David. I offer personal and small-group mentoring in coding and math.',
   },
 
   groups: 'Small groups start when a few learners are a good match. Interested?', // followed by a "Write to me" link
