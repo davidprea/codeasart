@@ -15,7 +15,7 @@ const top = (h, p = '', more = '') => band('deep', `<div class="stack"><h1 tabin
 const what = `<p class="what">${SITE.what}</p>`;
 const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}" width="1199" height="1312">`;
 // Closes library and essay pages, for visitors who never saw the home page.
-const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the lessons</a>${talk('Lessons', 'line')}</div></div></div>`);
+const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the courses</a>${talk('Lessons', 'line')}</div></div></div>`);
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
@@ -33,7 +33,7 @@ const prose = t => t.trim().split(/\n\s*\n/).map(b => {
 /* ---------- pages ---------- */
 const pages = {
   home: () => ({ html:
-    `<section class="band deep" style="padding-top:20px"><div class="in hero"><div class="stack" style="gap:22px"><h1 tabindex="-1">${SITE.hero.title}</h1><p class="what">${SITE.hero.sub}</p><p class="lead">${SITE.hero.text}</p><div class="row">${talk('Lessons')}<a class="btn line" href="#courses">See the lessons</a></div></div>
+    `<section class="band deep" style="padding-top:20px"><div class="in hero"><div class="stack" style="gap:22px"><h1 tabindex="-1">${SITE.hero.title}</h1><p class="what">${SITE.hero.sub}</p><p class="lead">${SITE.hero.text}</p><div class="row">${talk('Lessons')}<a class="btn line" href="#courses">See the courses</a></div></div>
     <div class="toy"><canvas id="toy" role="img" aria-label="A spiral of dots that changes as you change the turn"></canvas><pre>for n in range(900):
     turn(n * <b id="deg">137.5</b>)
     dot(distance = sqrt(n))</pre><div class="row"><label for="turn">Turn</label><input id="turn" type="range" min="90" max="180" step="0.1" value="137.5"><button class="btn line" id="nudge" type="button">Surprise me</button></div></div></div></section>`
@@ -71,7 +71,7 @@ const pages = {
     return { nav: 'library', title: p.title, html:
       band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.text}</p></div>${pic(p.img)}</div>`)
       + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
-      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} theme</a></div>`) : '') + teacher,
+      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : '') + teacher,
       run: live ? mandel : null }; },
 
   about: () => ({ title: SITE.about.title, html: top(SITE.about.title)
