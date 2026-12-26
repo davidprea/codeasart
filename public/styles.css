@@ -89,3 +89,4 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .brand small{display:block;font-size:15px;font-weight:500;line-height:1.35;color:#d5e8e4}
 @media(max-width:860px){.hero,.split,.split.bio,.fits,.lab{grid-template-columns:minmax(0,1fr)}.bio img{order:-1;max-width:320px}.idea:nth-child(even) img{order:0}}
 @media(max-width:480px){.teacher{grid-template-columns:minmax(0,1fr)}.face{width:150px}nav{gap:0 14px}nav a{font-size:15px}.btn[data-show]{padding:8px 15px}}
+@media(max-width:350px){nav{gap:0 10px}}
