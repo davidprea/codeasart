@@ -1,0 +1,9 @@
+{
+  // The name must match the Worker's name in the Cloudflare dashboard.
+  "name": "codeasart",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

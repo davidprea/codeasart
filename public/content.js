@@ -1,0 +1,123 @@
+/* All the words on the site live in this file. Edit here; app.js decides how they are laid out. */
+const SITE = {
+  name: 'Code as Art',
+  tagline: 'Seeing in Patterns, Thinking in Code',
+  email: 'hello@codeasart.com',
+  what: 'Personal and small-group online mentoring in coding and math', // shown on course pages and in the footer
+
+  hero: {
+    title: 'Don’t just follow instructions. Write them.',
+    sub: 'Personal and small-group online mentoring in coding and math.',
+    text: 'Each set of lessons is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
+  },
+
+  /* Introduces David on the home page. "short" is used on library and essay pages. */
+  teacher: {
+    title: 'I’m David, and I’ll be your mentor',
+    text: 'I’ve taught computer science and physics at Exeter and Andover, and in the physics and architecture departments at the University of Colorado. I have a master’s in education from Harvard.',
+    short: 'I’m David. I offer personal and small-group online mentoring in coding and math.',
+  },
+
+  groups: 'Small groups start when a few learners are a good match. Interested?', // followed by a "Write to me" link
+
+  how: {
+    title: 'How it works',
+    steps: [
+      { title: 'Write to me', text: 'Tell me a little about the learner, and what they’re curious about.' },
+      { title: 'Choose a theme', text: 'Pick one from this site, or bring an idea of your own.' },
+      { title: 'Meet online, one-to-one', text: 'The learner writes the code. I ask questions, and help when they get stuck.' },
+    ],
+  },
+
+  /* The "good fit" section on the home page. Theme pages link to it. */
+  fit: {
+    title: 'Is this a good fit for my child (or me)?',
+    lead: 'Bored in math class. Then someone hands them a real puzzle, and you can’t get them to stop.',
+    listTitle: 'This might be your child if they:',
+    list: ['are bored by most math lessons, but light up at a harder puzzle', 'will keep playing with a problem after finding the “right” answer, but only if they find the problem interesting'],
+    after: ['They don’t have to be “good at math.” They may even think they’re bad at it.', 'It’s probably not the right fit if they need homework help, test prep or a certificate.'],
+  },
+
+  courses: [
+    { id: 'fractals', img: 'mandelbrot.png', title: 'Fractals', line: 'Shapes with endless detail, drawn by very short programs.',
+      about: 'Repeat a tiny rule many times and something surprising appears. We start with a snowflake made of triangles and work up to the Mandelbrot set.',
+      make: ['A Koch snowflake that grows a level at a time', 'Your own Mandelbrot explorer, with colors you choose', 'A gallery of Julia sets'],
+      meet: ['Functions that call themselves', 'Complex numbers, from the beginning', 'What “infinite” means when a screen has only so many pixels'],
+      read: ['mandelbrot'] },
+    { id: 'primes', img: 'primes.svg', title: 'Number theory', line: 'Primes, the Fibonacci sequence and other patterns in whole numbers, turned into pictures.',
+      about: 'Whole numbers are full of patterns, from the primes to the Fibonacci sequence. You write a program to find them, turn what it finds into graphics so you can see what’s going on, make a guess, and then try to break your own guess.',
+      make: ['A prime finder, then a much faster one', 'A spiral that shows primes falling into lines', 'A drawing that grows from the Fibonacci sequence', 'An experiment of your own design'],
+      meet: ['Loops and lists', 'Turning numbers into pictures', 'Why some programs are thousands of times faster than others', 'The difference between evidence and proof'],
+      read: [] },
+    { id: 'physics', img: 'bounce.svg', title: 'Motion and physics', line: 'Bouncing balls, collisions and planets in orbit.',
+      about: 'A simulation is a small world where you write the laws. We start with one falling ball and build toward a solar system.',
+      make: ['A ball that bounces the way a real one does', 'A box of balls that collide with each other', 'Planets that stay in orbit, or fly off if you get it wrong'],
+      meet: ['Position, velocity and acceleration', 'Breaking motion into small steps', 'How to tell whether a simulation can be trusted'],
+      read: [] },
+    { id: 'graphics', img: 'threed.svg', title: '3D graphics from scratch', line: 'Turn a list of points into a world you can look around.',
+      about: 'No game engine and no 3D library. You work out for yourself how a flat screen can show depth, then make it move.',
+      make: ['A wireframe cube you can spin', 'Solid shapes with light and shadow', 'A small scene to move through'],
+      meet: ['Coordinates in three dimensions', 'Trigonometry, when you have a reason to want it', 'Organizing a program as it gets bigger'],
+      read: [] },
+    { id: 'puzzles', img: 'euler.svg', title: 'Number puzzles', line: 'Problems from Project Euler, solved by thinking and by code.',
+      about: 'Project Euler is a free collection of math problems meant to be solved with a program. The first ones take a few lines. Later ones need a real idea.',
+      make: ['Solutions you can explain to someone else', 'A journal of what you tried and why', 'A toolkit of your own functions to reuse'],
+      meet: ['Breaking a problem into parts', 'When brute force works and when it fails', 'Being stuck, and what to do next'],
+      read: [] },
+  ],
+
+  /* Shown at the bottom of the Courses page. When one opens, move it up into "courses". */
+  futureCourses: [
+    { demo: 'map', title: 'Making maps with D3', text: 'Turn geographic data into interactive maps, using a JavaScript library called d3.js. This one isn’t for beginners: you’ll need some programming experience first.', try: 'Try it: press a button to change one word of the code, and the whole world changes shape.' },
+  ],
+
+  approach: {
+    title: 'What do you do when you don’t know what to do?',
+    intro: 'School is good at teaching what to know and how to do things. I care most about the moment when both run out. That is where creativity, persistence and judgment come from, and it is what I try to teach.',
+    ideas: [
+      { img: 'ally.svg', title: 'I’m your ally, not your judge', text: 'It is hard to take risks in front of someone who is grading you. I don’t give grades. My job is to help you do something difficult.' },
+      { img: 'process.svg', title: 'The process matters more than the product', text: 'Coaches watch, give feedback and watch again. We work the same way, and you keep a journal of drafts, wrong turns and fixes. That record shows what you learned.' },
+      { img: 'maths.svg', title: 'Real questions come without an answer key', text: 'You will make guesses, test them and sometimes be wrong. Slow, careful thinking and second tries count for more here than quick right answers.', read: 'maths' },
+      { img: 'joint.svg', title: 'You learn by making things', text: 'Every theme ends in something you built and can show to people. If you don’t care about the thing you are making, we change the thing.' },
+      { img: 'primes.svg', title: 'A good task keeps you playing', text: 'I watch what happens after your program works. If you keep playing with it because it gives you pleasure, it was a good task. If you confirm that it works and then ignore it, it wasn’t a good choice, and I look for a better one. With prime factors, students almost always start typing in bigger and bigger numbers.', link: ['#course-primes', 'See the number theory theme'] },
+      { img: 'telescope.svg', title: 'AI changes what is worth learning', text: 'AI can write a lot of code. Deciding what to build, noticing when it’s wrong and understanding why it works are still up to you.' },
+    ],
+    // "groups" adds the small-groups line and its contact link. "planned" marks something that isn't on offer yet.
+    together: {
+      title: 'Learning with other people',
+      items: [
+        { title: 'Learning with peers', text: 'I think peers are critical for learning. I hope to bring learners together in groups where they help each other solve problems, without needing me.', groups: true },
+        { title: 'Showing your work to an audience', text: 'Ron Berger impressed on me how much public performance matters in learning. I want learners to present to each other about what they are working on. Later, I’d like to have a showcase of student projects, each introduced and explained by its author, with no real names.', planned: true },
+      ],
+    },
+  },
+
+  /* type: 'learn' or 'essay'. Essays also need a file in essays/. */
+  about: {
+    title: 'About David',
+    photo: 'images/david.webp',
+    alt: 'Black and white portrait of David, drawn in ink dots',
+    text: `
+I’m a teacher, a programmer, and a maker of things. I’ve taught computer science and physics at Exeter and Andover, and in the physics and architecture departments at the University of Colorado. I have a master’s in education from Harvard. I’ve also founded software startups, painted houses, sold bicycles, interned to a former National Security Advisor, been the CTO of an educational technology company, and spent seven years as the global technology advisor in a private equity firm.
+
+I’m passionate about what happens when a student doesn’t know what to do next. That’s where the real learning is, and I want students to get comfortable there: notice what’s wrong, wonder why, try something else. I love the moment when math stops being something to memorize and becomes something you use to accomplish something you care about.
+
+And it’s not really about the math, or even the coding. It’s about learning the skills of perseverance, curiosity, problem-solving, [asking questions](#read-blacksmith), and knowing *what to do when you don’t know what to do* that will be useful in any career.
+
+I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bikes more slowly than I used to. I geek out on hand-cut dovetails, forged knives, and smoked brisket. I’ve written for Climbing magazine and co-authored a game about Beowulf. I once finished a 24-hour mountain bike race without a working headlight. Decades before ChatGPT I wrote a program that evolves poetry, largely to impress an opera singer. (It got me interviewed by NPR and the BBC, but the opera singer remained insufficiently impressed.)
+`,
+  },
+
+  library: [
+    { id: 'pool', type: 'essay', img: 'pool.svg', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.' },
+    { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', title: 'The math behind the Mandelbrot set', text: 'Square a number, add a constant, repeat. That one short rule draws a shape with endless detail.', course: 'fractals' },
+    { id: 'sourdough', type: 'essay', img: 'bread.svg', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.' },
+    { id: 'why', type: 'essay', img: 'binary.svg', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.' },
+    { id: 'patterns', type: 'essay', img: 'gears.svg', title: 'Seeing in Patterns, Thinking in Code', text: 'Programming is like playing chess with the Devil, if you could take back as many moves as you like.' },
+    { id: 'war', type: 'essay', img: 'war.svg', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.' },
+    { id: 'blacksmith', type: 'essay', img: 'anvil.svg', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.' },
+    { id: 'maths', type: 'essay', img: 'maths.svg', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.' },
+  ],
+
+
+};

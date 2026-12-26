@@ -1,0 +1,127 @@
+/* Page templates and routing. The words are in content.js. */
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const course = id => SITE.courses.find(c => c.id === id), piece = id => SITE.library.find(p => p.id === id);
+const pic = (f, alt = '') => `<img src="images/${f}" alt="${alt}" width="960" height="640">`;
+
+const mail = subject => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+const talk = (subject, cls = '') => `<a class="btn ${cls}" href="${mail(subject)}">Let’s talk</a>`;
+const address = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
+let shown = 'all'; // which cards the Library page shows
+
+const band = (cls, html) => `<section class="band ${cls}"><div class="in">${html}</div></section>`;
+const top = (h, p = '', more = '') => band('deep', `<div class="stack"><h1 tabindex="-1">${h}</h1>${p && `<p class="lead">${p}</p>`}${more}</div>`);
+const what = `<p class="what">${SITE.what}</p>`;
+const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}" width="1199" height="1312">`;
+// Closes library and essay pages, for visitors who never saw the home page.
+const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the lessons</a>${talk('Lessons', 'line')}</div></div></div>`);
+const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
+const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3><p>${c.line}</p></div></a>`;
+const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img)}<div><p class="kind ${p.type}">${p.type === 'learn' ? 'For learners' : 'Essay'}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
+const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+/* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
+const inline = t => esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|#[\w-]+)\)/g, '<a href="$2">$1</a>');
+const prose = t => t.trim().split(/\n\s*\n/).map(b => {
+  const im = /^!\[([^\]]*)\]\((images\/[\w.-]+)\)(?:\n\*(.+)\*)?$/.exec(b);
+  return im ? `<figure><img src="${im[2]}" alt="${esc(im[1])}">${im[3] ? `<figcaption>${esc(im[3])}</figcaption>` : ''}</figure>`
+    : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
+}).join('\n').replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ol>${m}</ol>`);
+
+/* ---------- pages ---------- */
+const pages = {
+  home: () => ({ html:
+    `<section class="band deep" style="padding-top:20px"><div class="in hero"><div class="stack" style="gap:22px"><h1 tabindex="-1">${SITE.hero.title}</h1><p class="what">${SITE.hero.sub}</p><p class="lead">${SITE.hero.text}</p><div class="row">${talk('Lessons')}<a class="btn line" href="#courses">See the lessons</a></div></div>
+    <div class="toy"><canvas id="toy" role="img" aria-label="A spiral of dots that changes as you change the turn"></canvas><pre>for n in range(900):
+    turn(n * <b id="deg">137.5</b>)
+    dot(distance = sqrt(n))</pre><div class="row"><label for="turn">Turn</label><input id="turn" type="range" min="90" max="180" step="0.1" value="137.5"><button class="btn line" id="nudge" type="button">Surprise me</button></div></div></div></section>`
+    + band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.title}</h2><p class="lead soft">${SITE.teacher.text}</p><a href="#about">More about me</a></div></div>`)
+    + band('', `<h2 style="margin-bottom:24px">${SITE.how.title}</h2><ol class="steps">${SITE.how.steps.map(s => `<li><h3>${s.title}</h3><p class="soft">${s.text}</p></li>`).join('')}</ol>`)
+    + band('white', `<div class="split fit" id="fit"><div class="stack"><h2 tabindex="-1">${SITE.fit.title}</h2><p class="fitlead">${SITE.fit.lead}</p></div><div class="stack"><p>${SITE.fit.listTitle}</p>${list(SITE.fit.list)}${SITE.fit.after.map(t => `<p>${t}</p>`).join('')}<p>What do I mean by a real puzzle? <a href="#read-maths">${piece('maths').title}</a></p><div class="row"><span>Not sure?</span>${talk('Is this a good fit?', 'line')}</div><p class="soft">Or write to ${address}.</p></div></div>`)
+    + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each theme is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
+      <a class="card" href="${mail('My own idea')}" style="background:var(--sun)"><div style="padding-top:28px"><h3>Have your own idea?</h3><p style="color:var(--ink)">Bring a question, a game or a half-finished project, and we’ll build the lessons around it.</p></div></a></div>`)
+    + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How I teach</a></div>${pic('unknown.svg', 'A solid path that ends and fans out into dotted ones')}</div>`)
+    + band('', `<div class="row between" style="margin-bottom:28px"><h2>From the library</h2><a href="#library">See everything</a></div><div class="grid">${['pool', 'mandelbrot', 'sourdough'].map(i => pieceCard(piece(i))).join('')}</div>`),
+    run() { spiral(); } }),
+
+  courses: () => ({ html: top('Courses', 'Each theme is a set of live, one-to-one lessons online. All of them are open now.', `<p>${groups}</p>`) + band('', `<div class="grid">${SITE.courses.map(courseCard).join('')}</div>`)
+    + band('white', SITE.futureCourses.map(c => `<div class="split idea">${c.demo === 'map' ? mapDemo.html() : pic(c.img)}<div class="stack"><p class="tbd">Future course, not open yet</p><h2>${c.title}</h2><p class="lead soft">${c.text}</p>${c.try ? `<p class="lead soft">${c.try}</p>` : ''}</div></div>`).join('')), run() { sizer = mapDemo.run($, $$); } }),
+
+  course: id => { const c = course(id); return c && { nav: 'courses', title: c.title, html:
+    band('deep', `<div class="split"><div class="stack" style="gap:20px">${what}<h1 tabindex="-1">${c.title}</h1><p class="lead">${c.about}</p><div class="row">${talk(c.title)}</div><p><a href="#fit">${SITE.fit.title}</a></p></div>${pic(c.img)}</div>`)
+    + band('white', `<div class="cols"><div class="stack"><h2>What you might make</h2>${list(c.make)}</div><div class="stack"><h2>Ideas you’ll meet</h2>${list(c.meet)}</div></div>`)
+    + (c.read.length ? band('', `<h2 style="margin-bottom:24px">Read before you start</h2><div class="grid">${c.read.map(i => pieceCard(piece(i))).join('')}</div>`) : '') }; },
+
+  approach: () => ({ html: top(SITE.approach.title, SITE.approach.intro)
+    + band('white', SITE.approach.ideas.map(i => `<div class="split idea">${pic(i.img)}<div class="stack"><h2>${i.title}</h2><p class="lead soft">${i.text}</p>${i.link ? `<a href="${i.link[0]}">${i.link[1]}</a>` : i.read ? `<a href="#read-${i.read}">Read the essay</a>` : ''}</div></div>`).join(''))
+    + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
+    + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
+
+  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how I think learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'For learners'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
+    run() {
+      const show = k => { shown = k; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === k)); $('#cards').innerHTML = SITE.library.filter(p => k === 'all' || p.type === k).map(pieceCard).join(''); };
+      $$('[data-show]').forEach(b => b.onclick = () => show(b.dataset.show)); show(shown);
+    } }),
+
+  read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
+    return { nav: 'library', title: p.title, html:
+      band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.text}</p></div>${pic(p.img)}</div>`)
+      + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
+      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} theme</a></div>`) : '') + teacher,
+      run: live ? mandel : null }; },
+
+  about: () => ({ title: SITE.about.title, html: top(SITE.about.title)
+    + band('white', `<div class="split bio"><div class="prose">${prose(SITE.about.text)}</div><img src="${SITE.about.photo}" alt="${SITE.about.alt}" width="1199" height="1312"></div>`)
+    + band('', `<p class="quote"><a href="#read-why">${piece('why').title}</a></p>`) }),
+};
+
+/* ---------- pieces ---------- */
+function spiral() {
+  const c = $('#toy'), g = c.getContext('2d'), s = $('#turn'); let raf;
+  const draw = () => { const w = c.clientWidth, h = c.clientHeight, k = Math.min(devicePixelRatio || 1, 2); if (!w) return; c.width = w * k; c.height = h * k; g.scale(k, k); g.translate(w / 2, h / 2);
+    const a = s.value * Math.PI / 180, R = Math.hypot(w, h) / 2, col = ['#ffd84d', '#ffffff', '#8fe3cb', '#2aa198'];
+    for (let n = 1; n < 900; n++) { const r = Math.sqrt(n / 900) * R; g.fillStyle = col[Math.min(3, Math.floor(r / R * 4))]; g.beginPath(); g.arc(r * Math.cos(n * a), r * Math.sin(n * a), 1.6 + 4.2 * r / R, 0, 7); g.fill(); }
+    $('#deg').textContent = (+s.value).toFixed(1); };
+  const to = v => { cancelAnimationFrame(raf); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s.value = v; return draw(); }
+    const from = +s.value, t0 = performance.now(), step = t => { if (!c.isConnected) return; const p = Math.min(1, (t - t0) / 1400); s.value = from + (v - from) * p * p * (3 - 2 * p); draw(); if (p < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  let i = 0; const fun = [120.3, 99.5, 144.2, 137.5, 90.4, 151.1]; $('#nudge').onclick = () => to(fun[i++ % fun.length]);
+  s.oninput = () => { cancelAnimationFrame(raf); draw(); }; sizer = new ResizeObserver(draw); sizer.observe(c);
+}
+
+const mandelArticle = band('white', `<div class="prose"><p class="lead">Pick a point on the page and call it <i>c</i>. Start with zero. Square it and add <i>c</i>. Take the answer, square it and add <i>c</i> again. Keep going.</p><p>For some points the numbers run away and get huge. For others they stay small forever, however long you wait. The Mandelbrot set is every point where they stay small.</p></div>`)
+  + band('', `<div class="lab"><canvas id="mb" tabindex="0" role="img" aria-label="The Mandelbrot set. Click a point to follow its path; arrow keys move the point."></canvas><div class="side"><h3>Click anywhere on the picture</h3><p id="mbsay" role="status"></p><ol id="mbsteps"></ol><div class="row deep" style="background:none"><button class="btn" id="mbin" type="button">Zoom in here</button><button class="btn line" id="mbout" type="button">Start over</button></div></div></div>`)
+  + band('white', `<div class="prose"><h2>Where do the colors come from?</h2><p>The dark middle is the set itself. Outside it, the color shows how many steps a point takes to escape. Points near the edge hold on longest, which is why the edge glows.</p><h2>How can a point be a number?</h2><p>Each point is a complex number. It has two parts: how far across, and how far up. Squaring one stretches it and turns it around the center. Do that again and again and the path spirals, hops or flies away.</p><h2>Something to try</h2><p>Click just inside the edge, then just outside it. Two points that are almost touching can end up with completely different paths.</p></div>`);
+function mandel() {
+  const c = $('#mb'), g = c.getContext('2d'); let v = { x: -.6, y: 0, w: 3.3 }, p = { x: -.12, y: .72 }, img;
+  const stops = [[6, 54, 61], [14, 124, 123], [143, 227, 203], [255, 216, 77], [255, 255, 255]];
+  const paint = () => { const W = c.width = Math.min(720, Math.round(c.clientWidth * 1.3)) || 600, H = c.height = Math.round(W / 1.5), max = Math.round(120 + 60 * Math.log2(3.3 / v.w)); img = g.createImageData(W, H);
+    for (let j = 0, q = 0; j < H; j++) for (let i = 0; i < W; i++, q += 4) { const a = v.x + (i / W - .5) * v.w, b = v.y - (j / H - .5) * v.w / 1.5; let x = 0, y = 0, n = 0, m = 0; while (n < max && (m = x * x + y * y) < 64) { const t = x * x - y * y + a; y = 2 * x * y + b; x = t; n++; }
+      let k = [3, 26, 30]; if (n < max) { const s = Math.min(3.999, 4 * Math.pow(Math.max(0, n + 1 - Math.log2(Math.log2(m) / 2)) / (34 * Math.pow(max / 120, 1.7)), .62)), f = s | 0, u = s - f; k = [0, 1, 2].map(z => stops[f][z] + (stops[f + 1][z] - stops[f][z]) * u); }
+      img.data[q] = k[0]; img.data[q + 1] = k[1]; img.data[q + 2] = k[2]; img.data[q + 3] = 255; } mark(); };
+  const mark = () => { g.putImageData(img, 0, 0); const W = c.width, H = c.height, X = a => (a - v.x) / v.w * W + W / 2, Y = b => H / 2 - (b - v.y) / v.w * W; let x = 0, y = 0, n = 0; const pts = [], steps = [];
+    while (n < 400 && x * x + y * y < 1e4) { const t = x * x - y * y + p.x; y = 2 * x * y + p.y; x = t; n++; if (n < 80) pts.push([X(x), Y(y)]); if (n <= 6) steps.push(`${x.toFixed(2)}, ${y.toFixed(2)}`); if (x * x + y * y > 4 && !mark.out) mark.out = n; }
+    if (v.w > 1) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); pts.forEach(q => g.lineTo(...q)); g.stroke(); g.fillStyle = '#fff'; pts.forEach(q => { g.beginPath(); g.arc(...q, 2.6, 0, 7); g.fill(); }); }
+    g.fillStyle = '#f26444'; g.beginPath(); g.arc(X(p.x), Y(p.y), 7, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    $('#mbsay').textContent = mark.out ? `This point escapes after ${mark.out} ${mark.out === 1 ? 'step' : 'steps'}. Its first few stops:` : 'This point is still small after 400 steps, so it looks like it’s in the set. Its first few stops:'; mark.out = 0; $('#mbsteps').innerHTML = steps.map(s => `<li>${s}</li>`).join(''); };
+  c.onclick = e => { const r = c.getBoundingClientRect(); p = { x: v.x + ((e.clientX - r.left) / r.width - .5) * v.w, y: v.y - ((e.clientY - r.top) / r.height - .5) * v.w / 1.5 }; mark(); };
+  c.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); p = { x: p.x + d[0] * v.w / 100, y: p.y + d[1] * v.w / 100 }; mark(); };
+  $('#mbin').onclick = () => { if (v.w > 1e-11) v = { x: p.x, y: p.y, w: v.w / 3 }; paint(); }; $('#mbout').onclick = () => { v = { x: -.6, y: 0, w: 3.3 }; paint(); };
+  let last = 0; sizer = new ResizeObserver(() => { if (c.clientWidth !== last) { last = c.clientWidth; paint(); } }); sizer.observe(c);
+}
+
+/* ---------- router ---------- */
+let sizer = null, first = true;
+const links = [['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['about', 'About']];
+function go() {
+  sizer?.disconnect(); sizer = null;
+  const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
+  $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
+  for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+  const name = p.title || links.find(l => l[0] === at)?.[1]; document.title = name ? `${name} | ${SITE.name}` : `${SITE.name}: ${SITE.what.toLowerCase()}`;
+  p.run?.(); if (h === 'fit') { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
+}
+$$('.brand').forEach(b => b.innerHTML = `${SITE.name}<small>${SITE.tagline}</small>`);
+$('#write').innerHTML = `${SITE.what}<br>${address}`;
+addEventListener('hashchange', go); go();
+}
