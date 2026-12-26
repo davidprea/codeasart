@@ -17,7 +17,8 @@ const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}
 // Closes library and essay pages, for visitors who never saw the home page.
 const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the lessons</a>${talk('Lessons', 'line')}</div></div></div>`);
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
-const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3><p>${c.line}</p></div></a>`;
+const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
+const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
 const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img)}<div><p class="kind ${p.type}">${p.type === 'learn' ? 'For learners' : 'Essay'}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
@@ -51,7 +52,7 @@ const pages = {
     + band('white', SITE.futureCourses.map(c => `<div class="split idea">${c.demo === 'map' ? mapDemo.html() : pic(c.img)}<div class="stack"><p class="tbd">Future course, not open yet</p><h2>${c.title}</h2><p class="lead soft">${c.text}</p>${c.try ? `<p class="lead soft">${c.try}</p>` : ''}</div></div>`).join('')), run() { sizer = mapDemo.run($, $$); } }),
 
   course: id => { const c = course(id); return c && { nav: 'courses', title: c.title, html:
-    band('deep', `<div class="split"><div class="stack" style="gap:20px">${what}<h1 tabindex="-1">${c.title}</h1><p class="lead">${c.about}</p><div class="row">${talk(c.title)}</div><p><a href="#fit">${SITE.fit.title}</a></p></div>${pic(c.img)}</div>`)
+    band('deep', `<div class="split"><div class="stack" style="gap:20px">${what}<h1 tabindex="-1">${c.title}</h1>${level(c)}${c.about.split('\n\n').map(t => `<p class="lead">${t}</p>`).join('')}<div class="row">${talk(c.title)}</div><p><a href="#fit">${SITE.fit.title}</a></p></div>${pic(c.img)}</div>`)
     + band('white', `<div class="cols"><div class="stack"><h2>What you might make</h2>${list(c.make)}</div><div class="stack"><h2>Ideas you’ll meet</h2>${list(c.meet)}</div></div>`)
     + (c.read.length ? band('', `<h2 style="margin-bottom:24px">Read before you start</h2><div class="grid">${c.read.map(i => pieceCard(piece(i))).join('')}</div>`) : '') }; },
 

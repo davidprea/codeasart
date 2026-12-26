@@ -50,6 +50,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px}
 .steps li{counter-increment:s;display:grid;gap:8px;align-content:start}.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:700}
 /* cards */
+.level,.card .level{font-size:16px;font-weight:700;color:var(--teal)}.deep .level{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:32px 28px}
 .card{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;color:var(--ink);text-decoration:none}
 .card img{width:100%;aspect-ratio:3/2;object-fit:cover}

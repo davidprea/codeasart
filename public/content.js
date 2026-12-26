@@ -56,10 +56,14 @@ const SITE = {
       make: ['A ball that bounces the way a real one does', 'A box of balls that collide with each other', 'Planets that stay in orbit, or fly off if you get it wrong'],
       meet: ['Position, velocity and acceleration', 'Breaking motion into small steps', 'How to tell whether a simulation can be trusted'],
       read: [] },
-    { id: 'graphics', img: 'threed.svg', title: '3D graphics from scratch', line: 'Turn a list of points into a world you can look around.',
-      about: 'No game engine and no 3D library. You work out for yourself how a flat screen can show depth, then make it move.',
+    { id: 'graphics', img: 'threed.svg', title: 'The Math Behind 3D and AI', level: 'Intermediate and up', line: 'The same math drives video games, animated films and artificial intelligence. Learn it by making a cube turn.',
+      about: `There’s a corner of school math that many people find abstract and boring, right up until they need it to move something on a screen. Then it’s useful, interesting, and a lot easier to understand.
+
+You start with a cube. To turn it, you have to work out where every corner goes, and the math that does that is the math behind computer graphics. It’s also at the heart of artificial intelligence, which runs on the same kind of calculation at an enormous scale.
+
+This one is for students who have already written some programs of their own.`,
       make: ['A wireframe cube you can spin', 'Solid shapes with light and shadow', 'A small scene to move through'],
-      meet: ['Coordinates in three dimensions', 'Trigonometry, when you have a reason to want it', 'Organizing a program as it gets bigger'],
+      meet: ['Coordinates in three dimensions', 'Matrices: one tool for turning, stretching and moving anything', 'Organizing a program as it gets bigger'],
       read: [] },
     { id: 'puzzles', img: 'euler.svg', title: 'Beyond Brute Force', line: 'Puzzles where trying everything would take the computer a thousand years, but a clever algorithm takes a second.',
       about: 'The puzzles come from Project Euler, a free collection of problems meant to be solved with a program. Not all of them are about numbers. What makes many of them interesting is that brute force, trying every possibility, is too slow. To get an answer in a reasonable time, you have to find a clever algorithm.',
