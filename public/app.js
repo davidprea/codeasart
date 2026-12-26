@@ -53,7 +53,7 @@ const pages = {
 
   course: id => { const c = course(id); return c && { nav: 'courses', title: c.title, html:
     band('deep', `<div class="split"><div class="stack" style="gap:20px">${what}<h1 tabindex="-1">${c.title}</h1>${level(c)}${c.about.split('\n\n').map(t => `<p class="lead">${t}</p>`).join('')}<div class="row">${talk(c.title)}</div><p><a href="#fit">${SITE.fit.title}</a></p></div>${pic(c.img)}</div>`)
-    + band('white', `<div class="cols"><div class="stack"><h2>What you might make</h2>${list(c.make)}</div><div class="stack"><h2>Ideas you’ll meet</h2>${list(c.meet)}</div></div>`)
+    + band('white', `<div class="cols"><div class="stack"><h2>What you might make</h2>${list(c.make)}</div><div class="stack"><h2>Ideas you’ll meet</h2>${list(c.meet)}${c.note ? `<p class="note">${c.note}</p>` : ''}</div></div>`)
     + (c.read.length ? band('', `<h2 style="margin-bottom:24px">Read before you start</h2><div class="grid">${c.read.map(i => pieceCard(piece(i))).join('')}</div>`) : '') }; },
 
   approach: () => ({ html: top(SITE.approach.title, SITE.approach.intro)
