@@ -35,7 +35,9 @@ const SITE = {
     lead: 'Bored in math class. Then someone hands them a real puzzle, and you can’t get them to stop.',
     listTitle: 'This might be your child if they:',
     list: ['are bored by most math lessons, but light up at a harder puzzle', 'will keep playing with a problem after finding the “right” answer, but only if they find the problem interesting'],
-    after: ['They don’t have to be “good at math.” They may even think they’re bad at it.', 'It’s probably not the right fit if they need homework help, test prep or a certificate.'],
+    note: 'They don’t have to be “good at math.” They may even think they’re bad at it.',
+    notTitle: 'Probably not the right fit if you are just looking for:',
+    notList: ['homework help', 'test prep', 'a certificate'],
   },
 
   courses: [
