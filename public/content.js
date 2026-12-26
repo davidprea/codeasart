@@ -8,7 +8,7 @@ const SITE = {
   hero: {
     title: 'Don’t just follow instructions. Write them.',
     sub: 'Personal and small-group mentoring in coding and math. And life.',
-    text: 'Each set of lessons is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
+    text: 'Each course is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
   },
 
   /* Introduces David on the home page. "short" is used on library and essay pages. */
@@ -24,7 +24,7 @@ const SITE = {
     title: 'How it works',
     steps: [
       { title: 'Write to me', text: 'Tell me a little about the learner, and what they’re curious about.' },
-      { title: 'Choose a theme', text: 'Pick one from this site, or bring an idea of your own.' },
+      { title: 'Choose a course', text: 'Pick one from this site, or bring an idea of your own.' },
       { title: 'Meet online, one-to-one', text: 'The learner writes the code. I ask questions, and help when they get stuck.' },
     ],
   },
@@ -85,7 +85,7 @@ This one is for students who have already written some programs of their own. If
       { img: 'ally.svg', title: 'I’m your ally, not your judge', text: 'It is hard to take risks in front of someone who is grading you. I don’t give grades. My job is to help you do something difficult.' },
       { img: 'process.svg', title: 'The process matters more than the product', text: 'Coaches watch, give feedback and watch again. We work the same way, and you keep a journal of drafts, wrong turns and fixes. That record shows what you learned.' },
       { img: 'maths.svg', title: 'Real questions come without an answer key', text: 'You will make guesses, test them and sometimes be wrong. Slow, careful thinking and second tries count for more here than quick right answers.', read: 'maths' },
-      { img: 'joint.svg', title: 'You learn by making things', text: 'Every theme ends in something you built and can show to people. If you don’t care about the thing you are making, we change the thing.' },
+      { img: 'joint.svg', title: 'You learn by making things', text: 'Every course ends in something you built and can show to people. If you don’t care about the thing you are making, we change the thing.' },
       { img: 'primes.svg', title: 'A good task keeps you playing', text: 'I watch what happens after your program works. If you keep playing with it because it gives you pleasure, it was a good task. If you confirm that it works and then ignore it, it wasn’t a good choice, and I look for a better one. With prime factors, students almost always start typing in bigger and bigger numbers.', link: ['#course-primes', 'See the number theory course'] },
       { img: 'telescope.svg', title: 'AI changes what is worth learning', text: 'AI can write a lot of code. Deciding what to build, noticing when it’s wrong and understanding why it works are still up to you.' },
     ],

@@ -42,13 +42,13 @@ const pages = {
     + band('white', `<div class="fit" id="fit"><h2 tabindex="-1">${SITE.fit.title}</h2><div class="split"><div class="stack"><p class="fitlead">${SITE.fit.lead}</p><p>What do I mean by a real puzzle? <a href="#read-maths">${piece('maths').title}</a></p></div><img src="images/puzzle.svg" alt="A page of identical problems, with one colorful puzzle among them" width="960" height="720"></div>
       <div class="fits"><div class="yes"><h3>${SITE.fit.listTitle}</h3>${list(SITE.fit.list)}<p>${SITE.fit.note}</p></div><div class="no"><h3>${SITE.fit.notTitle}</h3>${list(SITE.fit.notList)}</div></div>
       <div class="row"><h3>Not sure?</h3>${talk('Is this a good fit?')}</div></div>`)
-    + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each theme is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
+    + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each course is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
       <a class="card" href="${mail('My own idea')}" style="background:var(--sun)"><div style="padding-top:28px"><h3>Have your own idea?</h3><p style="color:var(--ink)">Bring a question, a game or a half-finished project, and we’ll build the lessons around it.</p></div></a></div>`)
     + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How I teach</a></div>${pic('unknown.svg', 'A solid path that ends and fans out into dotted ones')}</div>`)
     + band('', `<div class="row between" style="margin-bottom:28px"><h2>From the library</h2><a href="#library">See everything</a></div><div class="grid">${['pool', 'mandelbrot', 'sourdough'].map(i => pieceCard(piece(i))).join('')}</div>`),
     run() { spiral(); } }),
 
-  courses: () => ({ html: top('Courses', 'Each theme is a set of live, one-to-one lessons online. All of them are open now.', `<p>${groups}</p>`) + band('', `<div class="grid">${SITE.courses.map(courseCard).join('')}</div>`)
+  courses: () => ({ html: top('Courses', 'Each course is a set of live, one-to-one lessons online. All of them are open now.', `<p>${groups}</p>`) + band('', `<div class="grid">${SITE.courses.map(courseCard).join('')}</div>`)
     + band('white', SITE.futureCourses.map(c => `<div class="split idea">${c.demo === 'map' ? mapDemo.html() : pic(c.img)}<div class="stack"><p class="tbd">Future course, not open yet</p><h2>${c.title}</h2><p class="lead soft">${c.text}</p>${c.try ? `<p class="lead soft">${c.try}</p>` : ''}</div></div>`).join('')), run() { sizer = mapDemo.run($, $$); } }),
 
   course: id => { const c = course(id); return c && { nav: 'courses', title: c.title, html:
