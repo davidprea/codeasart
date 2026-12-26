@@ -25,7 +25,7 @@ const SITE = {
     steps: [
       { title: 'Write to me', text: 'Tell me a little about the learner, and what they’re curious about.' },
       { title: 'Choose a course', text: 'Pick one from this site, or bring an idea of your own.' },
-      { title: 'Meet online, one-to-one', text: 'The learner writes the code. I ask questions, and help when they get stuck.' },
+      { title: 'Meet online, one-to-one', text: 'The learner writes the code. I ask questions, and help when they get stuck. Near Steamboat Springs? We can meet in person.' },
     ],
   },
 
