@@ -107,6 +107,8 @@ This one is for students who have already written some programs of their own. If
     text: `
 I’m a teacher, a programmer, and a maker of things. I’ve taught computer science and physics at Exeter and Andover, and in the physics and architecture departments at the University of Colorado. I have a master’s in education from Harvard. I’ve also founded software startups, painted houses, sold bicycles, interned to a former National Security Advisor, been the CTO of an educational technology company, and spent seven years as the global technology advisor in a private equity firm.
 
+I don’t have a degree in mathematics. Or computer science. Or physics. But I love to teach all three, especially at the same time.
+
 I’m passionate about what happens when a student doesn’t know what to do next. That’s where the real learning is, and I want students to get comfortable there: notice what’s wrong, wonder why, try something else. I love the moment when math stops being something to memorize and becomes something you use to accomplish something you care about.
 
 And it’s not really about the math, or even the coding. It’s about learning the skills of perseverance, curiosity, problem-solving, [asking questions](#read-blacksmith), and knowing *what to do when you don’t know what to do* that will be useful in any career.
