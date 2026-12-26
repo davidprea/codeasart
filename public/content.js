@@ -25,7 +25,7 @@ const SITE = {
     steps: [
       { title: 'Write to me', text: 'Tell me a little about the learner, and what they’re curious about.' },
       { title: 'Choose a course', text: 'Pick one from this site, or bring an idea of your own.' },
-      { title: 'Meet online, one-to-one', text: 'The learner writes the code. I ask questions, and help when they get stuck. Near Steamboat Springs? We can meet in person.' },
+      { title: 'Meet online, one-to-one', text: 'The learner writes the code, and gets good questions and help when they’re stuck. Near Steamboat Springs? We can meet in person.' },
     ],
   },
 
@@ -80,21 +80,21 @@ This one is for students who have already written some programs of their own. If
 
   approach: {
     title: 'What do you do when you don’t know what to do?',
-    intro: 'School is good at teaching what to know and how to do things. I care most about the moment when both run out. That is where creativity, persistence and judgment come from, and it is what I try to teach.',
+    intro: 'School is good at teaching what to know and how to do things. But what do you do when both run out? That is where creativity, persistence and judgment come from, and it’s what you’ll practice here.',
     ideas: [
-      { img: 'ally.svg', title: 'I’m your ally, not your judge', text: 'It is hard to take risks in front of someone who is grading you. I don’t give grades. My job is to help you do something difficult.' },
+      { img: 'ally.svg', title: 'You get an ally, not a judge', text: 'It is hard to take risks in front of someone who is grading you. You won’t get grades. You will learn to do difficult things.' },
       { img: 'process.svg', title: 'The process matters more than the product', text: 'Coaches watch, give feedback and watch again. We work the same way, and you keep a journal of drafts, wrong turns and fixes. That record shows what you learned.' },
       { img: 'maths.svg', title: 'Real questions come without an answer key', text: 'You will make guesses, test them and sometimes be wrong. Slow, careful thinking and second tries count for more here than quick right answers.', read: 'maths' },
       { img: 'joint.svg', title: 'You learn by making things', text: 'Every course ends in something you built and can show to people. If you don’t care about the thing you are making, we change the thing.' },
-      { img: 'primes.svg', title: 'A good task keeps you playing', text: 'I watch what happens after your program works. If you keep playing with it because it gives you pleasure, it was a good task. If you confirm that it works and then ignore it, it wasn’t a good choice, and I look for a better one. With prime factors, students almost always start typing in bigger and bigger numbers.', link: ['#course-primes', 'See the number theory course'] },
+      { img: 'primes.svg', title: 'A good task keeps you playing', text: 'What do you do after your program works? If you keep playing with it because it gives you pleasure, it was a good task. If you confirm that it works and then ignore it, it wasn’t a good choice, and you deserve a better one. With prime factors, students almost always start typing in bigger and bigger numbers.', link: ['#course-primes', 'See the number theory course'] },
       { img: 'telescope.svg', title: 'AI changes what is worth learning', text: 'AI can write a lot of code. Deciding what to build, noticing when it’s wrong and understanding why it works are still up to you.' },
     ],
     // "groups" adds the small-groups line and its contact link. "planned" marks something that isn't on offer yet.
     together: {
       title: 'Learning with other people',
       items: [
-        { title: 'Learning with peers', text: 'I think peers are critical for learning. I hope to bring learners together in groups where they help each other solve problems, without needing me.', groups: true },
-        { title: 'Showing your work to an audience', text: 'Ron Berger impressed on me how much public performance matters in learning. I want learners to present to each other about what they are working on. Later, I’d like to have a showcase of student projects, each introduced and explained by its author, with no real names.', planned: true },
+        { title: 'Learning with peers', text: 'Peers are critical for learning. In a group, you help each other solve problems, without needing a teacher.', groups: true },
+        { title: 'Showing your work to an audience', text: 'Public performance matters in learning, an idea that owes a lot to <a href="https://hthgse.edu/podcasts/s03e22-ron-berger-on-presentations-of-learning/">Ron Berger</a>. You’ll present what you’re working on to other learners. Later, there will be a showcase of student projects, each introduced and explained by its author, with no real names.', planned: true },
       ],
     },
   },
