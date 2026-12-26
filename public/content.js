@@ -61,7 +61,7 @@ const SITE = {
 
 You start with a cube. To turn it, you have to work out where every corner goes, and the math that does that is the math behind computer graphics. It’s also at the heart of artificial intelligence, which runs on the same kind of calculation at an enormous scale.
 
-This one is for students who have already written some programs of their own.`,
+This one is for students who have already written some programs of their own. If you haven’t had algebra yet, the learning curve will be steeper…but you’ll come out of it knowing some algebra.`,
       make: ['A wireframe cube you can spin', 'Solid shapes with light and shadow', 'A small scene to move through'],
       meet: ['Coordinates in three dimensions', 'Matrices: one tool for turning, stretching and moving anything', 'Organizing a program as it gets bigger'],
       read: [] },
