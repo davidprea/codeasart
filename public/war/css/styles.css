@@ -1,0 +1,39 @@
+#tooltip {
+	display:none;
+	position:fixed;
+	border:1px solid black;
+	background-color:white;
+	border-radius:5px;
+	padding:5px;
+}
+
+circle.datum {
+	cursor:pointer;
+	stroke:black;
+	stroke-width:0.5;
+}
+
+img.card {
+	padding:2px;
+}
+
+#cards {
+	position:absolute;
+	border:2px solid #888888;
+	border-radius:8px;
+	background-color:white;
+	margin:2px;
+	display:none;
+	padding:0px 4px 0px 4px;
+}
+
+#close_cards {
+	position:relative;
+	left:2px;
+	top:2px;
+	cursor:pointer;
+}
+
+.all_cards {
+	display:inline;
+}
