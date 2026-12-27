@@ -19,7 +19,7 @@ const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
-const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img)}<div><p class="kind ${p.type}">${p.type === 'learn' ? 'For learners' : 'Essay'}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
+const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${p.type === 'learn' ? 'For learners' : 'Essay'}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 /* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
@@ -69,7 +69,7 @@ const pages = {
 
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
-      band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.text}</p></div>${pic(p.img)}</div>`)
+      band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.text}</p></div>${pic(p.img, p.alt)}</div>`)
       + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
       + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : '') + teacher,
       run: live ? mandel : null }; },

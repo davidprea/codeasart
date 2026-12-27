@@ -118,14 +118,14 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
   },
 
   library: [
-    { id: 'pool', type: 'essay', img: 'pool.svg', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.' },
-    { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', title: 'The math behind the Mandelbrot set', text: 'Square a number, add a constant, repeat. That one short rule draws a shape with endless detail.', course: 'fractals' },
-    { id: 'sourdough', type: 'essay', img: 'bread.svg', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.' },
-    { id: 'why', type: 'essay', img: 'binary.svg', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.' },
-    { id: 'patterns', type: 'essay', img: 'chess.webp', title: 'Seeing in Patterns, Thinking in Code', text: 'Programming is like playing chess with the Devil, if you could take back as many moves as you like.' },
-    { id: 'war', type: 'essay', img: 'war.svg', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.' },
-    { id: 'blacksmith', type: 'essay', img: 'anvil.svg', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.' },
-    { id: 'maths', type: 'essay', img: 'maths.svg', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.' },
+    { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.' },
+    { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'The math behind the Mandelbrot set', text: 'Square a number, add a constant, repeat. That one short rule draws a shape with endless detail.', course: 'fractals' },
+    { id: 'sourdough', type: 'essay', img: 'sourdough.webp', alt: 'A round sourdough loaf with a pair of curly braces cut into its crust', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.' },
+    { id: 'why', type: 'essay', img: 'why.webp', alt: 'Two laughing girls at a dinner table, counting on their fingers', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.' },
+    { id: 'patterns', type: 'essay', img: 'chess.webp', alt: 'A calm young man moving a chess piece while the Devil, across the board, clutches his head', title: 'Seeing in Patterns, Thinking in Code', text: 'Programming is like playing chess with the Devil, if you could take back as many moves as you like.' },
+    { id: 'war', type: 'essay', img: 'war.webp', alt: 'Thousands of orange and purple dots, crowded together at the left and thinning out to the right', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.' },
+    { id: 'blacksmith', type: 'essay', img: 'blacksmith.webp', alt: 'A blacksmith leaning on an anvil, frowning at a bent piece of glowing steel', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.' },
+    { id: 'maths', type: 'essay', img: 'maths.webp', alt: 'Chalk drawing: neat rows of identical rectangles break loose and turn into a colorful spiral', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.' },
   ],
 
 

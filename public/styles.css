@@ -54,7 +54,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .level,.card .level{font-size:16px;font-weight:700;color:var(--teal)}.deep .level{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:32px 28px}
 .card{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;color:var(--ink);text-decoration:none}
-.card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-bottom:1px solid #d3d8d5}
 .card div{padding:20px 22px 26px;display:grid;gap:10px;align-content:start}
 .card p{font-size:17px;line-height:1.55;color:var(--soft)}
 .card .kind,.kind{font-size:15px;font-weight:650;color:var(--teal)}.card .essay,.essay{color:var(--rust)}
