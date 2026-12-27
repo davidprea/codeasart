@@ -6,7 +6,7 @@ When I code I am Geppetto, creating toys that take on a life of their own. And a
 
 When I code I am nudging a patch of snow, just the right one, that releases an avalanche, a cascading wave that grows and roars, knocking loose and gathering to itself countless ones and zeroes, until at last it thunders into view on a glowing screen, revealing secrets that it has unearthed in its computational fury.
 
-Coding has a similarity to mathematics…not math class, but real mathematics…which has been compared to “playing chess with the Devil.” The Devil is vastly more skilled than you, and will beat you every time, so you play with a special rule: you can always take back as many moves as you like, and sometimes you try something that gets you a little bit further…before she checkmates you. Again. That is what programming is like, too: you try something, you fail, you ask why, you find a better approach, you make a little more progress, you fail again, you keep trying.
+Coding has a similarity to mathematics…not math class, but real mathematics…which the mathematician Charles Fefferman has compared to “playing chess with the Devil.” The Devil is vastly more skilled than you, and will beat you every time, so you play with a special rule: you can always take back as many moves as you like, and sometimes you try something that gets you a little bit further…before she checkmates you. Again. That is what programming is like, too: you try something, you fail, you ask why, you find a better approach, you make a little more progress, you fail again, you keep trying.
 
 Eventually…not always…you win. You beat the Devil. Who doesn’t love beating the Devil?
 
