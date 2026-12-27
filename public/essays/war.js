@@ -56,7 +56,7 @@ Turns out that made all the difference. When I went back and created a separate 
 
 ## The Answer
 
-With our code debugged, we ran 5,000 games and found the average number of turns per game: 228.
+With our code debugged, we ran 5,000 games and found the average number of turns per game: 238.
 
 Then, just because we could, we graphed the data. And put it on the web:
 
