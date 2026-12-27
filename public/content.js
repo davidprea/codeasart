@@ -32,7 +32,7 @@ const SITE = {
   /* The "good fit" section on the home page. Theme pages link to it. */
   fit: {
     title: 'Is this a good fit for my child (or me)?',
-    lead: 'Bored in math class. Then someone hands them a real puzzle, and you can’t get them to stop.',
+    lead: 'Capable of math. Uninspired by math class.',
     listTitle: 'This might be your child if they:',
     list: ['are bored by most math lessons, but light up at a harder puzzle', 'will keep playing with a problem after finding the “right” answer, but only if they find the problem interesting'],
     note: 'They don’t have to be “good at math.” They may even think they’re bad at it.',
