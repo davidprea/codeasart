@@ -31,7 +31,7 @@ const prose = t => t.trim().split(/\n\s*\n/).map(b => {
 }).join('\n').replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ol>${m}</ol>`);
 
 /* ---------- quotes on the home page ---------- */
-const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `<small>${q.from}</small>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
+const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure${q.text.length > 120 ? ' class="long"' : ''}><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `<small>${q.from}</small>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
 function rotateQuotes() {
   const all = $$('.quoteset figure'), next = $('#nextquote'); let at = Math.floor(Math.random() * all.length);
   const show = i => { at = i % all.length; all.forEach((f, n) => f.classList.toggle('on', n === at)); };

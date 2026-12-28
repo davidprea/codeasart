@@ -91,6 +91,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .quotes{padding-block:clamp(52px,6vw,80px)}.quotes .in{display:grid;gap:32px;justify-items:center;text-align:center}.quoteset{display:grid;align-items:center}
 .quoteset figure{grid-area:1/1;display:grid;gap:22px;visibility:hidden;opacity:0;transition:opacity .9s,visibility 0s .9s}.quoteset .on{visibility:visible;opacity:1;transition:opacity 1.2s .9s,visibility 0s .9s}
 .quoteset blockquote{margin:0}.quoteset blockquote p{hyphens:none;font-size:clamp(28px,4.4vw,52px);line-height:1.25;font-weight:450;font-style:italic;color:#fff;max-width:32ch;margin:0 auto;text-wrap:balance}
+.quoteset .long blockquote p{font-size:clamp(23px,3.4vw,40px);max-width:40ch}
 .quoteset figcaption{font-weight:650;font-size:20px;color:var(--mint)}.quoteset small{display:block;font-size:16px;font-weight:400;color:#d5e8e4}
 @media(prefers-reduced-motion:reduce){.quoteset figure,.quoteset .on{transition:none}}
 @media(max-width:860px){.hero,.split,.split.bio,.fits,.lab{grid-template-columns:minmax(0,1fr)}.bio img{order:-1;max-width:320px}.idea:nth-child(even) img{order:0}}
