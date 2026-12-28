@@ -14,12 +14,15 @@ const band = (cls, html) => `<section class="band ${cls}"><div class="in">${html
 const top = (h, p = '', more = '') => band('deep', `<div class="stack"><h1 tabindex="-1">${h}</h1>${p && `<p class="lead">${p}</p>`}${more}</div>`);
 const what = `<p class="what">${SITE.what}</p>`;
 const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}" width="1199" height="1312">`;
-// Closes library and essay pages, for visitors who never saw the home page.
+// Closes the Library page, for visitors who never saw the home page.
 const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the courses</a>${talk('Lessons', 'line')}</div></div></div>`);
+// Closes each essay and learning resource, in the piece's own column.
+const ending = p => `<aside class="ending">${face}<div><p>${p.end}</p><p>${SITE.ending[0]}<a href="${mail(p.title)}">${SITE.ending[1]}</a>${SITE.ending[2]}</p></div></aside>`;
+const kind = p => p.type === 'learn' ? 'Learning resource' : 'Essay';
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
-const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${p.type === 'learn' ? 'For learners' : 'Essay'}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
+const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${kind(p)}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 /* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
@@ -73,7 +76,7 @@ const pages = {
     + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
     + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
 
-  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'For learners'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
+  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
     run() {
       const show = k => { shown = k; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === k)); $('#cards').innerHTML = SITE.library.filter(p => k === 'all' || p.type === k).map(pieceCard).join(''); };
       $$('[data-show]').forEach(b => b.onclick = () => show(b.dataset.show)); show(shown);
@@ -81,9 +84,9 @@ const pages = {
 
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
-      band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p></div>${pic(p.img, p.alt)}</div>`)
-      + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text, e.parts)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
-      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : '') + teacher,
+      band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p></div>${pic(p.img, p.alt)}</div>`)
+      + (live ? mandelArticle(ending(p)) : band('white', `<article class="prose essay-text">${prose(e.text, e.parts)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
+      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
       run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
 
   about: () => ({ title: SITE.about.title, html: top(SITE.about.title)
@@ -104,9 +107,9 @@ function spiral() {
   s.oninput = () => { cancelAnimationFrame(raf); draw(); }; sizer = new ResizeObserver(draw); sizer.observe(c);
 }
 
-const mandelArticle = band('white', `<div class="prose"><figure class="opener"><blockquote><p>“Hardware has limitations, software doesn’t.”</p></blockquote><figcaption>Anonymous, from “Real Computer Scientists Don’t Write Code”</figcaption></figure><p>Neither does the Mandelbrot set. However far you zoom in, you never reach a smooth edge. Your computer, though, will eventually run out of room to process it. The one on this page stops after 25 zooms. The set keeps going.</p><p class="lead">Pick a point on the page and call it <i>c</i>. Start with zero. Square it and add <i>c</i>. Take the answer, square it and add <i>c</i> again. Keep going.</p><p>For some points the numbers run away and get huge. For others they stay small forever, however long you wait. The Mandelbrot set is every point where they stay small.</p></div>`)
+const mandelArticle = end => band('white', `<div class="prose"><figure class="opener"><blockquote><p>“Hardware has limitations, software doesn’t.”</p></blockquote><figcaption>Anonymous, from “Real Computer Scientists Don’t Write Code”</figcaption></figure><p>Neither does the Mandelbrot set. However far you zoom in, you never reach a smooth edge. Your computer, though, will eventually run out of room to process it. The one on this page stops after 25 zooms. The set keeps going.</p><p class="lead">Pick a point on the page and call it <i>c</i>. Start with zero. Square it and add <i>c</i>. Take the answer, square it and add <i>c</i> again. Keep going.</p><p>For some points the numbers run away and get huge. For others they stay small forever, however long you wait. The Mandelbrot set is every point where they stay small.</p></div>`)
   + band('', `<div class="lab"><canvas id="mb" tabindex="0" role="img" aria-label="The Mandelbrot set. Click a point to follow its path; arrow keys move the point."></canvas><div class="side"><h3>Click anywhere on the picture</h3><p id="mbsay" role="status"></p><ol id="mbsteps"></ol><div class="row deep" style="background:none"><button class="btn" id="mbin" type="button">Zoom in here</button><button class="btn line" id="mbout" type="button">Start over</button></div></div></div>`)
-  + band('white', `<div class="prose"><h2>Where do the colors come from?</h2><p>The dark middle is the set itself. Outside it, the color shows how many steps a point takes to escape. Points near the edge hold on longest, which is why the edge glows.</p><h2>How can a point be a number?</h2><p>Each point is a complex number. It has two parts: how far across (the real part), and how far up (the imaginary part). Squaring one stretches it and turns it around the center. Do that again and again and the path spirals, hops or flies away.</p><h2>Something to try</h2><p>Click just inside the edge, then just outside it. Two points that are almost touching can end up with completely different paths.</p></div>`);
+  + band('white', `<div class="prose"><h2>Where do the colors come from?</h2><p>The dark middle is the set itself. Outside it, the color shows how many steps a point takes to escape. Points near the edge hold on longest, which is why the edge glows.</p><h2>How can a point be a number?</h2><p>Each point is a complex number. It has two parts: how far across (the real part), and how far up (the imaginary part). Squaring one stretches it and turns it around the center. Do that again and again and the path spirals, hops or flies away.</p><h2>Something to try</h2><p>Click just inside the edge, then just outside it. Two points that are almost touching can end up with completely different paths.</p>${end}</div>`);
 function mandel() {
   const c = $('#mb'), g = c.getContext('2d'); let v = { x: -.6, y: 0, w: 3.3 }, p = { x: -.12, y: .72 }, img;
   const stops = [[6, 54, 61], [14, 124, 123], [143, 227, 203], [255, 216, 77], [255, 255, 255]];

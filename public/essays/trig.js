@@ -1,4 +1,4 @@
-/* Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; - starts a bullet; ## is a heading; {{triangles}}, {{circle}}, {{formulas}}, {{example}} and {{talk}} are the pieces just below. */
+/* Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; - starts a bullet; ## is a heading; {{triangles}}, {{circle}}, {{formulas}} and {{example}} are the pieces just below. */
 {
 const power = n => n === 1 ? '<mi>x</mi>' : `<msup><mi>x</mi><mn>${n}</mn></msup>`;
 const formula = (name, start, terms) => `<math display="block"><mi>${name}</mi><mspace width=".2em"/><mi>x</mi><mo>=</mo>${start}${terms.map(([n, under], i) => `<mo>${i % 2 ? '+' : '−'}</mo><mfrac>${power(n)}<mn>${under}</mn></mfrac>`).join('')}<mo>+</mo><mo>⋯</mo></math>`;
@@ -22,7 +22,6 @@ ESSAYS.trig = { parts: {
     <tr><td><i>x</i></td><td>0.5236</td><td>0.5236</td></tr>
     <tr><td>− <i>x</i>³/6</td><td>−0.0239</td><td>0.4997</td></tr>
     <tr><td>+ <i>x</i>⁵/120</td><td>0.0003</td><td>0.5000</td></tr></tbody></table>`,
-  talk: () => `<p><a class="btn" href="mailto:${SITE.email}?subject=${encodeURIComponent('Trig from the Ground Up')}">Let’s talk</a></p>`,
   // Draws the circle for {{circle}}. The colors match the triangles: height, base and long side.
   run($) {
     const svg = $('#sweep'), slider = $('#angle'), button = $('#around'), cx = 340, cy = 220, R = 170;
@@ -120,7 +119,5 @@ A graph that gets closer and closer to the right curve shows *that* it works. I�
 I’d love to work on this with a few students who think it sounds interesting. Maybe I’ll learn something, too. You don’t need calculus. You do need to like messing around with a problem when nobody’s handing you the steps, including me.
 
 What we make could be a drawing, an animation, or something built out of string. We’ll know we have it when we can show it to someone who’s never seen the problem, not say a word, and they can tell *us* why the signs flip.
-
-{{talk}}
 ` };
 }

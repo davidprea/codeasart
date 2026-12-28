@@ -11,12 +11,16 @@ const SITE = {
     text: 'Each course is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
   },
 
-  /* Introduces David on the home page. "short" is used on library and essay pages. */
+  /* Introduces David on the home page. "short" is used on the Library page. */
   teacher: {
     title: 'I’m David, and I’ll be your mentor',
     text: 'I’ve taught computer science and physics at Exeter and Andover, and in the physics and architecture departments at the University of Colorado. I have a master’s in education from Harvard.',
     short: 'I’m David. I offer personal and small-group mentoring in coding and math.',
   },
+
+  /* Closes every library page, after the piece's own "end" line below. The middle part is an email link. */
+  ending: ['I mentor kids and adults in coding and math, one to one and in small groups. If that sounds like you, or someone you know, ', 'let’s talk', '.'],
+  byline: 'David, who mentors kids and adults in coding and math', // at the top of library pages, linked to About
 
   groups: 'Small groups start when a few learners are a good match. Interested?', // followed by a "Write to me" link
 
@@ -132,16 +136,26 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
   },
 
   library: [
-    { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.' },
-    { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.' },
-    { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals' },
-    { id: 'trig', type: 'learn', img: 'trig.webp', alt: 'A circle of green crops seen from the air, surrounded by golden grass, with a long irrigation arm reaching from its center to its edge', title: 'Trig from the Ground Up', text: 'You can find the sine of any angle with nothing but arithmetic. Want to help me figure out why?' },
-    { id: 'sourdough', type: 'essay', img: 'sourdough.webp', alt: 'A round sourdough loaf with a pair of curly braces cut into its crust', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.' },
-    { id: 'why', type: 'essay', img: 'why.webp', alt: 'Two laughing girls at a dinner table, counting on their fingers', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.' },
-    { id: 'patterns', type: 'essay', img: 'chess.webp', alt: 'A calm young man moving a chess piece while the Devil, across the board, clutches his head', title: 'Seeing in Patterns, Thinking in Code', text: 'Math (and Programming!) is like playing chess with the Devil, if you could take back as many moves as you like.' },
-    { id: 'war', type: 'essay', img: 'war.webp', alt: 'Thousands of orange and purple dots, crowded together at the left and thinning out to the right', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.' },
-    { id: 'blacksmith', type: 'essay', img: 'blacksmith.webp', alt: 'A blacksmith leaning on an anvil, frowning at a bent piece of glowing steel', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.' },
-    { id: 'maths', type: 'essay', img: 'maths.webp', alt: 'Chalk drawing: neat rows of identical rectangles break loose and turn into a colorful spiral', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.' },
+    { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.',
+      end: 'If you just thought of something they keep going back to, I’d love to hear what it is.' },
+    { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.',
+      end: 'You don’t need a swimming pool to find out that you can do hard things.' },
+    { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals',
+      end: 'If you kept clicking to see where the next point would go, you might enjoy writing the program that draws it.' },
+    { id: 'trig', type: 'learn', img: 'trig.webp', alt: 'A circle of green crops seen from the air, surrounded by golden grass, with a long irrigation arm reaching from its center to its edge', title: 'Trig from the Ground Up', text: 'You can find the sine of any angle with nothing but arithmetic. Want to help me figure out why?',
+      end: 'If you want to know why the signs flip, so do I.' },
+    { id: 'sourdough', type: 'essay', img: 'sourdough.webp', alt: 'A round sourdough loaf with a pair of curly braces cut into its crust', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.',
+      end: 'If you’re wondering whether coding might be your thing, that’s reason enough to try it.' },
+    { id: 'why', type: 'essay', img: 'why.webp', alt: 'Two laughing girls at a dinner table, counting on their fingers', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.',
+      end: 'If somebody at your dinner table would enjoy counting in binary, I’d like to meet them.' },
+    { id: 'patterns', type: 'essay', img: 'chess.webp', alt: 'A calm young man moving a chess piece while the Devil, across the board, clutches his head', title: 'Seeing in Patterns, Thinking in Code', text: 'Math (and Programming!) is like playing chess with the Devil, if you could take back as many moves as you like.',
+      end: 'If you’re still wondering why some numbers take so long, you’re already doing math.' },
+    { id: 'war', type: 'essay', img: 'war.webp', alt: 'Thousands of orange and purple dots, crowded together at the left and thinning out to the right', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.',
+      end: 'All of this started with a question from an eight-year-old. What would you like to find out?' },
+    { id: 'blacksmith', type: 'essay', img: 'blacksmith.webp', alt: 'A blacksmith leaning on an anvil, frowning at a bent piece of glowing steel', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.',
+      end: 'Noticing that something isn’t working, wondering why, trying something else: anybody can learn to do that.' },
+    { id: 'maths', type: 'essay', img: 'maths.webp', alt: 'Chalk drawing: neat rows of identical rectangles break loose and turn into a colorful spiral', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.',
+      end: 'You don’t have to like math class to like the extra credit problem.' },
   ],
 
 

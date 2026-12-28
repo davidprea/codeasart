@@ -81,6 +81,8 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .yes li::before{content:'';position:absolute;box-sizing:border-box;left:5px;top:3px;width:10px;height:18px;border:solid var(--deep);border-width:0 4px 4px 0;transform:rotate(42deg)}
 .no{background:var(--ground);border-radius:8px;padding:14px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.no p{font-size:17px;max-width:none}.no .row{flex-wrap:nowrap}
 .essay-text>ul{gap:4px}
+.ending{display:grid;grid-template-columns:100px minmax(0,1fr);gap:28px;align-items:center;margin-top:20px;padding-top:32px;border-top:3px solid var(--mint);font-size:21px;line-height:1.5}.ending .face{width:100%}.ending div{display:grid;gap:12px}.ending p:first-child{font-weight:650;color:var(--deep);text-wrap:balance}
+@media(max-width:480px){.ending{grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;font-size:19px}}
 .quote{font-size:clamp(28px,4vw,46px);line-height:1.2;font-weight:700;color:var(--deep)!important;max-width:22ch;text-wrap:balance}
 /* mandelbrot */
 .lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);background:#03262b;border-radius:10px;overflow:hidden;color:#fff}
