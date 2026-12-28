@@ -97,3 +97,21 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 @media(max-width:860px){.hero,.split,.split.bio,.fits,.lab{grid-template-columns:minmax(0,1fr)}.bio img{order:-1;max-width:320px}.idea:nth-child(even) img{order:0}}
 @media(max-width:480px){.teacher{grid-template-columns:minmax(0,1fr)}.face{width:150px}nav{gap:0 14px}nav a{font-size:15px}.btn[data-show]{padding:8px 15px}}
 @media(max-width:350px){nav{gap:0 10px}}
+/* fractions in "Staring at the Ceiling" */
+.lz-wrap{overflow-x:auto}.lz{border-collapse:collapse;font-variant-numeric:tabular-nums}.lz th{font-size:16px;font-weight:650;color:var(--soft)}.lz td{text-align:center}
+.fr{display:inline-grid;text-align:center;line-height:1.2;vertical-align:middle;white-space:nowrap}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 5px 1px}.fr span+span{padding:1px 5px 0}
+.lz-halves{width:100%}.lz-halves th{text-align:left;padding-right:12px;line-height:1.25}.lz-halves td{padding:12px 6px;white-space:nowrap}.lz-halves tr+tr{border-top:1px solid #d3d8d5}.lz-halves tr:last-child td{color:var(--rust);font-weight:650}
+.lz-play{background:var(--ground);border-radius:8px;padding:22px clamp(12px,4vw,32px);display:grid;gap:14px;justify-items:center}
+.lz-cancel{font-size:20px}.lz-cancel td{padding:5px clamp(6px,2.4vw,18px);height:60px}.lz-cancel th{padding:0 6px 6px}.lz-cancel .dots{font-size:26px;line-height:1}
+.x{position:relative;display:inline-block;padding:0 5px;transition:color .3s}.x::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:2px;background:var(--rust);transform:rotate(-24deg) scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.x.off{color:#7b898b}.x.off::after{transform:rotate(-24deg) scaleX(1);transform-origin:50% 50%}
+.lz-control{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;width:100%;max-width:420px}.lz-control label{font-size:17px;font-weight:650}.lz-control input{accent-color:var(--teal)}
+.lz-say{min-height:58px;display:flex;align-items:center;gap:.3em;font-weight:650}
+.lz-shrink{background:var(--deep);color:#fff;border-radius:8px;padding:clamp(20px,4vw,32px);display:grid;gap:20px}.lz-shrink p{font-size:clamp(23px,3vw,30px);line-height:1.25;font-weight:700;color:var(--sun);text-wrap:balance}
+.lz-shrink>div{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.lz-shrink>div>div{display:grid;gap:8px;justify-items:center}.lz-shrink small{font-size:15px;white-space:nowrap}
+.lz-shrink .fr span:first-child{border-bottom-width:.06em}.lz-shrink .s0{font-size:46px}.lz-shrink .s1{font-size:34px}.lz-shrink .s2{font-size:24px}.lz-shrink .s3{font-size:16px}.lz-shrink .s4{font-size:10px}
+.latin{position:relative;margin:0;display:grid;gap:10px}.latin button{all:unset;cursor:help;border-radius:8px}.latin button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}.latin img{border-radius:8px;width:100%}
+.latin span{display:none;font:700 32px/1.2 Tangerine,cursive;color:#3b2616;background:#f5e3bd;border-radius:8px;padding:18px}@media(max-width:520px){.latin img{display:none}.latin span{display:block}}
+.latin figcaption{margin:0;font-size:16px;color:var(--soft)}.latin .pop{position:absolute;z-index:2;left:clamp(8px,3vw,24px);right:clamp(8px,3vw,24px);top:calc(100% + 4px);background:var(--deep);color:#fff;border-radius:8px;padding:16px 20px;font-size:18px;line-height:1.5;box-shadow:0 8px 24px #0004;visibility:hidden;opacity:0;transition:opacity .2s}.latin .pop.up{top:auto;bottom:calc(100% - 14px)}.latin .pop.on{visibility:visible;opacity:1}
+@media(max-width:480px){.lz-shrink>div>div:nth-child(4){display:none}.lz-shrink small{font-size:14px}.lz-halves th{font-size:15px;padding-right:4px}.lz-halves td{padding:10px 3px;font-size:16px}.lz-halves td:nth-child(6){display:none}}
+@media(prefers-reduced-motion:reduce){.x,.x::after{transition:none}}

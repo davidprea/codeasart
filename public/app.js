@@ -24,7 +24,8 @@ const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 /* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
 const inline = t => esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|#[\w-]+)\)/g, '<a href="$2">$1</a>');
-const prose = t => t.trim().split(/\n\s*\n/).map(b => {
+const prose = (t, parts) => t.trim().split(/\n\s*\n/).map(b => {
+  const part = parts && /^\{\{(\w+)\}\}$/.exec(b); if (part) return parts[part[1]]();
   const im = /^!\[([^\]]*)\]\((images\/[\w.-]+)\)(?:\n\*(.+)\*)?$/.exec(b);
   return im ? `<figure><img src="${im[2]}" alt="${esc(im[1])}">${im[3] ? `<figcaption>${esc(im[3])}</figcaption>` : ''}</figure>`
     : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
@@ -82,9 +83,9 @@ const pages = {
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
       band('deep', `<div class="split"><div class="stack"><p>${p.type === 'learn' ? 'For learners' : 'Essay'}, by <a href="#about">David</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.text}</p></div>${pic(p.img, p.alt)}</div>`)
-      + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
+      + (live ? mandelArticle : band('white', `<article class="prose essay-text">${prose(e.text, e.parts)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
       + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : '') + teacher,
-      run: live ? mandel : null }; },
+      run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
 
   about: () => ({ title: SITE.about.title, html: top(SITE.about.title)
     + band('white', `<div class="split bio"><div class="prose">${prose(SITE.about.text)}</div><img src="${SITE.about.photo}" alt="${SITE.about.alt}" width="1199" height="1312"></div>`)

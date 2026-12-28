@@ -130,6 +130,7 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
   },
 
   library: [
+    { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.' },
     { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.' },
     { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'The math behind the Mandelbrot set', text: 'Square a number, add a constant, repeat. That one short rule draws a shape with endless detail.', course: 'fractals' },
     { id: 'sourdough', type: 'essay', img: 'sourdough.webp', alt: 'A round sourdough loaf with a pair of curly braces cut into its crust', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.' },
