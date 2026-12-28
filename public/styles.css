@@ -75,7 +75,8 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .deep p a{color:var(--sun)}
 .fit{scroll-margin-top:32px;display:grid;gap:28px}.fit h2{outline:0}.fitlead{font-size:clamp(21px,2vw,25px);line-height:1.45;text-wrap:balance}
 .fit figcaption{margin-top:12px;color:var(--soft);text-wrap:balance}
-@media(min-width:861px){.fit{gap:24px}.fit .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+/* side by side: the picture starts level with the title, which wraps beside it as the screen narrows */
+@media(min-width:861px){.fit{gap:24px clamp(24px,5vw,64px);grid-template:auto 1fr auto/minmax(0,1.35fr) minmax(0,1fr)}.fit .split{display:contents}.fit figure{grid-area:1/2/3/3;margin-top:8px}.fit .no{grid-column:1/-1}}
 .yes li,.yes p{text-wrap:pretty}.yes{border-left:4px solid var(--mint);padding-left:22px;margin-top:8px;display:grid;gap:12px}.yes ul{list-style:none;display:grid;gap:10px}.yes li{position:relative;padding-left:32px}
 .yes li::before{content:'';position:absolute;box-sizing:border-box;left:5px;top:3px;width:10px;height:18px;border:solid var(--deep);border-width:0 4px 4px 0;transform:rotate(42deg)}
 .no{background:var(--ground);border-radius:8px;padding:14px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.no p{font-size:17px;max-width:none}.no .row{flex-wrap:nowrap}
