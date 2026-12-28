@@ -73,7 +73,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .prose h2{margin-top:16px}
 .essay-text{margin:0 auto;font-size:19px;line-height:1.65;overflow-wrap:break-word}.essay-text ol{padding-left:28px;display:grid;gap:10px}.essay-text figcaption{margin-top:8px;font-size:16px;color:var(--soft)}
 .deep p a{color:var(--sun)}
-.fit{scroll-margin-top:32px;display:grid;gap:28px}.fit h2{outline:0}.fitlead{font-size:clamp(21px,2vw,25px);line-height:1.45;text-wrap:balance}.fit .split img{aspect-ratio:2;object-fit:cover}
+.fit{scroll-margin-top:32px;display:grid;gap:28px}.fit h2{outline:0}.fitlead{font-size:clamp(21px,2vw,25px);line-height:1.45;text-wrap:balance}
 .fits{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px}.fits>div{border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
 .fits ul{list-style:none;display:grid;gap:14px}.fits li{position:relative;padding-left:38px}.fits li::before{content:'';position:absolute;box-sizing:border-box}
 .yes{background:var(--mint)}.yes li{font-size:20px;line-height:1.45}.yes li::before{left:6px;top:3px;width:11px;height:20px;border:solid var(--deep);border-width:0 4px 4px 0;transform:rotate(42deg)}
