@@ -31,7 +31,7 @@ const prose = t => t.trim().split(/\n\s*\n/).map(b => {
 }).join('\n').replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ol>${m}</ol>`);
 
 /* ---------- quotes on the home page ---------- */
-const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `, <cite>${q.from}</cite>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
+const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `<small>${q.from}</small>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
 function rotateQuotes() {
   const all = $$('.quoteset figure'), next = $('#nextquote'); let at = Math.floor(Math.random() * all.length);
   const show = i => { at = i % all.length; all.forEach((f, n) => f.classList.toggle('on', n === at)); };
@@ -49,13 +49,13 @@ const pages = {
     turn(n * <b id="deg">137.5</b>)
     dot(distance = sqrt(n))</pre><div class="row"><label for="turn">Turn</label><input id="turn" type="range" min="90" max="180" step="0.1" value="137.5"><button class="btn line" id="nudge" type="button">Surprise me</button></div></div></div></section>`
     + band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.title}</h2><p class="lead soft">${SITE.teacher.text}</p><a href="#about">More about me</a></div></div>`)
+    + quoteBand()
     + band('', `<h2 style="margin-bottom:24px">${SITE.how.title}</h2><ol class="steps">${SITE.how.steps.map(s => `<li><h3>${s.title}</h3><p class="soft">${s.text}</p></li>`).join('')}</ol>`)
     + band('white', `<div class="fit" id="fit"><h2 tabindex="-1">${SITE.fit.title}</h2><div class="split"><div class="stack"><p class="fitlead">${SITE.fit.lead}</p><p>What’s a real puzzle? <a href="#read-maths">${piece('maths').title}</a></p></div><img src="images/puzzle.svg" alt="A page of identical problems, with one colorful puzzle among them" width="960" height="720"></div>
       <div class="fits"><div class="yes"><h3>${SITE.fit.listTitle}</h3>${list(SITE.fit.list)}<p>${SITE.fit.note}</p></div><div class="no"><h3>${SITE.fit.notTitle}</h3>${list(SITE.fit.notList)}</div></div>
       <div class="row"><h3>Not sure?</h3>${talk('Is this a good fit?')}</div></div>`)
     + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each course is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
       <a class="card" href="${mail('My own idea')}" style="background:var(--sun)"><div style="padding-top:28px"><h3>Have your own idea?</h3><p style="color:var(--ink)">Bring a question, a game or a half-finished project, and we’ll build the lessons around it.</p></div></a></div>`)
-    + quoteBand()
     + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How you’ll learn</a></div>${pic('unknown.svg', 'A solid path that ends and fans out into dotted ones')}</div>`)
     + band('', `<div class="row between" style="margin-bottom:28px"><h2>From the library</h2><a href="#library">See everything</a></div><div class="grid">${['pool', 'mandelbrot', 'sourdough'].map(i => pieceCard(piece(i))).join('')}</div>`),
     run() { spiral(); rotateQuotes(); } }),

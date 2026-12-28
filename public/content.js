@@ -82,6 +82,10 @@ This one is for students who have already written some programs of their own. If
   quotes: [
     { text: 'A mathematician, like a painter or poet, is a maker of patterns.', by: 'G. H. Hardy', from: 'A Mathematician’s Apology' },
     { text: 'We have to try to cure our faults by attention and not by will.', by: 'Simone Weil', from: 'Gravity and Grace' },
+    { text: 'The Analytical Engine weaves algebraical patterns just as the Jacquard⁠-⁠loom weaves flowers and leaves.', by: 'Ada Lovelace', from: 'Notes on the Analytical Engine, 1843' },
+    { text: 'For the mind does not require filling like a bottle, but rather, like wood, it only requires kindling.', by: 'Plutarch', from: 'On Listening to Lectures' },
+    { text: 'It is impossible to be a mathematician without being a poet in soul.', by: 'Sofia Kovalevskaya', from: 'from a letter' },
+    { text: 'The intelligence only grows and bears fruit in joy.', by: 'Simone Weil', from: 'Reflections on the Right Use of School Studies' },
   ],
 
   approach: {
