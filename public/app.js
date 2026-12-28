@@ -17,7 +17,7 @@ const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}
 // Closes the Library page, for visitors who never saw the home page.
 const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the courses</a>${talk('Lessons', 'line')}</div></div></div>`);
 // Closes each essay and learning resource, in the piece's own column.
-const ending = p => `<aside class="ending">${face}<div><p>${p.end}</p><p>${SITE.ending[0]}<a href="${mail(p.title)}">${SITE.ending[1]}</a>${SITE.ending[2]}</p></div></aside>`;
+const ending = p => `<aside class="ending">${face}<div><p><strong>${p.end[0]}</strong> ${p.end[1]}</p><p>${SITE.ending[0]}<a href="${mail(p.title)}">${SITE.ending[1]}</a>${SITE.ending[2]}</p></div></aside>`;
 const kind = p => p.type === 'learn' ? 'Learning resource' : 'Essay';
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';

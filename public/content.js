@@ -18,8 +18,8 @@ const SITE = {
     short: 'I’m David. I offer personal and small-group mentoring in coding and math.',
   },
 
-  /* Closes every library page, after the piece's own "end" question below. The middle part is an email link. */
-  ending: ['If you have a story of your own, or an idea you think I’d like, I’d love to hear it. I also mentor kids and adults in coding and math, one to one and in small groups. ', 'Write to me', '.'],
+  /* Closes every library page, after the piece's own "end" below (a question in bold, then an invitation). The middle part is an email link. */
+  ending: ['Other stories and ideas are welcome, too. I also mentor kids and adults in coding and math, one to one and in small groups. ', 'Write to me', '.'],
   byline: 'David, who mentors kids and adults in coding and math', // at the top of library pages, linked to About
 
   groups: 'Small groups start when a few learners are a good match. Interested?', // followed by a "Write to me" link
@@ -137,25 +137,25 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
 
   library: [
     { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.',
-      end: 'What has held your attention lately, or your child’s, without anybody asking it to?' },
+      end: ['What has held your attention lately, or your child’s, without anybody asking it to?', 'I’d love to know what it was.'] },
     { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.',
-      end: 'Have you, or your kids, ever pulled off something you were told was impossible?' },
+      end: ['Have you, or your kids, ever pulled off something you were told couldn’t be done?', 'I want to hear that story.'] },
     { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals',
-      end: 'What’s the strangest spot you found in there?' },
+      end: ['Why do you think I put “infinity” in the title?', 'There’s more than one good answer. Write and tell me yours.'] },
     { id: 'trig', type: 'learn', img: 'trig.webp', alt: 'A circle of green crops seen from the air, surrounded by golden grass, with a long irrigation arm reaching from its center to its edge', title: 'Trig from the Ground Up', text: 'You can find the sine of any angle with nothing but arithmetic. Want to help me figure out why?',
-      end: 'Can you see why the signs flip? Or does it bug you that you can’t?' },
+      end: ['If you can explain to me why the signs flip, please do.', 'I’d really like to know.'] },
     { id: 'sourdough', type: 'essay', img: 'sourdough.webp', alt: 'A round sourdough loaf with a pair of curly braces cut into its crust', title: 'Source Code and Sourdough', text: 'With all the advances in AI-generated code, why should anybody learn to code? For the same reason people still bake bread.',
-      end: 'What do you make by hand, even though you could just buy it?' },
+      end: ['Is there something you like to do that machines can do better and faster, but you like to do anyway? Why?', 'I’d love to hear about it.'] },
     { id: 'why', type: 'essay', img: 'why.webp', alt: 'Two laughing girls at a dinner table, counting on their fingers', title: 'Why am I doing this?', text: 'One evening I taught a friend’s two daughters to count in binary. Nobody got a grade for it.',
-      end: 'Is there an idea somebody once showed you, outside of school, that you’ve never forgotten?' },
+      end: ['Is there an idea somebody once showed you, outside of school, that you’ve never forgotten?', 'I’d like to hear it, and who showed you.'] },
     { id: 'patterns', type: 'essay', img: 'chess.webp', alt: 'A calm young man moving a chess piece while the Devil, across the board, clutches his head', title: 'Seeing in Patterns, Thinking in Code', text: 'Math (and Programming!) is like playing chess with the Devil, if you could take back as many moves as you like.',
-      end: 'What’s something you thought you understood, until you had to explain it?' },
+      end: ['What’s something you thought you understood, until you had to explain it?', 'Tell me what tripped you up.'] },
     { id: 'war', type: 'essay', img: 'war.webp', alt: 'Thousands of orange and purple dots, crowded together at the left and thinning out to the right', title: 'The Game of War', text: 'When my younger son was 8, he asked how long a card game takes. We wrote some code to find out, and ran into a mystery.',
-      end: 'What has a kid asked you that you couldn’t answer?' },
+      end: ['What has a kid asked you that you couldn’t answer?', 'Send it to me. I collect those.'] },
     { id: 'blacksmith', type: 'essay', img: 'blacksmith.webp', alt: 'A blacksmith leaning on an anvil, frowning at a bent piece of glowing steel', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.',
-      end: 'What have you figured out by getting it wrong a few times first?' },
+      end: ['What have you figured out by getting it wrong a few times first?', 'I’d like to hear about the wrong tries, too.'] },
     { id: 'maths', type: 'essay', img: 'maths.webp', alt: 'Chalk drawing: neat rows of identical rectangles break loose and turn into a colorful spiral', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.',
-      end: 'Was there ever a math problem you actually enjoyed? What was it?' },
+      end: ['Was there ever a math problem you actually enjoyed?', 'Send it to me. I’d like to try it.'] },
   ],
 
 
