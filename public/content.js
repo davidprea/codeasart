@@ -33,7 +33,7 @@ const SITE = {
   fit: {
     title: 'Is this a good fit for my child (or me)?',
     lead: 'Capable of math. Uninspired by math class.',
-    caption: ['If your child (or you) likes to doodle in the margins, ', 'we should talk', '.'], // the middle part is an email link
+    caption: ['If your child (or you) would rather doodle in the margins than answer repetitive questions, ', 'we should talk', '.'], // the middle part is an email link
     listTitle: 'This might be your child if they:',
     list: ['are bored by most math lessons, but light up at a harder puzzle', 'will keep playing with a problem after finding the “right” answer, but only if they find the problem interesting'],
     note: 'They don’t have to be “good at math.” They may even think they’re bad at it.',
