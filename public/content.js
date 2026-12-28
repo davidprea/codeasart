@@ -155,7 +155,7 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
     { id: 'blacksmith', type: 'essay', img: 'blacksmith.webp', alt: 'A blacksmith leaning on an anvil, frowning at a bent piece of glowing steel', title: 'Why You Should Learn to Program. From a Blacksmith.', text: 'A blacksmith who doesn’t code noticed something about the programmers in his beginner classes.',
       end: ['What have you figured out by getting it wrong a few times first?', 'I’d like to hear about the wrong tries, too.'] },
     { id: 'maths', type: 'essay', img: 'maths.webp', alt: 'Chalk drawing: neat rows of identical rectangles break loose and turn into a colorful spiral', title: 'School Math vs. Real Math', text: 'I was bored in math class. The extra credit problem was the real math, and it was years before I understood that.',
-      end: ['Was there ever a math problem you actually enjoyed?', 'Send it to me. I’d like to try it.'] },
+      end: ['Was there ever a math problem you actually enjoyed?', 'Send it to me. I’d like to try it myself, and share it with others.'] },
   ],
 
 
