@@ -78,6 +78,12 @@ This one is for students who have already written some programs of their own. If
     { demo: 'map', title: 'Making maps with D3', text: 'Turn geographic data into interactive maps, using a JavaScript library called d3.js. This one isn’t for beginners: you’ll need some programming experience first.', try: 'Try it: press a button to change one word of the code, and the whole world changes shape.' },
   ],
 
+  /* Shown on the home page. Each visit starts on a random one, and it changes once a minute. */
+  quotes: [
+    { text: 'A mathematician, like a painter or poet, is a maker of patterns.', by: 'G. H. Hardy', from: 'A Mathematician’s Apology' },
+    { text: 'We have to try to cure our faults by attention and not by will.', by: 'Simone Weil', from: 'Gravity and Grace' },
+  ],
+
   approach: {
     title: 'What do you do when you don’t know what to do?',
     intro: 'School is good at teaching what to know and how to do things. But what do you do when both run out? That is where creativity, persistence and judgment come from, and it’s what you’ll practice here.',

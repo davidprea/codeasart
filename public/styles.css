@@ -87,6 +87,11 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .lab ol{margin:0;padding-left:26px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--mint)}
 .brand:has(small){font-size:26px;line-height:1.2}
 .brand small{display:block;font-size:15px;font-weight:500;line-height:1.35;color:#d5e8e4}
+/* quotes on the home page: all of them share one grid cell, so the page doesn't jump when the quote changes */
+.quotes .in{display:grid;gap:24px;justify-items:center;text-align:center}.quoteset{display:grid;align-items:center}
+.quoteset figure{grid-area:1/1;display:grid;gap:14px;visibility:hidden;opacity:0}.quoteset .on{visibility:visible;opacity:1;transition:opacity 1s}
+.quoteset blockquote{margin:0}.quoteset blockquote p{font-size:clamp(25px,3.2vw,38px);line-height:1.3;font-weight:650;color:#fff;max-width:26ch;margin:0 auto;text-wrap:balance}.quoteset figcaption{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){.quoteset .on{transition:none}}
 @media(max-width:860px){.hero,.split,.split.bio,.fits,.lab{grid-template-columns:minmax(0,1fr)}.bio img{order:-1;max-width:320px}.idea:nth-child(even) img{order:0}}
 @media(max-width:480px){.teacher{grid-template-columns:minmax(0,1fr)}.face{width:150px}nav{gap:0 14px}nav a{font-size:15px}.btn[data-show]{padding:8px 15px}}
 @media(max-width:350px){nav{gap:0 10px}}

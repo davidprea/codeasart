@@ -30,6 +30,17 @@ const prose = t => t.trim().split(/\n\s*\n/).map(b => {
     : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
 }).join('\n').replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ol>${m}</ol>`);
 
+/* ---------- quotes on the home page ---------- */
+const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `, <cite>${q.from}</cite>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
+function rotateQuotes() {
+  const all = $$('.quoteset figure'), next = $('#nextquote'); let at = Math.floor(Math.random() * all.length);
+  const show = i => { at = i % all.length; all.forEach((f, n) => f.classList.toggle('on', n === at)); };
+  show(at); if (!next) return;
+  // Once a minute, but not while someone is pointing at the quote. Pressing the button stops the timer.
+  quoteTimer = setInterval(() => { if (!$('.quotes').matches(':hover')) show(at + 1); }, 60000);
+  next.onclick = () => { clearInterval(quoteTimer); $('.quoteset').setAttribute('aria-live', 'polite'); show(at + 1); };
+}
+
 /* ---------- pages ---------- */
 const pages = {
   home: () => ({ html:
@@ -44,9 +55,10 @@ const pages = {
       <div class="row"><h3>Not sure?</h3>${talk('Is this a good fit?')}</div></div>`)
     + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each course is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
       <a class="card" href="${mail('My own idea')}" style="background:var(--sun)"><div style="padding-top:28px"><h3>Have your own idea?</h3><p style="color:var(--ink)">Bring a question, a game or a half-finished project, and we’ll build the lessons around it.</p></div></a></div>`)
+    + quoteBand()
     + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How you’ll learn</a></div>${pic('unknown.svg', 'A solid path that ends and fans out into dotted ones')}</div>`)
     + band('', `<div class="row between" style="margin-bottom:28px"><h2>From the library</h2><a href="#library">See everything</a></div><div class="grid">${['pool', 'mandelbrot', 'sourdough'].map(i => pieceCard(piece(i))).join('')}</div>`),
-    run() { spiral(); } }),
+    run() { spiral(); rotateQuotes(); } }),
 
   courses: () => ({ html: top('Courses', 'Each course is a set of live, one-to-one lessons online. All of them are open now.', `<p>${groups}</p>`) + band('', `<div class="grid">${SITE.courses.map(courseCard).join('')}</div>`)
     + band('white', SITE.futureCourses.map(c => `<div class="split idea">${c.demo === 'map' ? mapDemo.html() : pic(c.img)}<div class="stack"><p class="tbd">Future course, not open yet</p><h2>${c.title}</h2><p class="lead soft">${c.text}</p>${c.try ? `<p class="lead soft">${c.try}</p>` : ''}</div></div>`).join('')), run() { sizer = mapDemo.run($, $$); } }),
@@ -114,11 +126,11 @@ function mandel() {
 }
 
 /* ---------- router ---------- */
-let sizer = null, first = true;
+let sizer = null, quoteTimer = 0, first = true;
 const homeTitle = document.title; // set in index.html, for search engines
 const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['about', 'About']];
 function go() {
-  sizer?.disconnect(); sizer = null;
+  sizer?.disconnect(); sizer = null; clearInterval(quoteTimer);
   const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
   $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
   for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
