@@ -19,7 +19,7 @@ const SITE = {
   },
 
   /* Closes every library page, after the piece's own "end" question below. The middle part is an email link. */
-  ending: ['I’d love to hear about it. ', 'Write to me', '. I mentor kids and adults in coding and math, one to one and in small groups.'],
+  ending: ['If you have a story of your own, or an idea you think I’d like, I’d love to hear it. I also mentor kids and adults in coding and math, one to one and in small groups. ', 'Write to me', '.'],
   byline: 'David, who mentors kids and adults in coding and math', // at the top of library pages, linked to About
 
   groups: 'Small groups start when a few learners are a good match. Interested?', // followed by a "Write to me" link
