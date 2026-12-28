@@ -29,7 +29,7 @@ const prose = (t, parts) => t.trim().split(/\n\s*\n/).map(b => {
   const im = /^!\[([^\]]*)\]\((images\/[\w.-]+)\)(?:\n\*(.+)\*)?$/.exec(b);
   return im ? `<figure><img src="${im[2]}" alt="${esc(im[1])}">${im[3] ? `<figcaption>${esc(im[3])}</figcaption>` : ''}</figure>`
     : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
-}).join('\n').replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ol>${m}</ol>`);
+}).join('\n').replace(/(?:^<li>.*<\/li>\n?)+/gm, m => `<ol>${m}</ol>`);
 
 /* ---------- quotes on the home page ---------- */
 const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure${q.text.length > 120 ? ' class="long"' : ''}><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `<small>${q.from}</small>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);

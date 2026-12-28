@@ -115,3 +115,13 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .latin figcaption{margin:0;font-size:16px;color:var(--soft)}.latin .pop{position:absolute;z-index:2;left:clamp(8px,3vw,24px);right:clamp(8px,3vw,24px);top:calc(100% + 4px);background:var(--deep);color:#fff;border-radius:8px;padding:16px 20px;font-size:18px;line-height:1.5;box-shadow:0 8px 24px #0004;visibility:hidden;opacity:0;transition:opacity .2s}.latin .pop.up{top:auto;bottom:calc(100% - 14px)}.latin .pop.on{visibility:visible;opacity:1}
 @media(max-width:480px){.lz-shrink>div>div:nth-child(4){display:none}.lz-shrink small{font-size:14px}.lz-halves th{font-size:15px;padding-right:4px}.lz-halves td{padding:10px 3px;font-size:16px}.lz-halves td:nth-child(6){display:none}}
 @media(prefers-reduced-motion:reduce){.x,.x::after{transition:none}}
+
+/* Formulas and the worked example in Trig from the Ground Up */
+.formulas{display:grid;gap:14px;overflow-x:auto;padding:18px 20px;background:var(--ground);border-radius:10px;font-size:clamp(17px,4.6vw,23px)}
+.formulas math{display:block math;width:max-content;text-align:left}
+.sums{width:100%;max-width:460px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sums th,.sums td{padding:8px 10px 8px 0;text-align:left;border-bottom:1px solid #c9d1cf}.sums td+td,.sums th+th{text-align:right}
+.triangles{display:block;width:100%;height:auto;stroke-width:5;stroke-linecap:round}.triangles text{font:700 32px var(--face);stroke:none}
+.sweep{display:grid;gap:12px}.sweep svg{display:block;width:100%;height:auto;stroke-width:5;stroke-linecap:round}.sweep text{font:700 30px var(--face);stroke:#fff;stroke-width:7;stroke-linejoin:round;paint-order:stroke}
+.sweep .grip{cursor:grab;touch-action:none;stroke:none}.sweep .grip:active{cursor:grabbing}.sweep label{min-width:104px;font-weight:650}.sweep input{flex:1 1 180px;height:32px;accent-color:var(--teal)}.sweep output{font-variant-numeric:tabular-nums}
+.btn[hidden]{display:none}
