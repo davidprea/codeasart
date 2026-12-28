@@ -8,7 +8,7 @@ But…*why* is it amazing? What’s the actual benefit? I can’t claim it’s f
 
 Over the years I’ve tried articulating just why everybody should learn to code, often to students or their parents. For decades the stock answer from many programmers and computer scientists has been “because it teaches you to think logically.” That sounds important, and I happen to agree with it on the surface, but I also recognize that it sounds terribly vague to those who don’t already understand what it means. “Thinking logically” is a poor attempt to fit English language to a thought process programmers understand, but have trouble articulating.
 
-There are, of course, some practical reasons for learning to code. The most obvious is that when I first wrote this in 2021, there were still lots of programming jobs, and they paid pretty well. But between you and me (and I guess now the entire Internet) I wouldn’t want most of those jobs. In another post I’ll go into more detail why, but the vast majority of programming jobs have been sucked dry…intentionally…of the joyful qualities of coding.
+There are, of course, some practical reasons for learning to code. The most obvious is that there are lots of programming jobs, and they pay pretty well. (Or there were, when I first wrote this in 2021.) But between you and me (and I guess now the entire Internet) I wouldn’t want most of those jobs. In another post I’ll go into more detail why, but the vast majority of programming jobs have been sucked dry…intentionally…of the joyful qualities of coding.
 
 After trying to explain “why” for twenty or so years, I recently heard the best articulation of the answer from a blacksmith I know who doesn’t code.
 
