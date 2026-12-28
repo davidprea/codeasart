@@ -56,7 +56,7 @@ const pages = {
       <div class="no"><p><strong>${SITE.fit.notTitle}</strong> ${SITE.fit.notList.join(', ')}</p><div class="row"><strong>Not sure?</strong>${talk('Is this a good fit?')}</div></div></div>`)
     + band('', `<div class="stack" style="margin-bottom:28px"><h2>Pick something to be curious about</h2><p class="lead soft">Each course is a set of one-to-one lessons, paced to you.</p></div><div class="grid">${SITE.courses.map(courseCard).join('')}
       <a class="card" href="${mail('My own idea')}" style="background:var(--sun)"><div style="padding-top:28px"><h3>Have your own idea?</h3><p style="color:var(--ink)">Bring a question, a game or a half-finished project, and we’ll build the lessons around it.</p></div></a></div>`)
-    + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How you’ll learn</a></div>${pic('unknown.svg', 'A solid path that ends and fans out into dotted ones')}</div>`)
+    + band('white', `<div class="split"><div class="stack"><p class="quote">${SITE.approach.title}</p><p class="lead soft">${SITE.approach.intro}</p><a class="btn" href="#approach">How you’ll learn</a></div>${pic('bridge.webp', 'Linocut of a girl kneeling on a half-built rope bridge, laying the next plank as the far side disappears into mist')}</div>`)
     + band('', `<div class="row between" style="margin-bottom:28px"><h2>From the library</h2><a href="#library">See everything</a></div><div class="grid">${['pool', 'mandelbrot', 'sourdough'].map(i => pieceCard(piece(i))).join('')}</div>`),
     run() { spiral(); rotateQuotes(); } }),
 
