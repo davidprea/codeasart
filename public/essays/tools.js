@@ -126,7 +126,7 @@ That’s the whole program. Six lines. To see what’s holding it up, let’s ta
 Each time, a different thing goes missing, and nothing left in the program can replace it. So here’s what we were using:
 
 1. **Arithmetic.** Add, subtract, multiply, divide.
-2. **Booleans.** Questions with a true or false answer. Is this equal to that? Is it bigger? Smaller?
+2. **Comparisons.** Questions with a true or false answer. Is this equal to that? Is it bigger? Smaller? (The technical term for a true or false value is *Boolean*.)
 3. **Variables.** Names for values that can change.
 4. **Branches.** Go one way or another, depending on the answer.
 
