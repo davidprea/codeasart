@@ -131,12 +131,12 @@ function mandel() {
 /* ---------- router ---------- */
 let sizer = null, quoteTimer = 0, first = true;
 const homeTitle = document.title; // set in index.html, for search engines
-const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['about', 'About']];
+const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['sketchbook/', 'Sketchbook'], ['about', 'About']]; // a name ending in / is a page of its own, opened in a new tab
 function go() {
   sizer?.disconnect(); sizer = null; clearInterval(quoteTimer);
   const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
   $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
-  for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+  for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => i.endsWith('/') ? `<a href="${i}" target="_blank" rel="noopener" aria-label="${t} (opens in a new tab)">${t}</a>` : `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
   const name = p.title || (at !== 'home' && links.find(l => l[0] === at)?.[1]); document.title = name ? `${name} | ${SITE.name}` : homeTitle;
   p.run?.(); if (h === 'fit') { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
 }
