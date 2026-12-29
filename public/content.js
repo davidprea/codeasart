@@ -166,7 +166,7 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
        buildsOn: the reader needs these first. The page says so at the top.
        codeUses: only needed to write the code; the page makes sense without them.
      "Where to go next" at the end works itself out: first the pieces that build on this one, then the ones after it in learnOrder. */
-  learnOrder: ['drawing', 'voronoi', 'mandelbrot', 'trig'],
+  learnOrder: ['drawing', 'voronoi', 'chase', 'mandelbrot', 'trig'],
 
   library: [
     { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.',
@@ -178,6 +178,10 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
     { id: 'drawing', type: 'learn', img: 'drawing.webp', alt: 'A sailboat with a white sail and a red sail on a zigzag teal sea, under a gold sky', title: 'Drawing with Python', text: 'You only need 22 words to draw almost anything, make it move and have it follow your mouse. Here’s each one, with an example you can run.',
       tags: 'art, computer art, creative coding, graphics, animation, games, geometry, coordinates, beginners, Python, p5',
       end: ['What’s the first thing you drew that wasn’t on this page?', 'Send me a picture, or the code. I’d love to see it.'] },
+    { id: 'chase', type: 'learn', img: 'chase.svg', alt: 'A trail of circles curving toward a mouse pointer, close together at first and then farther and farther apart', title: 'Chase the Mouse', text: 'It’s easy to make a circle follow your mouse. Can you make it move as if it had mass: slow to start, and hard to stop?', course: 'physics',
+      buildsOn: ['drawing'],
+      tags: 'physics, Newton, laws of motion, mass, inertia, acceleration, braking, velocity, speed, animation, games, simulation, distance, Pythagorean theorem, Python, p5, Sketchbook',
+      end: ['What did your circle do that you didn’t expect?', 'Send me a link to it. I’d love to play with it.'] },
     { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals',
       codeUses: ['drawing'],
       tags: 'fractals, complex numbers, geometry, art, computer art, graphics, infinity, chaos, math',

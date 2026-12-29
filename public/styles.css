@@ -160,3 +160,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .cmd h3:has(span) code{color:var(--ink)}
 .credits{margin:0 0 32px;max-width:760px}.credits div{display:grid;gap:4px;padding:18px 0;border-top:1px solid #c9d1cf}.credits dt{font-weight:650;font-size:20px}.credits dd{margin:0;color:var(--soft)}
 .voronoi{display:block;width:100%;height:auto;border:1px solid #d3d8d5;border-radius:6px}
+/* Demos in Chase the Mouse */
+.chase canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;cursor:crosshair;touch-action:none}.chase.yours{background:var(--deep);color:#fff;border-radius:10px;aspect-ratio:4/3;display:grid;gap:16px;place-content:center;justify-items:center;text-align:center;padding:24px}.chase.yours p{color:#d5e8e4;max-width:28ch}.chase.yours .btn{background:var(--sun);color:var(--deep)}.chase.yours h3{font-size:26px}.chase.yours :focus-visible{outline-color:var(--sun)}
+.cmd h2{margin:0}
+@media(min-width:861px){.chase{position:sticky;top:24px}}
