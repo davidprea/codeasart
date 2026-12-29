@@ -18,7 +18,7 @@ const face = `<img class="face" src="${SITE.about.photo}" alt="${SITE.about.alt}
 const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h2>${SITE.teacher.short}</h2><div class="row"><a class="btn" href="#courses">See the courses</a>${talk('Lessons', 'line')}</div></div></div>`);
 // Closes each essay and learning resource, in the piece's own column.
 const ending = p => `<aside class="ending">${face}<div><p><strong>${p.end[0]}</strong> ${p.end[1]}</p><p>${SITE.ending[0]}<a href="${mail(p.title)}">${SITE.ending[1]}</a>${SITE.ending[2]}</p></div></aside>`;
-const kind = p => p.type === 'learn' ? 'Learning resource' : 'Essay';
+const kind = p => p.type === 'learn' ? 'Learning Resource' : 'Essay';
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
@@ -76,7 +76,7 @@ const pages = {
     + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
     + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
 
-  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
+  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
     run() {
       const show = k => { shown = k; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === k)); $('#cards').innerHTML = SITE.library.filter(p => k === 'all' || p.type === k).map(pieceCard).join(''); };
       $$('[data-show]').forEach(b => b.onclick = () => show(b.dataset.show)); show(shown);
