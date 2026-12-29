@@ -162,8 +162,8 @@ def setup():
     p5.background("white")
 
 def draw():
-    x = random.randint(0, 400)
-    y = random.randint(0, 300)
+    x = random.random() * 400
+    y = random.random() * 300
     p5.circle(x, y, 20)`],
     ['Nothing really moves', 'You cover up the old picture with `background`, then draw a new one somewhere slightly different. Do that fast enough and it looks like motion. Movies work the same way.', moving(`
 p5.background("gold")
