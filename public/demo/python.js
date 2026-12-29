@@ -10,6 +10,7 @@ const safe = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const paint = code => code.replace(/(#.*)|("[^"]*")|\b(import|def|for|in|if|else|elif|while|global|return|and|or|not)\b|\b(\d+(?:\.\d+)?)\b|[&<>]/g,
   (m, note, text, word, number) => note ? `<i class="c">${safe(note)}</i>` : text ? `<i class="s">${safe(text)}</i>` : word ? `<i class="k">${word}</i>` : number ? `<i class="n">${number}</i>` : safe(m));
 
+// Links to it use target="sketchbook" and no rel="noopener", so they all share one tab.
 // The same address the visitor is on, with or without www, because each one keeps its own saved sketches.
 const SKETCHBOOK = location.hostname.endsWith('codeasart.com') ? '/sketchbook/' : 'https://codeasart.com/sketchbook/';
 window.sketchbookLink = (code, name) => `${SKETCHBOOK}#code=${LZString.compressToEncodedURIComponent(JSON.stringify({ code: code.trim() + '\n', name }))}`;
@@ -17,7 +18,7 @@ window.sketchbookLink = (code, name) => `${SKETCHBOOK}#code=${LZString.compressT
 let count = 0;
 window.pyExample = (code, name) => {
   const id = 'py' + ++count, tab = (kind, label, on) => `<button type="button" role="tab" id="${id}-${kind}" aria-controls="${id}-${kind}-panel" aria-selected="${on}" tabindex="${on ? 0 : -1}">${label}</button>`;
-  return `<div class="py"><div class="py-top"><div class="py-tabs" role="tablist" aria-label="${safe(name)}">${tab('code', 'Code', true)}${tab('result', 'Result', false)}</div><a href="${sketchbookLink(code, name)}" target="_blank" rel="noopener">Open in Sketchbook</a></div>
+  return `<div class="py"><div class="py-top"><div class="py-tabs" role="tablist" aria-label="${safe(name)}">${tab('code', 'Code', true)}${tab('result', 'Result', false)}</div><a href="${sketchbookLink(code, name)}" target="sketchbook">Open in Sketchbook</a></div>
     <div class="py-panels"><pre role="tabpanel" tabindex="0" id="${id}-code-panel" aria-labelledby="${id}-code"><code>${paint(code.trim())}</code></pre>
     <div class="py-result" role="tabpanel" id="${id}-result-panel" aria-labelledby="${id}-result" hidden><p role="status"></p><div class="py-canvas"></div></div></div></div>`;
 };

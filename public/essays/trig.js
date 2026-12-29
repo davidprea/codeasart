@@ -43,7 +43,7 @@ def setup():
         p5.point(across, 150 - 100 * math.sin(x))
         p5.stroke("tomato")
         p5.point(across, 150 - 100 * my_sine(x))
-`, 'My own sine')}" target="_blank" rel="noopener">Try it in Sketchbook</a></p>`,
+`, 'My own sine')}" target="sketchbook">Try it in Sketchbook</a></p>`,
   // Draws the circle for {{circle}}. The colors match the triangles: height, base and long side.
   run($) {
     const svg = $('#sweep'), slider = $('#angle'), button = $('#around'), cx = 340, cy = 220, R = 170;
