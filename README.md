@@ -12,4 +12,4 @@ The website at [codeasart.com](https://codeasart.com). It is plain HTML, CSS and
 
 Cloudflare updates the site whenever the `main` branch changes.
 
-The writing, drawings and portrait are © David, codeasart.com. The files in `public/demo/` and `public/war/js/` ending in `.min.js` are from [D3](https://d3js.org) and [TopoJSON](https://github.com/topojson), under the ISC license. The page in `public/sketchbook/` is adapted from [pyde](https://github.com/milesberry/pyde) by Miles Berry, under the MIT license.
+The writing, drawings and portrait are © David, codeasart.com. The files in `public/demo/` and `public/war/js/` ending in `.min.js` are from [D3](https://d3js.org) (BSD license in `war`, ISC in `demo`), [TopoJSON](https://github.com/topojson) (ISC) and [lz-string](https://github.com/pieroxy/lz-string) (MIT). `public/licenses.txt` holds their full licenses, and the Credits page (`credits` in `content.js`) lists everything the site uses. When you add or remove a library, update both. The page in `public/sketchbook/` is adapted from [pyde](https://github.com/milesberry/pyde) by Miles Berry, under the MIT license.

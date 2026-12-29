@@ -57,15 +57,15 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn.go,.btn.go:hover{background:var(--sun);color:var(--deep)}.btn.go{padding:6px 26px}.btn.go:hover{background:#ffe27a}
 .btn:disabled{opacity:.5;cursor:default}
 .top{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 20px}
-.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-weight:650;text-decoration:underline;text-decoration-color:#6f9a9c;text-underline-offset:5px;white-space:nowrap}.home:hover{text-decoration-color:var(--sun);text-decoration-thickness:3px}.brand{font-weight:750;font-size:20px;margin:0 4px 0 6px}
-#name{flex:1 1 180px;max-width:360px;min-height:44px;padding:4px 12px;border:2px solid transparent;border-radius:8px;background:#ffffff14;color:#fff;font-size:19px;font-weight:650}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-weight:650;text-decoration:underline;text-decoration-color:#6f9a9c;text-underline-offset:5px;white-space:nowrap}.home:hover{text-decoration-color:var(--sun);text-decoration-thickness:3px}.brand{line-height:1.25;margin:0 4px 0 6px;white-space:nowrap}.brand strong{display:block;font-weight:750;font-size:19px}.brand span{font-size:14px;color:#d5e8e4}.brand button{padding:3px 2px;margin:-3px 0;border:0;background:none;color:var(--sun);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#name{flex:1 1 130px;max-width:360px;min-height:44px;padding:4px 12px;border:2px solid transparent;border-radius:8px;background:#ffffff14;color:#fff;font-size:19px;font-weight:650}
 #name:hover{background:#ffffff24}
 .keep{font-size:14px;color:#d5e8e4;min-width:62px}.push{margin-left:auto}
 .menu{position:relative}.menu>div{position:absolute;right:0;top:52px;z-index:20;width:250px;padding:8px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 12px 40px #03262b59}
 .menu>div button{display:flex;width:100%;min-height:44px;align-items:center;padding:6px 12px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer}.menu>div button:hover{background:var(--ground)}
 .menu .two{display:flex}.menu .two button{justify-content:center}
 main{flex:1;display:flex;min-height:0}
-.ed{flex:1 1 50%;display:flex;flex-direction:column;background:var(--page)}.ed>.CodeMirror{flex:1}
+.ed{flex:1 1 50%;display:flex;flex-direction:column;background:var(--page)}.ed>.CodeMirror{flex:1 1 0;height:0;min-height:0}
 #split{flex:none;width:9px;cursor:col-resize;background:var(--deeper);touch-action:none}#split:hover,#split.on{background:var(--teal)}
 .out{flex:1 1 50%;display:flex;flex-direction:column;background:var(--deeper);color:#fff;overflow:hidden}
 #stage{flex:1 1 auto;min-height:120px;overflow:auto;display:flex;padding:20px;outline-offset:-4px}
@@ -114,13 +114,15 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 .seen .row{padding:12px 16px;background:var(--ground)}
 .box{width:min(560px,94vw);border-radius:12px;padding:24px}.box[open]{display:grid;gap:14px}.credits{padding-left:20px;display:grid;gap:6px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;max-width:92vw;display:flex;gap:14px;align-items:center;padding:10px 20px;border-radius:26px;background:var(--ink);color:#fff;box-shadow:0 8px 30px #0006}#toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:36px;cursor:pointer}
-@media(max-width:800px){.top{padding:10px 12px;gap:8px}.brand,.keep{display:none}.btn{padding:4px 14px}#name{order:-1;flex:1 1 60%;max-width:none}.home{order:-2}main{flex-direction:column}#split{display:none}.ed,.out{flex:1 1 50%!important}#stage{padding:10px}.cols{grid-template-columns:1fr;grid-template-rows:150px 1fr}}
+@media(max-width:1400px){.top{gap:8px}.top .btn{padding:6px 14px}.top .btn.go{padding:6px 22px}.keep{display:none}}
+@media(max-width:1215px) and (min-width:801px){.brand span{font-size:0}.brand button{font-size:14px}}
+@media(max-width:800px){.ed,.out{min-height:0}.top{padding:10px 12px;gap:8px}.top>*{order:2}.keep{display:none}.brand{order:1;flex:1 0 100%;margin:0}.brand strong{display:inline;font-size:15px}.brand strong::after{content:':';margin-right:5px}.btn{padding:4px 14px}#name{order:0;flex:1 1 60%;max-width:none}.home{order:0}main{flex-direction:column}#split{display:none}.ed,.out{flex:1 1 50%!important}#stage{padding:10px}.cols{grid-template-columns:1fr;grid-template-rows:150px 1fr}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="home" href="https://codeasart.com/" title="Back to the Code as Art home page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Code as Art</a>
-  <span class="brand">Sketchbook</span>
+  <p class="brand"><strong>Sketchbook</strong><span>a place to draw with code <button type="button" id="b-about">What is this?</button></span></p>
   <button class="btn line" id="b-list" type="button">My sketches</button>
   <input id="name" aria-label="Name of this sketch" maxlength="80" spellcheck="false" autocomplete="off">
   <span class="keep" id="keep" role="status"></span>
@@ -136,7 +138,6 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
       <button type="button" id="b-vfile">Give the program a text file</button>
       <button type="button" id="b-night">Dark editor</button>
       <div class="two"><button type="button" id="b-small">Smaller text</button><button type="button" id="b-big">Larger text</button></div>
-      <button type="button" id="b-about">About and credits</button>
     </div></div>
   <button class="btn line" id="b-stop" type="button" hidden>Stop</button>
   <button class="btn go" id="b-run" type="button" title="Run (Ctrl or Cmd + Enter)">Run</button>
@@ -150,7 +151,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
   </section>
   <div id="split" title="Drag to resize"></div>
   <section class="out plain" id="out" aria-label="What the program does">
-    <div id="stage" tabindex="-1" hidden><canvas id="turtle-canvas" width="560" height="440" hidden></canvas><div id="p5-container" hidden></div></div>
+    <div id="stage" hidden><canvas id="turtle-canvas" width="560" height="440" hidden></canvas><div id="p5-container" hidden></div></div>
     <div id="words"><p class="wait" id="wait">Press Run to see what this does.</p><pre id="console-output" aria-live="polite"></pre><div id="files"></div></div>
   </section>
 </main>
@@ -177,8 +178,10 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 </dialog>
 
 <dialog class="box" id="d-about" aria-labelledby="t-about">
-  <h2 id="t-about">About this page</h2>
-  <p>Python runs inside your own browser. Your code isn’t sent to a server, and there is no account.</p>
+  <h2 id="t-about">What is this?</h2>
+  <p>Sketchbook is a place to draw with code. You write a few lines of Python, press Run, and see what they do. Change something and run it again.</p>
+  <p>It’s free, and there’s no account or sign-up. It was made by <a href="https://codeasart.com/#about" target="_blank">David</a>, who teaches coding and math at Code as Art.</p>
+  <p><strong>Your sketches are saved only in this browser, on this computer.</strong> To keep a copy or move them, open My sketches and choose “Save a backup file”. Your code isn’t sent to a server.</p>
   <p>If a program gets stuck in an endless loop, the page freezes. Reload it. Your code was saved before it ran.</p>
   <p>A link can carry any program, so read the code before you run one from someone you don’t know.</p>
   <h3 id="credits">Credits and licenses</h3>
@@ -681,10 +684,10 @@ function smartBackspace(cm) {
 const $ = id => document.getElementById(id);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 let toastTimer, undo = null;
-function showToast(msg, onUndo) {
+function showToast(msg, onUndo, stay) {
   const t = $('toast'), [s, b] = t.children;
   s.textContent = msg; undo = onUndo || null; b.hidden = !undo; t.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 3500);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, stay || (undo ? 9000 : 3500));
 }
 $('toast').children[1].onclick = () => { $('toast').hidden = true; undo && undo(); };
 const when = t => {
@@ -704,17 +707,8 @@ async function copyText(text, field) {
 /* ==================== Starting points ==================== */
 const STARTS = [
   { name: 'Blank sketch', code: '' },
-  { name: 'Follow the mouse', code: `import p5
-
-def setup():
-    p5.createCanvas(400, 400)
-
-def draw():
-    p5.background("white")
-    p5.fill("tomato")
-    p5.circle(p5.mouseX, p5.mouseY, 60)
-` },
-  { name: 'Bouncing ball', code: `import p5
+  { name: 'Bouncing ball', code: `# Change a number, then press Run. You can't break anything.
+import p5
 
 x = 200
 speed = 3
@@ -730,6 +724,16 @@ def draw():
     x = x + speed
     if x > 370 or x < 30:
         speed = -speed
+` },
+  { name: 'Follow the mouse', code: `import p5
+
+def setup():
+    p5.createCanvas(400, 400)
+
+def draw():
+    p5.background("white")
+    p5.fill("tomato")
+    p5.circle(p5.mouseX, p5.mouseY, 60)
 ` },
   { name: 'Click to paint', code: `import p5
 
@@ -808,24 +812,28 @@ function save() {
 }
 /* `seen` is the sketch as this tab last read or wrote it. If the stored copy has changed since, another tab saved it:
    keep that tab's versions and code in the history too, so neither tab can lose the other's work. */
-let seen = null;
+let seen = null, wrote = false;
 const stored = () => { try { return localStorage.getItem(KEY + now.id); } catch (e) { return null; } };
-function putNow() {
-  const raw = stored();
-  if (raw && raw !== seen) {
-    const other = store.get(now.id);
-    if (other && Array.isArray(other.versions)) {
-      const has = new Set(now.versions.map(v => v.t + v.code));
-      now.versions = now.versions.concat(other.versions.filter(v => !has.has(v.t + v.code))).sort((a, b) => a.t - b.t);
-      if (other.code.trim() && other.code !== now.code && !now.versions.some(v => v.code === other.code)) now.versions.splice(-1, 0, { t: other.updated, code: other.code, auto: 'From another tab' });
-    }
-  }
-  const ok = store.put(now); if (ok) seen = stored(); return ok;
+/* Puts into `s` every version that `other` has and it hasn't, and other's code too if it would otherwise be lost. */
+function mergeInto(s, other) {
+  if (!other || !Array.isArray(other.versions)) return;
+  const has = new Set(s.versions.map(v => v.t + v.code));
+  s.versions = s.versions.concat(other.versions.filter(v => !has.has(v.t + v.code))).sort((a, b) => a.t - b.t);
+  if (other.code.trim() && other.code !== s.code && !s.versions.some(v => v.code === other.code)) s.versions.push({ t: other.updated, code: other.code, auto: 'From another tab' });
 }
-/* Take in what another tab saved, unless something here is waiting to be saved. */
+/* Every save gets a new `rev` and remembers the one it was based on in `was`. */
+function putNow() {
+  const raw = stored(); if (raw && raw !== seen) mergeInto(now, store.get(now.id));
+  now.was = now.rev; now.rev = newId();
+  const ok = store.put(now); if (ok) { seen = stored(); wrote = true; } return ok;
+}
+/* Take in what another tab saved, unless something here is waiting to be saved. If both tabs saved at the same moment,
+   the stored copy isn't based on this tab's last save, so put this tab's work into its history. */
 function sync() {
   if (!now || dirty) return; const raw = stored(); if (!raw || raw === seen) return;
-  const s = store.get(now.id), at = editor.getCursor(); if (s) { show(s); editor.setCursor(at); }
+  const s = store.get(now.id), at = editor.getCursor(); if (!s) return;
+  const clash = wrote && s.was !== now.rev, before = s.versions.length; if (clash) mergeInto(s, now);
+  show(s); editor.setCursor(at); if (clash && s.versions.length > before) putNow();
 }
 function keepIt() {
   if (putNow()) return say('Saved');
@@ -853,7 +861,7 @@ function keepVersion(auto, withNote) {
   keepIt();
 }
 function show(s) {
-  loading = true; now = s; dirty = false; seen = stored();
+  loading = true; now = s; dirty = false; seen = stored(); wrote = false;
   editor.setValue(s.code); editor.clearHistory();
   $('name').value = s.name; $('note').value = s.draft || ''; $('vfile-name').value = s.vname; $('vfile-content').value = s.vtext; $('vfile').hidden = !s.vtext;
   loading = false; say('');
@@ -867,7 +875,9 @@ addEventListener('storage', e => { if (now && e.key === KEY + now.id) sync(); })
 addEventListener('pageshow', sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 
 /* ==================== My sketches ==================== */
-for (const s of STARTS) { const b = make('button', 'btn' + (s.code ? ' line' : ''), s.code ? s.name : 'New blank sketch'); b.type = 'button'; b.onclick = () => { addSketch({ name: freshName(s.code ? s.name : 'Untitled sketch'), code: s.code }); $('d-list').close(); editor.focus(); }; $('starts').append(b); if (!s.code) $('starts').append(make('span', 'small', 'Or start from an example:')); }
+/* Said once, when someone makes a second sketch and saving starts to matter. */
+function tellOnce() { if (store.ok && !pref('told') && store.all().length > 1) { pref('told', '1'); showToast('Your sketches are saved in this browser only. My sketches has a backup button.', null, 9000); } }
+for (const s of STARTS) { const b = make('button', 'btn' + (s.code ? ' line' : ''), s.code ? s.name : 'New blank sketch'); b.type = 'button'; b.onclick = () => { addSketch({ name: freshName(s.code ? s.name : 'Untitled sketch'), code: s.code }); $('d-list').close(); editor.focus(); tellOnce(); }; $('starts').append(b); if (!s.code) $('starts').append(make('span', 'small', 'Or start from an example:')); }
 function drawList() {
   $('list').replaceChildren(...store.all().map(s => {
     const li = make('li', s.id === now.id ? 'now' : ''), pic = make('button', 'pic'), info = make('div', 'info'), title = make('button', 'title', s.name), acts = make('div', 'acts');
@@ -993,7 +1003,7 @@ item('b-up', () => $('f-py').click());
 $('f-py').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (/\.json$/i.test(f.name)) return bringBack(f); addSketch({ name: freshName(f.name.replace(/\.\w+$/, '').slice(0, 80)), code: (await f.text()).replace(/\r\n?/g, '\n') }); };
 item('b-vfile', () => { $('vfile').hidden = false; $('vfile-content').focus(); editor.refresh(); });
 $('b-vclose').onclick = () => { $('vfile').hidden = true; editor.refresh(); };
-item('b-about', () => $('d-about').showModal());
+$('b-about').onclick = () => $('d-about').showModal();
 let size = +pref('size') || 16;
 const setSize = n => { size = Math.max(12, Math.min(32, n)); document.documentElement.style.setProperty('--size', size + 'px'); pref('size', size); editor.refresh(); };
 item('b-small', () => setSize(size - 2), true); item('b-big', () => setSize(size + 2), true);
@@ -1079,9 +1089,10 @@ function startSketch(names) {
     for (const n of P5_EVENTS) if (fn(n)) appendConsole(window._p5Missing(n).replace('p5.', ''), 'hint');
   }, $('p5-container'));
 }
-async function runCode() {
+/* `auto` is the first visit, when the page presses Run by itself. */
+async function runCode(auto) {
   if (running) return; running = true; $('b-run').disabled = true;
-  keepVersion('', true); stopAll(); clearOutput(); unlockSpeech();
+  keepVersion('', true); stopAll(); clearOutput(); if (!auto) unlockSpeech(); // iOS allows sound only after a real tap
   const code = editor.getValue(), mine = now.id; if (/\bmusic\b/.test(code)) unlockMusic();
   const isTurtle = /\bimport\s+turtle\b|\bfrom\s+turtle\s+import\b/.test(code), isP5 = !isTurtle && (/\bimport\s+p5\b|\bfrom\s+p5\s+import\b/.test(code) || /def\s+draw\s*\(\s*\)\s*:/.test(code));
   try {
@@ -1090,7 +1101,7 @@ async function runCode() {
       try { await python(); if (isP5 && !window.p5) await (p5Promise ||= script(P5).catch(e => { p5Promise = null; throw e; })); }
       catch (e) { $('wait').textContent = 'Python couldn’t load. Check your internet connection and press Run again.'; return; }
       $('wait').hidden = true;
-      if (now.id !== mine) { $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; return; }
+      if (now.id !== mine || (auto && editor.getValue() !== code)) { $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; return; }
     }
     if (isTurtle) {
       stage('turtle'); const c = $('turtle-canvas'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
@@ -1102,7 +1113,7 @@ async function runCode() {
     try {
       if (isTurtle || isP5 || !await tryRunWithInlineInput(code)) {
         const names = freshNames(); await pyodide.runPythonAsync(code, { globals: names });
-        if (isP5) { startSketch(names); $('b-run').blur(); $('stage').focus({ preventScroll: true }); $('b-stop').hidden = !names.get('draw'); }
+        if (isP5) { startSketch(names); $('b-stop').hidden = !names.get('draw'); }
       }
       if (!isTurtle && !isP5 && !$('console-output').childNodes.length) { $('wait').hidden = false; $('wait').textContent = 'It ran, but it didn’t print or draw anything.'; }
     } catch (e) { showError(e); if (isP5) stage(''); }
@@ -1110,7 +1121,7 @@ async function runCode() {
     showFiles(before);
   } finally { running = false; $('b-run').disabled = false; }
 }
-$('b-run').onclick = runCode;
+$('b-run').onclick = () => runCode();
 
 /* Files the program wrote */
 function listFiles() {
@@ -1692,7 +1703,11 @@ setSize(size); setNight(pref('night') === '1');
 if (!openLink()) {
   let id = null; try { id = sessionStorage.getItem('now'); } catch (e) { /* fine */ }
   const s = store.get(id) || store.get(pref('now')) || store.all()[0];
-  s ? show(s) : addSketch({ name: STARTS[1].name, code: STARTS[1].code });
+  if (s) show(s);
+  else { // a first visit: show something already moving
+    addSketch({ name: STARTS[1].name, code: STARTS[1].code });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) runCode(true);
+  }
 }
 $('b-tidy').disabled = false;
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

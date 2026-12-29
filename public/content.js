@@ -118,6 +118,24 @@ This one is for students who have already written some programs of their own. If
   },
 
   /* type: 'learn' or 'essay'. Essays also need a file in essays/. */
+  /* The Credits page, linked at the bottom of every page. Licenses require some of these lines, so don't remove one while the site still uses it. Full texts: licenses.txt and sketchbook/licenses.txt. */
+  credits: {
+    title: 'Credits',
+    intro: 'This site is built with work that other people have shared with everybody. Thank you to all of them.',
+    items: [
+      { name: 'p5.js 1.9.4', url: 'https://github.com/processing/p5.js/tree/v1.9.4', by: 'the Processing Foundation and contributors', use: 'Draws the pictures in Sketchbook and in the Python examples.', license: 'GNU LGPL 2.1', text: 'sketchbook/licenses.txt' },
+      { name: 'Pyodide 0.26.2', url: 'https://github.com/pyodide/pyodide/tree/0.26.2', by: 'the Pyodide contributors', use: 'Runs Python inside your browser. It includes Python itself, from the Python Software Foundation.', license: 'Mozilla Public License 2.0, and the Python license', text: 'sketchbook/licenses.txt' },
+      { name: 'pyde', url: 'https://github.com/milesberry/pyde', by: 'Miles Berry', use: 'Sketchbook is adapted from it, and the Python examples connect to p5.js in a similar way.', license: 'MIT License', text: 'sketchbook/licenses.txt' },
+      { name: 'lz-string 1.5.0', url: 'https://github.com/pieroxy/lz-string', by: 'pieroxy', use: 'Packs a whole program into a link.', license: 'MIT License', text: 'licenses.txt' },
+      { name: 'D3', url: 'https://d3js.org', by: 'Mike Bostock', use: 'Draws the Game of War graph and the map on the Courses page. It includes work by Charles Karney and Robert Penner.', license: 'BSD and ISC licenses', text: 'licenses.txt' },
+      { name: 'TopoJSON and World Atlas', url: 'https://github.com/topojson', by: 'Mike Bostock', use: 'The country outlines in the map, made from public domain data by <a href="https://www.naturalearthdata.com">Natural Earth</a>.', license: 'ISC License', text: 'licenses.txt' },
+      { name: 'Vector Playing Cards', url: 'https://code.google.com/archive/p/vector-playing-cards/', by: 'Byron Knoll', use: 'The aces and number cards in the Game of War visualization.', license: 'Public domain' },
+      { name: 'Atkinson Hyperlegible', url: 'https://github.com/googlefonts/atkinson-hyperlegible-next', by: 'the Atkinson Hyperlegible project authors', use: 'The typeface you’re reading, designed for people with low vision.', license: 'SIL Open Font License', text: 'sketchbook/licenses.txt' },
+      { name: 'Tangerine', url: 'https://fonts.google.com/specimen/Tangerine', by: 'Toshi Omagari', use: 'The script typeface for Newton’s Latin.', license: 'SIL Open Font License', text: 'licenses.txt' },
+    ],
+    note: 'Sketchbook uses a few more, listed there under More, then About and credits.',
+  },
+
   about: {
     title: 'About David',
     photo: 'images/david.webp',

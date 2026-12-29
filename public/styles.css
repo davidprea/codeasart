@@ -150,3 +150,4 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 @media(max-width:480px){.py-tabs button{padding:0 15px}.py-top a{padding:0 14px;font-size:15px}.py pre{padding:16px}.py pre code{font-size:14px}.py-result{padding:12px;min-height:290px}}
 .pairs{display:block;width:100%;max-width:320px;height:auto}.pairs polygon{fill:#dff3ec;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.pairs text{font:700 17px ui-monospace,Menlo,Consolas,monospace}.cmd h3 span{white-space:nowrap}
 .cmd h3:has(span) code{color:var(--ink)}
+.credits{margin:0 0 32px;max-width:760px}.credits div{display:grid;gap:4px;padding:18px 0;border-top:1px solid #c9d1cf}.credits dt{font-weight:650;font-size:20px}.credits dd{margin:0;color:var(--soft)}

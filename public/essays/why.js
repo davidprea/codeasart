@@ -16,6 +16,8 @@ That’s the part I want to keep.
 
 So why now? Because I’m not ready to ride off into the sunset; I still want to give something to the world, and teaching is the best way I know to do that.
 
+There’s another reason, too. I left my last classroom more than eight years ago. I’ve done some tutoring, homeschooling, and volunteer teaching since then, but I haven’t been in a real learning laboratory. I’ve been talking a lot about what I think works. Instead of just pontificating I need to practice what I’ve been preaching.
+
 I’m going to teach one of the things I love most, which is making things with code…and, by way of code, math. (I never liked math in school. It was programming that showed me what I’d been missing.) I’m starting small, online, with one student at a time. Eventually I want those students to meet, show each other what they’ve made, and help each other solve problems without needing me.
 
 I can’t promise anybody a degree in astrophysics. (She did that herself.)

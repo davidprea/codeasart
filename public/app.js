@@ -94,6 +94,9 @@ const pages = {
     + band('', `<p class="quote"><a href="#read-why">${piece('why').title}</a></p>`) }),
 };
 
+pages.credits = () => ({ title: SITE.credits.title, html: top(SITE.credits.title, SITE.credits.intro)
+  + band('white', `<dl class="credits">${SITE.credits.items.map(c => `<div><dt><a href="${c.url}">${c.name}</a> by ${c.by}</dt><dd>${c.use}</dd><dd>${c.text ? `<a href="${c.text}">${c.license}</a>` : c.license}</dd></div>`).join('')}</dl><p class="note">${SITE.credits.note}</p>`) });
+
 /* ---------- pieces ---------- */
 function spiral() {
   const c = $('#toy'), g = c.getContext('2d'), s = $('#turn'); let raf;
@@ -159,6 +162,7 @@ function go() {
   const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
   $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
   for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => i.endsWith('/') ? `<a href="${i}">${t}</a>` : `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+  $('#foot').insertAdjacentHTML('beforeend', `<a href="#credits" ${at === 'credits' ? 'aria-current="page"' : ''}>Credits</a>`);
   const name = p.title || (at !== 'home' && links.find(l => l[0] === at)?.[1]); document.title = name ? `${name} | ${SITE.name}` : homeTitle;
   p.run?.(); if (h === 'fit') { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
 }
