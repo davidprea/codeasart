@@ -242,7 +242,9 @@ const outro = `
 
 *p5* can do a lot more than this. It has commands that turn things, stretch them and measure the distance between them: \`rotate\`, \`translate\`, \`scale\`, \`dist\`, \`lerp\` and \`map\`. They aren’t on this page because each one is only a few lines of math, and you can work it out yourself.
 
-Start with this one. How far is the mouse from the middle of the canvas?`;
+Start with this one. How far is the mouse from the middle of the canvas?
+
+These examples run on Pyodide, which is Python inside your browser, and on p5.js.. [See the credits](#credits).`;
 
 const words = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
 const blocks = t => t.trim().split('\n\n').map(b => { const [first, ...items] = b.split('\n- '); return b.startsWith('## ') ? `<h2>${words(b.slice(3))}</h2>` : `<p>${words(first)}</p>${items.length ? `<ul>${items.map(i => `<li>${words(i)}</li>`).join('')}</ul>` : ''}`; }).join('');
