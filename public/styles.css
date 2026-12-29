@@ -138,7 +138,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .sweep{display:grid;gap:12px}.sweep svg{display:block;width:100%;height:auto;stroke-width:5;stroke-linecap:round}.sweep text{font:700 30px var(--face);stroke:#fff;stroke-width:7;stroke-linejoin:round;paint-order:stroke}
 .sweep .grip{cursor:grab;touch-action:none;stroke:none}.sweep .grip:active{cursor:grabbing}.sweep label{min-width:104px;font-weight:650}.sweep input{flex:1 1 180px;height:32px;accent-color:var(--teal)}.sweep output{font-variant-numeric:tabular-nums}
 .btn[hidden]{display:none}
-/* Python examples (demo/python.js), and the command list in Drawing with Python */
+/* Python examples (demo/python.js), and the command lists in Drawing with Python and Just Enough Python */
 .essay-text.wide{max-width:none;gap:clamp(36px,5vw,56px)}.wide .narrow,.wide .ending{max-width:680px}.wide .ending{margin-top:0}
 .essay-text code{font:.92em/1.4 ui-monospace,Menlo,Consolas,monospace}.essay-text :is(p,li) code{background:var(--ground);border-radius:4px;padding:1px 5px}
 .jump{gap:10px}.jump .btn{min-height:44px;padding:6px 18px;font-size:17px}

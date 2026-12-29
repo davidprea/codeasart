@@ -1,4 +1,4 @@
-/* The page is built from the list below. In the explanations, `backticks` mark code, *asterisks* mark italics and [words](#read-id) make a link.
+/* The page is built from the list below. demo/python.js turns it into a page: `backticks` mark code, *asterisks* mark italics and [words](#read-id) make a link.
    Each command is [its name as you would type it, the explanation, the example program, and sometimes a labeled picture]. */
 {
 const setup = lines => `import p5
@@ -246,23 +246,9 @@ Start with this one. How far is the mouse from the middle of the canvas?
 
 These examples run on Pyodide, which is Python inside your browser, and on p5.js. [See the credits](#credits).`;
 
-const words = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
-const blocks = t => t.trim().split('\n\n').map(b => { const [first, ...items] = b.split('\n- '); return b.startsWith('## ') ? `<h2>${words(b.slice(3))}</h2>` : `<p>${words(first)}</p>${items.length ? `<ul>${items.map(i => `<li>${words(i)}</li>`).join('')}</ul>` : ''}`; }).join('');
-// What the copy is called in Sketchbook: "circle", "A boat"
-const title = t => t.replace(/[*`]/g, '').replace(/\(.*/, '').replace(', p5.', ' and ');
 // Code names get "p5." in front. Headings that are ideas, not commands, have a capital letter or an asterisk.
-const heading = n => /^[a-z]/.test(n) ? `<code>${words(`p5.${n}`).replace(/([,(.])/g, '$1<wbr>')}</code>` : words(n);
+const heading = (n, words) => /^[a-z]/.test(n) ? `<code>${words(`p5.${n}`).replace(/([,(.])/g, '$1<wbr>')}</code>` : words(n);
 const inPairs = html => html.replace(/x(\d), ?(?:<wbr>)? ?y\1/g, (m, n) => `<span style="color:${pairColors[n - 1]}">${m}</span>`);
-const command = ([name, text, code, picture]) => `<div class="cmd"><div class="stack"><h3>${picture ? inPairs(heading(name)) : heading(name)}</h3>${blocks(text)}${picture ?? ''}</div>${pyExample(code, title(name))}</div>`;
 
-ESSAYS.drawing = { wide: true, sections, text: '{{page}}', parts: {
-  page: () => `<div class="stack narrow">${blocks(intro)}</div>
-    <div class="row jump" role="group" aria-label="Jump to a section">${sections.map(s => `<button class="btn line" type="button" data-to="${s.id}">${s.title}</button>`).join('')}</div>
-    ${sections.map(s => `<section class="cmds" id="part-${s.id}"><div class="stack narrow"><h2 tabindex="-1">${s.title}</h2>${s.intro && blocks(s.intro)}</div>${s.commands.map(command).join('')}</section>`).join('')}
-    <div class="stack narrow">${blocks(outro)}</div>`,
-  run($) {
-    const page = $('.essay-text'); startPyExamples(page);
-    page.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { const h = $(`#part-${b.dataset.to} h2`); h.focus({ preventScroll: true }); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  },
-} };
+ESSAYS.drawing = pyGuide({ intro, sections, outro, heading: (name, words, picture) => picture ? inPairs(heading(name, words)) : heading(name, words) });
 }
