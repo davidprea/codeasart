@@ -34,6 +34,14 @@ const prose = (t, parts) => t.trim().split(/\n\s*\n/).map(b => {
     : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
 }).join('\n').replace(/(?:^<li>.*<\/li>\n?)+/gm, m => `<ol>${m}</ol>`);
 
+/* ---------- the order of the Library page ---------- */
+function shelf(type) {
+  const place = p => (SITE.learnOrder.indexOf(p.id) + 1) || Infinity, of = t => SITE.library.filter(p => p.type === t);
+  const learn = of('learn').sort((a, b) => place(a) === place(b) ? 0 : place(a) - place(b)), essays = of('essay');
+  if (type !== 'all') return type === 'learn' ? learn : essays;
+  return Array.from({ length: Math.max(learn.length, essays.length) }, (_, i) => [essays[i], learn[i]]).flat().filter(Boolean);
+}
+
 /* ---------- search on the Library page ---------- */
 const plainWords = s => s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const single = w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w;
@@ -123,9 +131,9 @@ const pages = {
       const ask = () => `${SITE.search.ask} <a href="${esc(mail(`Library idea: ${asked.trim()}`))}">${SITE.email}</a>.`;
       const show = () => {
         clearTimeout(wait); asked = box.value; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === shown));
-        const pieces = SITE.library.filter(p => shown === 'all' || p.type === shown);
+        const pieces = shelf(shown);
         if (!plainWords(asked).length) { say.innerHTML = ''; cards.innerHTML = pieces.map(p => pieceCard(p)).join(''); return; }
-        const { hits, close } = search(asked, pieces), whole = search(asked, SITE.library);
+        const { hits, close } = search(asked, pieces), whole = search(asked, shelf('all'));
         cards.innerHTML = hits.map(h => pieceCard(h.p, h.found)).join('');
         if (hits.length && !close) say.innerHTML = `<p>${hits.length} ${hits.length === 1 ? 'match' : 'matches'}</p>`;
         else if (shown !== 'all' && whole.hits.length && (!whole.close || !hits.length)) {

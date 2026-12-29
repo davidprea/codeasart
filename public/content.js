@@ -160,6 +160,10 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
     close: 'Nothing matches all of that, but these come close.', // the ask line follows this one, too
   },
 
+  /* The order of the Learning Resources on the Library page, easiest first. Add each new one's id here; any that are missing go last.
+     Essays keep the order they have in the list below. When everything is showing, the two take turns, starting with an essay. */
+  learnOrder: ['drawing', 'voronoi', 'mandelbrot', 'trig'],
+
   library: [
     { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.',
       tags: 'attention, focus, concentration, persistence, puzzles, problem solving, infinite series, calculus, proof, beauty, math, history of math, parents',
