@@ -6,7 +6,7 @@ const SITE = {
   what: 'Personal and small-group mentoring in coding and math', // shown on course pages and in the footer
 
   hero: {
-    title: 'Don’t just follow instructions. Write them.',
+    title: 'Don’t just follow instructions. Create them.',
     sub: 'Personal and small-group mentoring in coding and math. And life.',
     text: 'Each course is built around a question worth being curious about: fractals, primes, orbits, 3D worlds. You learn to program because you need it to see what happens next.',
   },
