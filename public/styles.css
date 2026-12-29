@@ -154,6 +154,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .py i{font-style:normal}.py .k{color:var(--mint)}.py .s{color:#ffb09c}.py .n{color:var(--sun)}.py .c{color:#a3bfc0}
 .py-result{display:grid!important;place-items:center;min-height:340px;padding:20px}.py-result>*{grid-area:1/1}.py-result p{color:#d5e8e4;font-size:17px;text-align:center}
 .py canvas{display:block;max-width:100%;height:auto!important;border-radius:4px}.py .touch canvas{touch-action:none}
+.prints .py-result{min-height:0;padding:0;place-items:start stretch}.prints .py-result p{padding:18px 22px;text-align:left}.prints .py-result p:empty{display:none}.prints .py-result>*{grid-area:auto}.py .py-printed{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#e6f3ef;white-space:pre-wrap;overflow-wrap:anywhere}.py-printed:empty{display:none}
 @media(max-width:860px){.cmd{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.py-tabs button{padding:0 15px}.py-top a{padding:0 14px;font-size:15px}.py pre{padding:16px}.py pre code{font-size:14px}.py-result{padding:12px;min-height:290px}}
 .pairs{display:block;width:100%;max-width:320px;height:auto}.pairs polygon{fill:#dff3ec;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.pairs text{font:700 17px ui-monospace,Menlo,Consolas,monospace}.cmd h3 span{white-space:nowrap}
@@ -164,3 +165,13 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .chase canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;cursor:crosshair;touch-action:none}.chase.yours{background:var(--deep);color:#fff;border-radius:10px;aspect-ratio:4/3;display:grid;gap:16px;place-content:center;justify-items:center;text-align:center;padding:24px}.chase.yours p{color:#d5e8e4;max-width:28ch}.chase.yours .btn{background:var(--sun);color:var(--deep)}.chase.yours h3{font-size:26px}.chase.yours :focus-visible{outline-color:var(--sun)}
 .cmd h2{margin:0}
 @media(min-width:861px){.chase{position:sticky;top:24px}}
+/* Four Tools: program listings, the step-through and the box about Alan Turing */
+.listing{margin:0;padding:18px 22px;overflow-x:auto;background:#03262b;color:#e6f3ef;border-radius:10px}.essay-text .listing code{font-size:15px;line-height:1.6}
+.box{display:grid;gap:14px;padding:clamp(20px,4vw,32px);background:var(--ground);border-left:6px solid var(--teal);border-radius:8px;font-size:18px}.box h2{font-size:22px;margin:0}
+.follow{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:#03262b;color:#fff;border-radius:10px;overflow:hidden}
+.essay-text .follow ol{list-style:none;margin:0;padding:14px 0;display:block;overflow-x:auto}.follow li{padding:4px 18px;border-left:5px solid transparent;width:max-content;min-width:100%}.essay-text .follow li code{background:none;padding:0;font-size:15px;line-height:1.7;color:#e6f3ef;white-space:pre}
+.follow li.on{background:var(--sun);border-color:var(--coral)}.essay-text .follow li.on code{color:var(--ink);font-weight:700}
+.follow-side{background:var(--deep);padding:18px}.follow dl{margin:0;display:grid;gap:10px}.follow dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.follow dt{font-size:16px;color:#d5e8e4}.follow dd{margin:0;padding:0 8px;border-radius:4px;font:700 22px/1.4 ui-monospace,Menlo,Consolas,monospace}.follow dd.new{background:var(--sun);color:var(--ink)}
+.follow>p{grid-column:1/-1;max-width:none;margin:0;padding:16px 22px 0;min-height:112px;font-size:18px;border-top:1px solid #ffffff2e}.follow>.row{grid-column:1/-1;padding:0 22px 20px;gap:10px}
+.follow .btn{min-height:44px;padding:6px 20px;font-size:17px;background:var(--sun);color:var(--deep)}.follow .btn.line{background:none;color:#fff;border-color:#ffffff80}.follow .btn[aria-disabled=true]{opacity:.45;cursor:default}.follow :focus-visible{outline-color:var(--mint)}
+@media(max-width:560px){.follow{grid-template-columns:minmax(0,1fr)}.follow dl{display:flex;flex-wrap:wrap;gap:8px 22px}.follow-side{padding:12px 18px}.follow li{padding:3px 12px}.essay-text .follow li code{font-size:13.5px}.follow>p{padding:14px 18px 0;min-height:138px}.follow>.row{padding:0 18px 18px}}

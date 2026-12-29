@@ -166,7 +166,7 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
        buildsOn: the reader needs these first. The page says so at the top.
        codeUses: only needed to write the code; the page makes sense without them.
      "Where to go next" at the end works itself out: first the pieces that build on this one, then the ones after it in learnOrder. */
-  learnOrder: ['drawing', 'voronoi', 'chase', 'mandelbrot', 'trig'],
+  learnOrder: ['tools', 'drawing', 'voronoi', 'chase', 'mandelbrot', 'trig'],
 
   library: [
     { id: 'ceiling', type: 'essay', img: 'ceiling.webp', alt: 'A person sitting cross-legged on a hill, in silhouette, looking up at a sky full of stars', title: 'Staring at the Ceiling', text: 'Being good at programming has less to do with intelligence than with attention. And attention isn’t what we tell kids it is.',
@@ -175,6 +175,9 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
     { id: 'pool', type: 'essay', img: 'pool.webp', alt: 'A boy in swim goggles loosening a drain cover at the bottom of a pool with a screwdriver, while another boy’s feet dangle in the water', title: 'School in a Pool', text: 'Two boys, one screwdriver and about a hundred dives. Everything I want school to be happened at the bottom of a swimming pool.',
       tags: 'authentic work, real-world learning, hands-on, projects, failure, grades, motivation, confidence, teamwork, siblings, school, homeschooling, parents',
       end: ['Have you, or your kids, ever pulled off something you were told couldn’t be done?', 'I want to hear that story.'] },
+    { id: 'tools', type: 'learn', img: 'tools.webp', alt: 'An old photograph of a wooden tool chest holding a hammer, a tipped balance, a box labeled n with a card reading 91, and a forked branch', title: 'Four Tools', text: 'Arithmetic, true-or-false questions, variables and branches. With those four, you can write just about any program there is, in any language.', course: 'puzzles',
+      tags: 'beginners, basics, booleans, if statements, conditionals, while loops, recursion, algorithms, learning to code, BASIC, Python, C, assembly, Smalltalk, Scheme, Lisp, programming languages, Turing machine, prime numbers, factors',
+      end: ['What’s the biggest number you tried, and what did your program do with it?', 'Write and tell me. If you found a way to get all the prime factors, I’d love to hear how you got there.'] },
     { id: 'drawing', type: 'learn', img: 'drawing.webp', alt: 'A sailboat with a white sail and a red sail on a zigzag teal sea, under a gold sky', title: 'Drawing with Python', text: 'You only need 22 words to draw almost anything, make it move and have it follow your mouse. Here’s each one, with an example you can run.',
       tags: 'art, computer art, creative coding, graphics, animation, games, geometry, coordinates, beginners, Python, p5',
       end: ['What’s the first thing you drew that wasn’t on this page?', 'Send me a picture, or the code. I’d love to see it.'] },
