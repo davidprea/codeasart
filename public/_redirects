@@ -1,0 +1,3 @@
+# Workbench was called Sketchbook until 2026-12-29. Browsers carry the #code= part along, so links learners shared keep working.
+/sketchbook /workbench/ 302
+/sketchbook/* /workbench/:splat 302

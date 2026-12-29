@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Sketchbook for Code as Art.
+  Workbench for Code as Art.
   Adapted from pyde by Miles Berry, https://github.com/milesberry/pyde
   Changes and additions by Code as Art, https://codeasart.com. Full license texts: licenses.txt, beside this file.
   Moving or renaming this page: see README.md first, so that links learners have shared keep working.
@@ -33,11 +33,11 @@ SOFTWARE.
 <meta charset="utf-8">
 <script>/* Browsers keep saved sketches per address, so always use the one without www. */
 if (location.hostname === 'www.codeasart.com') location.replace('https://codeasart.com' + location.pathname + location.search + location.hash);
-/* Phones get a note instead (see #phone below). A phone is judged by its screen, so a narrow window on a computer and a tablet still get Sketchbook. */
+/* Phones get a note instead (see #phone below). A phone is judged by its screen, so a narrow window on a computer and a tablet still get Workbench. */
 window.onPhone = Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches;
 try { if (sessionStorage.getItem('anyway')) onPhone = false; } catch (e) { /* fine */ }
 if (onPhone) document.documentElement.className = 'phone';</script>
-<title>Sketchbook | Code as Art</title>
+<title>Workbench | Code as Art</title>
 <meta name="description" content="Write Python in your browser and watch it draw. Nothing to install and no account. Your sketches, their history and your notes are saved as you work.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -127,7 +127,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 </head>
 <body>
 <section id="phone" aria-labelledby="t-phone">
-  <h1 id="t-phone">Sketchbook needs a real computer</h1>
+  <h1 id="t-phone">Workbench needs a real computer</h1>
   <p>It’s a place to draw with code, and a phone doesn’t have room to write the code and watch it draw.</p>
   <p id="phone-code" hidden>Send yourself this link and open it on a computer. The program in it will come along.</p>
   <p id="phone-plain">Send yourself the link and open it on a computer.</p>
@@ -138,7 +138,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 </section>
 <header class="top">
   <a class="home" href="https://codeasart.com/" title="Back to the Code as Art home page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Code as Art</a>
-  <p class="brand"><strong>Sketchbook</strong><span>a place to draw with code <button type="button" id="b-about">What is this?</button></span></p>
+  <p class="brand"><strong>Workbench</strong><span>a place to draw with code <button type="button" id="b-about">What is this?</button></span></p>
   <button class="btn line" id="b-list" type="button">My sketches</button>
   <input id="name" aria-label="Name of this sketch" maxlength="80" spellcheck="false" autocomplete="off">
   <span class="keep" id="keep" role="status"></span>
@@ -195,7 +195,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 
 <dialog class="box" id="d-about" aria-labelledby="t-about">
   <h2 id="t-about">What is this?</h2>
-  <p>Sketchbook is a place to draw with code. You write a few lines of Python, press Run, and see what they do. Change something and run it again.</p>
+  <p>Workbench is a place to draw with code. You write a few lines of Python, press Run, and see what they do. Change something and run it again.</p>
   <p>It’s free, and there’s no account or sign-up. It was made by <a href="https://codeasart.com/#about" target="_blank">David</a>, who teaches coding and math at Code as Art.</p>
   <p><strong>Your sketches are saved only in this browser, on this computer.</strong> To keep a copy or move them, open My sketches and choose “Save a backup file”. Your code isn’t sent to a server.</p>
   <p>If a program gets stuck in an endless loop, the page freezes. Reload it. Your code was saved before it ran.</p>
@@ -881,7 +881,7 @@ function show(s) {
   editor.setValue(s.code); editor.clearHistory();
   $('name').value = s.name; $('note').value = s.draft || ''; $('vfile-name').value = s.vname; $('vfile-content').value = s.vtext; $('vfile').hidden = !s.vtext;
   loading = false; say('');
-  document.title = s.name + ' | Sketchbook';
+  document.title = s.name + ' | Workbench';
   try { sessionStorage.setItem('now', s.id); } catch (e) { /* fine */ } pref('now', s.id);
 }
 function openSketch(s) { if (now && store.get(now.id)) { takeThumb(); keepVersion(); } stopAll(); clearOutput(); $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; show(s); }
@@ -911,7 +911,7 @@ function drawList() {
   }));
 }
 $('b-list').onclick = () => { save(); drawList(); $('d-list').showModal(); };
-$('b-backup').onclick = () => { save(); saveFile('my-sketches ' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify({ sketchbook: 1, sketches: store.all() }), 'application/json'); };
+$('b-backup').onclick = () => { save(); saveFile('my-sketches ' + new Date().toLocaleDateString('en-CA') + '.json', /* `sketchbook` is the page's first name; old backup files have it too */ JSON.stringify({ sketchbook: 1, sketches: store.all() }), 'application/json'); };
 $('b-restore').onclick = () => $('f-backup').click();
 $('f-backup').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) bringBack(f); };
 async function bringBack(f) {
@@ -1050,7 +1050,7 @@ function python() {
     if (!window.loadPyodide) await script(PYODIDE);
     const p = await loadPyodide();
     p.setStdout({ batched: m => appendConsole(m, 'stdout') }); p.setStderr({ batched: m => appendConsole(m, 'stderr') });
-    for (const src of [P5_MODULE_SRC, INPUT_OVERRIDE_SRC, SPEECH_MODULE_SRC, MUSIC_MODULE_SRC, INPUT_GENERATOR_SRC]) await p.runPythonAsync(src, { filename: 'sketchbook' });
+    for (const src of [P5_MODULE_SRC, INPUT_OVERRIDE_SRC, SPEECH_MODULE_SRC, MUSIC_MODULE_SRC, INPUT_GENERATOR_SRC]) await p.runPythonAsync(src, { filename: 'workbench' });
     pyodide = p; return p;
   })().catch(e => { pythonPromise = null; throw e; });
 }
@@ -1756,7 +1756,7 @@ else { // nothing of Python downloads, and the address keeps its program, until 
   const code = location.hash.startsWith('#code='); $('phone-code').hidden = !code; $('phone-plain').hidden = code;
   if (navigator.share) $('b-send').textContent = 'Send the link';
   $('b-send').onclick = async () => {
-    if (navigator.share) { try { return await navigator.share({ title: 'Sketchbook', url: location.href }); } catch (e) { if (e.name === 'AbortError') return; } }
+    if (navigator.share) { try { return await navigator.share({ title: 'Workbench', url: location.href }); } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(location.href); showToast('Link copied.'); } catch (e) { showToast('Copying was blocked. Copy the address from the top of the browser.'); }
   };
   $('b-anyway').onclick = () => { try { sessionStorage.setItem('anyway', '1'); } catch (e) { /* fine */ } onPhone = false; document.documentElement.className = ''; editor.refresh(); begin(); };

@@ -1,8 +1,8 @@
 ﻿Licenses for codeasart.com
 
-This file covers the software and the typeface that are used outside the Sketchbook.
+This file covers the software and the typeface that are used outside the Workbench.
 The licenses for p5.js, Pyodide, Python, pyde and the Atkinson Hyperlegible typefaces are in
-https://codeasart.com/sketchbook/licenses.txt
+https://codeasart.com/workbench/licenses.txt
 
 ==============================================================================
 D3 4.13.0, in the Game of War visualization, unchanged
@@ -242,7 +242,7 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ==============================================================================
-lz-string 1.5.0, which packs programs into Sketchbook links, unchanged
+lz-string 1.5.0, which packs programs into Workbench links, unchanged
 Source: https://github.com/pieroxy/lz-string
 ==============================================================================
 

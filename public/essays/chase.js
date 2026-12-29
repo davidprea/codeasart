@@ -51,14 +51,14 @@ Yours never settles? You’re close. Look at how quickly it speeds up, and how q
 When it works left and right, add up and down.` },
 ];
 
-const link = sketchbookLink(starter, 'Chase the mouse');
+const link = workbenchLink(starter, 'Chase the mouse');
 const words = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, name, to) => to === '{{starter}}' ? `<a href="${link}" target="sketchbook">${name}</a>` : `<a href="${to}">${name}</a>`);
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, name, to) => to === '{{starter}}' ? `<a href="${link}" target="workbench">${name}</a>` : `<a href="${to}">${name}</a>`);
 const blocks = t => t.trim().split(/\n\s*\n/).map(b => `<p>${words(b)}</p>`).join('');
 const demo = s => `<div class="chase"><canvas data-chase="${s.demo}" tabindex="0" role="img" aria-label="Demo of step ${s.title[0]}: a circle that follows your mouse. The arrow keys work, too."></canvas></div>`;
-const yours = `<div class="chase yours"><h3>No demo for this one</h3><p>The result is really cool. To see it, you’ll have to build it yourself.</p><a class="btn" href="${link}" target="sketchbook">Open Sketchbook</a></div>`;
+const yours = `<div class="chase yours"><h3>No demo for this one</h3><p>The result is really cool. To see it, you’ll have to build it yourself.</p><a class="btn" href="${link}" target="workbench">Open Workbench</a></div>`;
 
-/* The demos. Sizes and speeds are the same as in Sketchbook: a canvas 400 across and 300 down, moving 60 times a second. */
+/* The demos. Sizes and speeds are the same as in Workbench: a canvas 400 across and 300 down, moving 60 times a second. */
 const WIDE = 400, HIGH = 300, TOP = 5, GAIN = 0.05;
 const move = {
   // Always a whole step, even when the mouse is closer than that. That's the shiver.

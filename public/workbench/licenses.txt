@@ -1,4 +1,4 @@
-﻿Licenses for the Sketchbook at Code as Art (codeasart.com)
+﻿Licenses for the Workbench at Code as Art (codeasart.com)
 
 The page is adapted from pyde. The other software is loaded unchanged from public servers.
 

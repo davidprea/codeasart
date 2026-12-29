@@ -1,5 +1,5 @@
 /* The page is built from the list below. demo/python.js turns it into a page: `backticks` mark code, *asterisks* mark italics and [words](#read-id) make a link.
-   Each entry is [its heading, the explanation, the example program, null, what the copy is called in Sketchbook].
+   Each entry is [its heading, the explanation, the example program, null, what the copy is called in Workbench].
    Left out on purpose, for learners to build: max, min, sum, sorted, abs and randint. Don't let an example give one of them away. */
 {
 const intro = `
@@ -7,7 +7,7 @@ Python can do thousands of things. You don’t need most of them.
 
 [Four tools](#read-tools) do almost all the work: *arithmetic*, *comparisons*, *variables* and *branches*. A list is a way to have as many variables as you want. Almost everything else is a convenience. It saves typing, but it doesn’t let you do anything new.
 
-Read each program first and guess what it prints. Then press *Result*. If you guessed wrong, good. You just found something worth figuring out. To change the program and see what happens, press *Open in Sketchbook*. You’ll get your own copy.
+Read each program first and guess what it prints. Then press *Result*. If you guessed wrong, good. You just found something worth figuring out. To change the program and see what happens, press *Open in Workbench*. You’ll get your own copy.
 
 A few of the examples draw a picture. The drawing commands are explained in [Drawing with Python](#read-drawing).`;
 
@@ -73,7 +73,7 @@ x = x + 1
 print(x)
 x = x * 2
 print(x)`, null, 'Changing a variable'],
-    ['global x', 'You’ll need this one when you make things move. The commands inside `draw` get a workspace of their own. They can look at a variable from outside, but to *change* it, they have to say so first. That’s what `global` does.\n\nOpen this in Sketchbook and delete the `global` line. What does Python say?', `
+    ['global x', 'You’ll need this one when you make things move. The commands inside `draw` get a workspace of their own. They can look at a variable from outside, but to *change* it, they have to say so first. That’s what `global` does.\n\nOpen this in Workbench and delete the `global` line. What does Python say?', `
 import p5
 
 size = 0

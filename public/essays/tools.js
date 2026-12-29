@@ -251,7 +251,7 @@ Our program stops at the first number it finds. Mr. Parris wanted all of them. F
 
 You don’t need any new tools. I won’t show you how, because you only get one chance per lifetime to solve a puzzle for the first time, and this is a good one.
 
-If you’d like to warm up first, open the Python version in Sketchbook and change the 91:
+If you’d like to warm up first, open the Python version in Workbench and change the 91:
 
 - Try 97. What does the answer tell you about 97?
 - Try 994009. Would you have wanted to do that by hand?

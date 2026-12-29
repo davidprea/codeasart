@@ -23,7 +23,7 @@ ESSAYS.trig = { parts: {
     <tr><td>− <i>x</i>³/6</td><td>−0.0239</td><td>0.4997</td></tr>
     <tr><td>+ <i>x</i>⁵/120</td><td>0.0003</td><td>0.5000</td></tr></tbody></table>`,
   // A starting point, not the answer: the reader adds the terms.
-  sketch: () => `<p><a class="btn" href="${sketchbookLink(`import math
+  sketch: () => `<p><a class="btn" href="${workbenchLink(`import math
 import p5
 
 def my_sine(x):
@@ -43,7 +43,7 @@ def setup():
         p5.point(across, 150 - 100 * math.sin(x))
         p5.stroke("tomato")
         p5.point(across, 150 - 100 * my_sine(x))
-`, 'My own sine')}" target="sketchbook">Try it in Sketchbook</a></p>`,
+`, 'My own sine')}" target="workbench">Try it in Workbench</a></p>`,
   // Draws the circle for {{circle}}. The colors match the triangles: height, base and long side.
   run($) {
     const svg = $('#sweep'), slider = $('#angle'), button = $('#around'), cx = 340, cy = 220, R = 170;

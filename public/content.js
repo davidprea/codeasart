@@ -118,21 +118,21 @@ This one is for students who have already written some programs of their own. If
   },
 
   /* type: 'learn' or 'essay'. Essays also need a file in essays/. */
-  /* The Credits page, linked at the bottom of every page. Licenses require some of these lines, so don't remove one while the site still uses it. Full texts: licenses.txt and sketchbook/licenses.txt. */
+  /* The Credits page, linked at the bottom of every page. Licenses require some of these lines, so don't remove one while the site still uses it. Full texts: licenses.txt and workbench/licenses.txt. */
   credits: {
     title: 'Credits',
     intro: 'This site is built with work that other people have shared with everybody. Thank you to all of them.',
     items: [
-      { name: 'p5.js 1.9.4', url: 'https://github.com/processing/p5.js/tree/v1.9.4', by: 'the Processing Foundation and contributors', use: 'Draws the pictures in Sketchbook and in the Python examples.', license: 'GNU LGPL 2.1', text: 'sketchbook/licenses.txt' },
-      { name: 'Pyodide 0.26.2', url: 'https://github.com/pyodide/pyodide/tree/0.26.2', by: 'the Pyodide contributors', use: 'Runs Python inside your browser. It includes Python itself, from the Python Software Foundation.', license: 'Mozilla Public License 2.0, and the Python license', text: 'sketchbook/licenses.txt' },
-      { name: 'pyde', url: 'https://github.com/milesberry/pyde', by: 'Miles Berry', use: 'Sketchbook is adapted from it, and the Python examples connect to p5.js in a similar way.', license: 'MIT License', text: 'sketchbook/licenses.txt' },
+      { name: 'p5.js 1.9.4', url: 'https://github.com/processing/p5.js/tree/v1.9.4', by: 'the Processing Foundation and contributors', use: 'Draws the pictures in Workbench and in the Python examples.', license: 'GNU LGPL 2.1', text: 'workbench/licenses.txt' },
+      { name: 'Pyodide 0.26.2', url: 'https://github.com/pyodide/pyodide/tree/0.26.2', by: 'the Pyodide contributors', use: 'Runs Python inside your browser. It includes Python itself, from the Python Software Foundation.', license: 'Mozilla Public License 2.0, and the Python license', text: 'workbench/licenses.txt' },
+      { name: 'pyde', url: 'https://github.com/milesberry/pyde', by: 'Miles Berry', use: 'Workbench is adapted from it, and the Python examples connect to p5.js in a similar way.', license: 'MIT License', text: 'workbench/licenses.txt' },
       { name: 'lz-string 1.5.0', url: 'https://github.com/pieroxy/lz-string', by: 'pieroxy', use: 'Packs a whole program into a link.', license: 'MIT License', text: 'licenses.txt' },
       { name: 'D3', url: 'https://d3js.org', by: 'Mike Bostock', use: 'Draws the Game of War graph and the map on the Courses page. It includes work by Charles Karney and Robert Penner.', license: 'BSD and ISC licenses', text: 'licenses.txt' },
       { name: 'TopoJSON and World Atlas', url: 'https://github.com/topojson', by: 'Mike Bostock', use: 'The country outlines in the map, made from public domain data by <a href="https://www.naturalearthdata.com">Natural Earth</a>.', license: 'ISC License', text: 'licenses.txt' },
-      { name: 'Atkinson Hyperlegible', url: 'https://github.com/googlefonts/atkinson-hyperlegible-next', by: 'the Atkinson Hyperlegible project authors', use: 'The typeface you’re reading, designed for people with low vision.', license: 'SIL Open Font License', text: 'sketchbook/licenses.txt' },
+      { name: 'Atkinson Hyperlegible', url: 'https://github.com/googlefonts/atkinson-hyperlegible-next', by: 'the Atkinson Hyperlegible project authors', use: 'The typeface you’re reading, designed for people with low vision.', license: 'SIL Open Font License', text: 'workbench/licenses.txt' },
       { name: 'Tangerine', url: 'https://fonts.google.com/specimen/Tangerine', by: 'Toshi Omagari', use: 'The script typeface for Newton’s Latin.', license: 'SIL Open Font License', text: 'licenses.txt' },
     ],
-    note: 'Sketchbook uses a few more, listed there under More, then About and credits.',
+    note: 'Workbench uses a few more, listed there under More, then About and credits.',
   },
 
   about: {
@@ -182,11 +182,11 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
       tags: 'art, computer art, creative coding, graphics, animation, games, geometry, coordinates, beginners, Python, p5',
       end: ['What’s the first thing you drew that wasn’t on this page?', 'Send me a picture, or the code. I’d love to see it.'] },
     { id: 'python', type: 'learn', img: 'python.webp', alt: 'A tangled path of dots wandering across a dark blue background, turning from pink to orange to yellow', title: 'Just Enough Python', text: 'Four tools do almost all the work in any program. Here they are, along with a few conveniences, and examples you can run.',
-      tags: 'programming basics, beginners, reference, cheat sheet, syntax, arithmetic, math, comparisons, booleans, variables, if statements, conditionals, loops, lists, arrays, functions, random numbers, modulo, remainder, import, coding, Sketchbook',
+      tags: 'programming basics, beginners, reference, cheat sheet, syntax, arithmetic, math, comparisons, booleans, variables, if statements, conditionals, loops, lists, arrays, functions, random numbers, modulo, remainder, import, coding, Workbench',
       end: ['Which of Python’s own functions did you build for yourself?', 'Send me your version. I’d like to see how you did it.'] },
     { id: 'chase', type: 'learn', img: 'chase.svg', alt: 'A trail of circles curving toward a mouse pointer, close together at first and then farther and farther apart', title: 'Chase the Mouse', text: 'It’s easy to make a circle follow your mouse. Can you make it move as if it had mass: slow to start, and hard to stop?', course: 'physics',
       buildsOn: ['drawing'],
-      tags: 'physics, Newton, laws of motion, mass, inertia, acceleration, braking, velocity, speed, animation, games, simulation, distance, Pythagorean theorem, Python, p5, Sketchbook',
+      tags: 'physics, Newton, laws of motion, mass, inertia, acceleration, braking, velocity, speed, animation, games, simulation, distance, Pythagorean theorem, Python, p5, Workbench',
       end: ['What did your circle do that you didn’t expect?', 'Send me a link to it. I’d love to play with it.'] },
     { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals',
       codeUses: ['drawing'],

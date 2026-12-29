@@ -25,7 +25,7 @@ You don’t need many words to draw with Python. There are 22 on this page, and 
 
 They come from a library called *p5*. A library is code somebody else wrote so you can use it. That’s why each program starts with \`import p5\`, and why each word has \`p5.\` in front of it.
 
-Every example is a whole program. Read the code first and guess what it draws. Then press *Result*. To change it and see what happens, press *Open in Sketchbook*. You’ll get your own copy.`;
+Every example is a whole program. Read the code first and guess what it draws. Then press *Result*. To change it and see what happens, press *Open in Workbench*. You’ll get your own copy.`;
 
 const sections = [
   { id: 'canvas', title: 'Canvas', intro: 'Before you can draw, you need something to draw on. The canvas is a grid of tiny dots, called pixels. You say where things go with two numbers: how far across, then how far *down*. The top left corner is 0, 0. If you’re used to graphs in math class, it’s upside down.\n\nEverything inside `setup` runs once, when the program starts.', commands: [
