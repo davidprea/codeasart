@@ -169,6 +169,8 @@ There are no line numbers, so there’s nowhere to GOTO. Instead, \`while\` asks
 
 (\`!=\` means “is not equal to”, and \`//\` divides and chops in one step.)
 
+If you want to write your own programs in Python, [Just Enough Python](#read-python) shows you each of the four tools, with examples you can run.
+
 ### C
 
 \`\`\`
