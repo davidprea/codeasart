@@ -85,7 +85,7 @@ const pages = {
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
       band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p></div>${pic(p.img, p.alt)}</div>`)
-      + (live ? mandelArticle(ending(p)) : band('white', `<article class="prose essay-text">${prose(e.text, e.parts)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
+      + (live ? mandelArticle(ending(p)) : band('white', `<article class="prose essay-text${e.wide ? ' wide' : ''}">${prose(e.text, e.parts)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
       + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${/[a-z] [A-Z]/.test(c.title) ? c.title.replace(/^The /, '') : c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
       run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
 
@@ -107,9 +107,31 @@ function spiral() {
   s.oninput = () => { cancelAnimationFrame(raf); draw(); }; sizer = new ResizeObserver(draw); sizer.observe(c);
 }
 
+const mandelSketch = `import p5
+
+size = 4     # Try 2 for a sharper picture. It takes longer.
+steps = 30
+
+def setup():
+    p5.createCanvas(400, 300)
+    p5.noStroke()
+    for across in range(0, 400, size):
+        for down in range(0, 300, size):
+            c = complex((across - 270) / 130, (150 - down) / 130)
+            z = 0
+            n = 0
+            while abs(z) < 2 and n < steps:
+                z = z * z + c
+                n = n + 1
+            if n == steps:
+                p5.fill("black")
+            else:
+                p5.fill(255, 255 - n * 8, 0)
+            p5.rect(across, down, size, size)
+`;
 const mandelArticle = end => band('white', `<div class="prose"><figure class="opener"><blockquote><p>“Hardware has limitations, software doesn’t.”</p></blockquote><figcaption>Anonymous, from “Real Computer Scientists Don’t Write Code”</figcaption></figure><p>Neither does the Mandelbrot set. However far you zoom in, you never reach a smooth edge. Your computer, though, will eventually run out of room to process it. The one on this page stops after 25 zooms. The set keeps going.</p><p class="lead">Pick a point on the page and call it <i>c</i>. Start with zero. Square it and add <i>c</i>. Take the answer, square it and add <i>c</i> again. Keep going.</p><p>For some points the numbers run away and get huge. For others they stay small forever, however long you wait. The Mandelbrot set is every point where they stay small.</p></div>`)
   + band('', `<div class="lab"><canvas id="mb" tabindex="0" role="img" aria-label="The Mandelbrot set. Click a point to follow its path; arrow keys move the point."></canvas><div class="side"><h3>Click anywhere on the picture</h3><p id="mbsay" role="status"></p><ol id="mbsteps"></ol><div class="row deep" style="background:none"><button class="btn" id="mbin" type="button">Zoom in here</button><button class="btn line" id="mbout" type="button">Start over</button></div></div></div>`)
-  + band('white', `<div class="prose"><h2>Where do the colors come from?</h2><p>The dark middle is the set itself. Outside it, the color shows how many steps a point takes to escape. Points near the edge hold on longest, which is why the edge glows.</p><h2>How can a point be a number?</h2><p>Each point is a complex number. It has two parts: how far across (the real part), and how far up (the imaginary part). Squaring one stretches it and turns it around the center. Do that again and again and the path spirals, hops or flies away.</p><h2>Something to try</h2><p>Click just inside the edge, then just outside it. Two points that are almost touching can end up with completely different paths.</p>${end}</div>`);
+  + band('white', `<div class="prose"><h2>Where do the colors come from?</h2><p>The dark middle is the set itself. Outside it, the color shows how many steps a point takes to escape. Points near the edge hold on longest, which is why the edge glows.</p><h2>How can a point be a number?</h2><p>Each point is a complex number. It has two parts: how far across (the real part), and how far up (the imaginary part). Squaring one stretches it and turns it around the center. Do that again and again and the path spirals, hops or flies away.</p><h2>Something to try</h2><p>Click just inside the edge, then just outside it. Two points that are almost touching can end up with completely different paths.</p><p>Then draw the whole thing yourself, in about 20 lines of Python. Change the numbers, or the colors, and see what you get.</p><p><a class="btn" href="${sketchbookLink(mandelSketch, 'Mandelbrot set')}" target="_blank" rel="noopener">Try it in Sketchbook</a></p>${end}</div>`);
 function mandel() {
   const c = $('#mb'), g = c.getContext('2d'); let v = { x: -.6, y: 0, w: 3.3 }, p = { x: -.12, y: .72 }, img;
   const stops = [[6, 54, 61], [14, 124, 123], [143, 227, 203], [255, 216, 77], [255, 255, 255]];

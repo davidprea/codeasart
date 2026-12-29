@@ -1,4 +1,4 @@
-/* Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; - starts a bullet; ## is a heading; {{triangles}}, {{circle}}, {{formulas}} and {{example}} are the pieces just below. */
+/* Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; - starts a bullet; ## is a heading; {{triangles}}, {{circle}}, {{formulas}}, {{example}} and {{sketch}} are the pieces just below. */
 {
 const power = n => n === 1 ? '<mi>x</mi>' : `<msup><mi>x</mi><mn>${n}</mn></msup>`;
 const formula = (name, start, terms) => `<math display="block"><mi>${name}</mi><mspace width=".2em"/><mi>x</mi><mo>=</mo>${start}${terms.map(([n, under], i) => `<mo>${i % 2 ? '+' : '−'}</mo><mfrac>${power(n)}<mn>${under}</mn></mfrac>`).join('')}<mo>+</mo><mo>⋯</mo></math>`;
@@ -22,6 +22,28 @@ ESSAYS.trig = { parts: {
     <tr><td><i>x</i></td><td>0.5236</td><td>0.5236</td></tr>
     <tr><td>− <i>x</i>³/6</td><td>−0.0239</td><td>0.4997</td></tr>
     <tr><td>+ <i>x</i>⁵/120</td><td>0.0003</td><td>0.5000</td></tr></tbody></table>`,
+  // A starting point, not the answer: the reader adds the terms.
+  sketch: () => `<p><a class="btn" href="${sketchbookLink(`import math
+import p5
+
+def my_sine(x):
+    total = x
+    # That's the first term. Add the rest here.
+    return total
+
+def setup():
+    p5.createCanvas(400, 300)
+    p5.background("white")
+    p5.strokeWeight(4)
+    for across in range(400):
+        x = (across - 200) / 40
+
+        # Python's sine is gold. Yours is red.
+        p5.stroke("gold")
+        p5.point(across, 150 - 100 * math.sin(x))
+        p5.stroke("tomato")
+        p5.point(across, 150 - 100 * my_sine(x))
+`, 'My own sine')}" target="_blank" rel="noopener">Try it in Sketchbook</a></p>`,
   // Draws the circle for {{circle}}. The colors match the triangles: height, base and long side.
   run($) {
     const svg = $('#sweep'), slider = $('#angle'), button = $('#around'), cx = 340, cy = 220, R = 170;
@@ -96,6 +118,8 @@ The sine of 30° should be exactly one half. Three terms get you there, to four 
 Now do it for 31°. And 32°. You can see why people looked up the answers in printed tables, or used slide rules, and later calculators.
 
 But you have a computer, so you can teach it to do all that work for you. Try it. Write a program that finds the sine of any *x*, using as many terms as you like, and check it against the *sin* that comes with your language. Then try an *x* of 10. How many terms does it take before the answer settles down?
+
+{{sketch}}
 
 ## What I haven’t figured out
 

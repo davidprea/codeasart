@@ -130,3 +130,23 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .sweep{display:grid;gap:12px}.sweep svg{display:block;width:100%;height:auto;stroke-width:5;stroke-linecap:round}.sweep text{font:700 30px var(--face);stroke:#fff;stroke-width:7;stroke-linejoin:round;paint-order:stroke}
 .sweep .grip{cursor:grab;touch-action:none;stroke:none}.sweep .grip:active{cursor:grabbing}.sweep label{min-width:104px;font-weight:650}.sweep input{flex:1 1 180px;height:32px;accent-color:var(--teal)}.sweep output{font-variant-numeric:tabular-nums}
 .btn[hidden]{display:none}
+/* Python examples (demo/python.js), and the command list in Drawing with Python */
+.essay-text.wide{max-width:none;gap:clamp(36px,5vw,56px)}.wide .narrow,.wide .ending{max-width:680px}.wide .ending{margin-top:0}
+.essay-text code{font:.92em/1.4 ui-monospace,Menlo,Consolas,monospace}.essay-text :is(p,li) code{background:var(--ground);border-radius:4px;padding:1px 5px}
+.jump{gap:10px}.jump .btn{min-height:44px;padding:6px 18px;font-size:17px}
+.cmds{display:grid;gap:clamp(32px,4vw,48px)}.cmds h2{margin:0;outline:0;scroll-margin-top:24px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(24px,4vw,56px);align-items:start;padding-top:clamp(24px,3vw,32px);border-top:1px solid #c9d1cf}
+.cmd h3{font-size:21px;line-height:1.35}.cmd h3 code{color:var(--teal);font-weight:700;overflow-wrap:break-word}.cmd p,.cmd ul{font-size:18px}.cmd ul{padding-left:20px;display:grid;gap:6px}
+.py{background:#03262b;color:#fff;border-radius:10px;overflow:hidden}
+.py-top{display:flex;justify-content:space-between;align-items:center;background:var(--deep)}.py-top a{color:var(--sun);font-size:16px;min-height:44px;display:flex;align-items:center;padding:0 20px}.py-tabs{display:flex}.py-tabs button{font:650 16px/1 var(--face);color:#d5e8e4;background:none;border:0;border-bottom:3px solid transparent;min-height:48px;padding:0 24px;cursor:pointer}
+.py-tabs button:hover{color:#fff;background:#ffffff14}.py-tabs button[aria-selected=true]{color:#fff;background:#03262b;border-bottom-color:var(--sun)}
+.py :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+.py-panels{display:grid}.py-panels>*{grid-area:1/1;max-height:560px}.py-panels>[hidden]{display:block;visibility:hidden}
+.py pre{margin:0;padding:18px 22px;overflow:auto}.py pre code{font-size:15px;line-height:1.6;color:#e6f3ef}
+.py i{font-style:normal}.py .k{color:var(--mint)}.py .s{color:#ffb09c}.py .n{color:var(--sun)}.py .c{color:#a3bfc0}
+.py-result{display:grid!important;place-items:center;min-height:340px;padding:20px}.py-result>*{grid-area:1/1}.py-result p{color:#d5e8e4;font-size:17px;text-align:center}
+.py canvas{display:block;max-width:100%;height:auto!important;border-radius:4px}.py .touch canvas{touch-action:none}
+@media(max-width:860px){.cmd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.py-tabs button{padding:0 15px}.py-top a{padding:0 14px;font-size:15px}.py pre{padding:16px}.py pre code{font-size:14px}.py-result{padding:12px;min-height:290px}}
+.pairs{display:block;width:100%;max-width:320px;height:auto}.pairs polygon{fill:#dff3ec;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.pairs text{font:700 17px ui-monospace,Menlo,Consolas,monospace}.cmd h3 span{white-space:nowrap}
+.cmd h3:has(span) code{color:var(--ink)}
