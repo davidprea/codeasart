@@ -129,7 +129,6 @@ This one is for students who have already written some programs of their own. If
       { name: 'lz-string 1.5.0', url: 'https://github.com/pieroxy/lz-string', by: 'pieroxy', use: 'Packs a whole program into a link.', license: 'MIT License', text: 'licenses.txt' },
       { name: 'D3', url: 'https://d3js.org', by: 'Mike Bostock', use: 'Draws the Game of War graph and the map on the Courses page. It includes work by Charles Karney and Robert Penner.', license: 'BSD and ISC licenses', text: 'licenses.txt' },
       { name: 'TopoJSON and World Atlas', url: 'https://github.com/topojson', by: 'Mike Bostock', use: 'The country outlines in the map, made from public domain data by <a href="https://www.naturalearthdata.com">Natural Earth</a>.', license: 'ISC License', text: 'licenses.txt' },
-      { name: 'Vector Playing Cards', url: 'https://code.google.com/archive/p/vector-playing-cards/', by: 'Byron Knoll', use: 'The aces and number cards in the Game of War visualization.', license: 'Public domain' },
       { name: 'Atkinson Hyperlegible', url: 'https://github.com/googlefonts/atkinson-hyperlegible-next', by: 'the Atkinson Hyperlegible project authors', use: 'The typeface you’re reading, designed for people with low vision.', license: 'SIL Open Font License', text: 'sketchbook/licenses.txt' },
       { name: 'Tangerine', url: 'https://fonts.google.com/specimen/Tangerine', by: 'Toshi Omagari', use: 'The script typeface for Newton’s Latin.', license: 'SIL Open Font License', text: 'licenses.txt' },
     ],
