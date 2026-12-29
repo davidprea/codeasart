@@ -59,6 +59,12 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .card p{font-size:17px;line-height:1.55;color:var(--soft)}
 .card .kind,.kind{font-size:15px;font-weight:650;color:var(--teal)}.card .essay,.essay{color:var(--rust)}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* the Library page's search */
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(24px,5vw,64px);align-items:end}#find{width:100%}
+#q{width:100%;min-height:52px;padding:8px 22px;border:2px solid transparent;border-radius:26px;background:#fff;color:var(--ink);font:inherit}#q::placeholder{color:#55696d;opacity:1}
+#say:not(:empty){display:grid;gap:14px;justify-items:start;margin-bottom:24px}#say p:only-child{font-weight:650}
+.card .found{font-size:16px;font-style:italic;border-left:3px solid var(--mint);padding-left:12px;overflow-wrap:anywhere}.found mark{background:var(--sun);color:inherit;padding:0 2px;border-radius:2px}
+@media(max-width:1000px){.shelf{grid-template-columns:minmax(0,1fr)}}
 /* splits */
 .split.bio{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}#write a{color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}

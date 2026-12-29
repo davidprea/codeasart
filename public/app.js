@@ -8,7 +8,7 @@ const pic = (f, alt = '') => `<img src="images/${f}" alt="${alt}" width="960" he
 const mail = subject => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 const talk = (subject, cls = '') => `<a class="btn ${cls}" href="${mail(subject)}">Let’s talk</a>`;
 const address = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
-let shown = 'all'; // which cards the Library page shows
+let shown = 'all', asked = ''; // which cards the Library page shows, and what's in its search box
 
 const band = (cls, html) => `<section class="band ${cls}"><div class="in">${html}</div></section>`;
 const top = (h, p = '', more = '') => band('deep', `<div class="stack"><h1 tabindex="-1">${h}</h1>${p && `<p class="lead">${p}</p>`}${more}</div>`);
@@ -22,7 +22,7 @@ const kind = p => p.type === 'learn' ? 'Learning Resource' : 'Essay';
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
-const pieceCard = p => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${kind(p)}</p><h3>${p.title}</h3><p>${p.text}</p></div></a>`;
+const pieceCard = (p, found = '') => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${kind(p)}</p><h3>${p.title}</h3><p>${p.text}</p>${found && `<p class="found">${found}</p>`}</div></a>`;
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 /* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
@@ -33,6 +33,47 @@ const prose = (t, parts) => t.trim().split(/\n\s*\n/).map(b => {
   return im ? `<figure><img src="${im[2]}" alt="${esc(im[1])}">${im[3] ? `<figcaption>${esc(im[3])}</figcaption>` : ''}</figure>`
     : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? list(b.split('\n').map(x => inline(x.replace(/^- /, '')))) : /^\d+\. /.test(b) ? `<li>${inline(b.replace(/^\d+\. /, ''))}</li>` : `<p>${inline(b)}</p>`;
 }).join('\n').replace(/(?:^<li>.*<\/li>\n?)+/gm, m => `<ol>${m}</ol>`);
+
+/* ---------- search on the Library page ---------- */
+const plainWords = s => s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const single = w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w;
+const small = new Set('a an and are as at be but can do does for from how i in is it its my of on or so that the this to what when where which who why will with you your'.split(' '));
+// The text of a piece, split at the spaces: [as printed, [plain words]]. Worked out the first time somebody searches.
+const bodyOf = p => p.body ??= (() => {
+  const html = p.id === 'mandelbrot' ? mandelArticle('') : ESSAYS[p.id] ? prose(ESSAYS[p.id].text, ESSAYS[p.id].parts) : '';
+  const page = new DOMParser().parseFromString(html.replace(/<(?=\/?(p|h\d|li|td|th|tr|div|section|button|pre|figcaption|blockquote|br)\b)/g, ' <'), 'text/html');
+  page.querySelectorAll('svg, math, button').forEach(e => e.remove());
+  return page.body.textContent.split(/\s+/).filter(Boolean).map(w => [w, plainWords(w)]);
+})();
+// How well one typed word fits a list of words: 2 = the whole word, 1 = the start of one, 0 = not there.
+const fits = (typed, words) => words.some(w => single(w) === single(typed)) ? 2 : words.some(w => w.startsWith(typed)) ? 1 : 0;
+// Where a typed word first appears in the text, as a whole word if possible. Short words have to match exactly, so "art" doesn't find "article".
+const place = (typed, body) => {
+  const whole = body.findIndex(([, words]) => fits(typed, words) === 2);
+  return whole >= 0 || typed.length < 4 ? [whole, 2] : [body.findIndex(([, words]) => fits(typed, words)), 1];
+};
+const snippet = (body, at) => {
+  const from = Math.max(0, at - 7), to = at + 9;
+  return (from ? '…' : '') + body.slice(from, to).map(([w], n) => n === at - from ? `<mark>${esc(w)}</mark>` : esc(w)).join(' ') + (to < body.length ? '…' : '');
+};
+function search(text, pieces) {
+  const all = plainWords(text), big = all.filter(w => !small.has(w)), typed = big.length ? big : all;
+  const scored = pieces.map(p => {
+    const tags = plainWords(p.tags ?? ''), title = plainWords(p.title), line = plainWords(`${p.text} ${p.lead ?? ''}`); let found = '';
+    const scores = typed.map(w => {
+      // Tags first, then titles, then the description, then the text. "mathematics" also finds the tag "math".
+      const inTags = fits(w, tags) || +tags.some(t => t.length > 3 && w.startsWith(t)); if (inTags) return 6 + inTags;
+      const inTitle = fits(w, title); if (inTitle) return 4 + inTitle;
+      const inLine = fits(w, line); if (inLine === 2 || (inLine && w.length > 3)) return 2 + inLine;
+      const [at, how] = place(w, bodyOf(p)); if (at < 0) return 0;
+      found ||= snippet(bodyOf(p), at); return how;
+    });
+    return { p, found, scores, total: scores.reduce((a, b) => a + b, 0) };
+  }).sort((a, b) => b.total - a.total);
+  const every = scored.filter(s => s.scores.every(Boolean));
+  // If nothing has every word, offer the pieces with at least one of them in a tag or title.
+  return every.length ? { hits: every } : { hits: scored.filter(s => s.scores.some(n => n > 4)), close: true };
+}
 
 /* ---------- quotes on the home page ---------- */
 const quoteBand = () => band('deep quotes', `<div class="quoteset">${SITE.quotes.map(q => `<figure${q.text.length > 120 ? ' class="long"' : ''}><blockquote><p>“${q.text}”</p></blockquote><figcaption>${q.by}${q.from ? `<small>${q.from}</small>` : ''}</figcaption></figure>`).join('')}</div>${SITE.quotes.length > 1 ? '<button class="btn line" id="nextquote" type="button">Another quote</button>' : ''}`);
@@ -76,10 +117,27 @@ const pages = {
     + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
     + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
 
-  library: () => ({ html: band('deep', `<div class="row between" style="align-items:flex-end;gap:24px 48px"><div class="stack" style="max-width:600px"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div>`) + band('', '<div class="grid" id="cards"></div>') + teacher,
+  library: () => ({ html: band('deep', `<div class="shelf"><div class="stack"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="stack"><form role="search" id="find"><input type="search" id="q" aria-label="${SITE.search.label}" placeholder="${SITE.search.label}" autocomplete="off" enterkeyhint="search" maxlength="80"></form><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div></div>`) + band('', '<div id="say" role="status"></div><div class="grid" id="cards"></div>') + teacher,
     run() {
-      const show = k => { shown = k; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === k)); $('#cards').innerHTML = SITE.library.filter(p => k === 'all' || p.type === k).map(pieceCard).join(''); };
-      $$('[data-show]').forEach(b => b.onclick = () => show(b.dataset.show)); show(shown);
+      const box = $('#q'), say = $('#say'), cards = $('#cards'); let wait;
+      const ask = () => `${SITE.search.ask} <a href="${esc(mail(`Library idea: ${asked.trim()}`))}">${SITE.email}</a>.`;
+      const show = () => {
+        clearTimeout(wait); asked = box.value; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === shown));
+        const pieces = SITE.library.filter(p => shown === 'all' || p.type === shown);
+        if (!plainWords(asked).length) { say.innerHTML = ''; cards.innerHTML = pieces.map(p => pieceCard(p)).join(''); return; }
+        const { hits, close } = search(asked, pieces), whole = search(asked, SITE.library);
+        cards.innerHTML = hits.map(h => pieceCard(h.p, h.found)).join('');
+        if (hits.length && !close) say.innerHTML = `<p>${hits.length} ${hits.length === 1 ? 'match' : 'matches'}</p>`;
+        else if (shown !== 'all' && whole.hits.length && (!whole.close || !hits.length)) {
+          cards.innerHTML = ''; say.innerHTML = `<h2>Nothing on that in ${shown === 'learn' ? 'Learning Resources' : 'Essays'}.</h2><button class="btn" type="button">Search the whole library</button>`;
+          $('button', say).onclick = () => { shown = 'all'; show(); box.focus(); };
+        } else if (hits.length) say.innerHTML = `<h2>${SITE.search.close}</h2><p>${ask()}</p>`;
+        else say.innerHTML = `<h2>${SITE.search.none}</h2><p class="lead">${ask()}</p>`;
+      };
+      $$('[data-show]').forEach(b => b.onclick = () => { shown = b.dataset.show; show(); });
+      box.value = asked; box.oninput = () => { clearTimeout(wait); wait = setTimeout(() => { if (box.isConnected) show(); }, 200); };
+      $('#find').onsubmit = e => { e.preventDefault(); show(); box.blur(); if (innerWidth < 700 && asked) say.scrollIntoView(); }; // on a phone, the results start below the keyboard
+      show();
     } }),
 
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
