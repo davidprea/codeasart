@@ -178,30 +178,62 @@ function showCards(d) {
 	d3.select("#cards")
 		.style("display","inline-block")
 	
-	d3.selectAll("img.card").remove()
-	
-	d3.select("#orange_cards")
-		.selectAll("img")
-		.data(d.orange)
-		.enter()
-		.append("img")
-			.classed("card", true )
-			.attr("src", function(d) {
-				return ("data/cards/" + d.card + "_of_" + d.suit + ".png").toLowerCase();
-			})
-			.attr("width", cardWidth)
-		
-	d3.select("#purple_cards")
-		.selectAll("img")
-		.data(d.purple)
-		.enter()
-		.append("img")
-			.classed("card", true )
-			.attr("src", function(d) {
-				return ("data/cards/" + d.card + "_of_" + d.suit + ".png").toLowerCase();
-			})
-			.attr("width", cardWidth)
+	drawCards("#orange_cards", d.orange, "orange", cardWidth);
+	drawCards("#purple_cards", d.purple, "purple", cardWidth);
+}
 
+// The suits, each drawn in a box 20 wide and 20 high
+const suits = {
+	"Hearts": "M10 18 C4 13 1 10 1 6.5 C1 3.5 3.2 2 5.5 2 C7.5 2 9.2 3.2 10 5 C10.8 3.2 12.5 2 14.5 2 C16.8 2 19 3.5 19 6.5 C19 10 16 13 10 18 Z",
+	"Diamonds": "M10 1 L17.5 10 L10 19 L2.5 10 Z",
+	"Spades": "M10 1 C13 5.5 19 8 19 12 C19 14.8 17 16 15 16 C13.3 16 12 15.2 11 14 L12.8 19 L7.2 19 L9 14 C8 15.2 6.7 16 5 16 C3 16 1 14.8 1 12 C1 8 7 5.5 10 1 Z",
+	"Clubs": "M10 1 A4.3 4.3 0 0 1 13.6 7.7 A4.3 4.3 0 1 1 11 13.4 L12.8 19 L7.2 19 L9 13.4 A4.3 4.3 0 1 1 6.4 7.7 A4.3 4.3 0 0 1 10 1 Z"
+};
+
+// Small cards made to be read at a glance: the stronger the card, the deeper its color
+function drawCards(row, hand, color, cardWidth) {
+	let shade = d3.scaleLinear()
+		.domain([0,12])
+		.range([d3.interpolateRgb("white", color)(0.1), color])
+	
+	// White ink once a purple card gets dark. Orange never does.
+	let ink = function(d) {
+		return color == "purple" && d.value > 6 ? "white" : "black";
+	}
+	
+	d3.select(row).selectAll("svg.card").remove()
+	
+	let card = d3.select(row)
+		.selectAll("svg.card")
+		.data(hand)
+		.enter()
+		.append("svg")
+			.classed("card", true )
+			.attr("viewBox", "0 0 40 52")
+			.attr("width", cardWidth)
+			.attr("height", cardWidth * 1.3)
+			.attr("role", "img")
+			.attr("aria-label", function(d){return d.card + " of " + d.suit})
+	
+	card.append("rect")
+		.attr("x", 0.5)
+		.attr("y", 0.5)
+		.attr("width", 39)
+		.attr("height", 51)
+		.attr("rx", 5)
+		.style("fill", function(d){return shade(d.value)})
+		.style("stroke", color)
+	
+	card.append("text")
+		.attr("x", 20)
+		.attr("y", 27)
+		.style("fill", ink)
+		.text(function(d){return d.card == "10" ? "10" : d.card[0]})
+	
+	card.append("path")
+		.attr("d", function(d){return suits[d.suit]})
+		.attr("transform", "translate(13,33) scale(0.7)")
+		.style("fill", ink)
 }
 
 function hideCards() {

@@ -14,8 +14,14 @@ circle.datum {
 	stroke-width:0.5;
 }
 
-img.card {
-	padding:2px;
+svg.card {
+	margin:2px;
+	vertical-align:top;
+}
+
+svg.card text {
+	font:bold 26px Helvetica, Arial, sans-serif;
+	text-anchor:middle;
 }
 
 #cards {
@@ -25,7 +31,7 @@ img.card {
 	background-color:white;
 	margin:2px;
 	display:none;
-	padding:0px 4px 0px 4px;
+	padding:0px 4px 4px 4px;
 }
 
 #close_cards {
