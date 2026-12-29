@@ -244,7 +244,7 @@ const outro = `
 
 Start with this one. How far is the mouse from the middle of the canvas?
 
-These examples run on Pyodide, which is Python inside your browser, and on p5.js.. [See the credits](#credits).`;
+These examples run on Pyodide, which is Python inside your browser, and on p5.js. [See the credits](#credits).`;
 
 const words = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
 const blocks = t => t.trim().split('\n\n').map(b => { const [first, ...items] = b.split('\n- '); return b.startsWith('## ') ? `<h2>${words(b.slice(3))}</h2>` : `<p>${words(first)}</p>${items.length ? `<ul>${items.map(i => `<li>${words(i)}</li>`).join('')}</ul>` : ''}`; }).join('');

@@ -162,6 +162,10 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
 
   /* The order of the Learning Resources on the Library page, easiest first. Add each new one's id here; any that are missing go last.
      Essays keep the order they have in the list below. When everything is showing, the two take turns, starting with an essay. */
+  /* What each Learning Resource builds on goes beside its card below, as a list of ids:
+       buildsOn: the reader needs these first. The page says so at the top.
+       codeUses: only needed to write the code; the page makes sense without them.
+     "Where to go next" at the end works itself out: first the pieces that build on this one, then the ones after it in learnOrder. */
   learnOrder: ['drawing', 'voronoi', 'mandelbrot', 'trig'],
 
   library: [
@@ -175,9 +179,11 @@ I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bike
       tags: 'art, computer art, creative coding, graphics, animation, games, geometry, coordinates, beginners, Python, p5',
       end: ['What’s the first thing you drew that wasn’t on this page?', 'Send me a picture, or the code. I’d love to see it.'] },
     { id: 'mandelbrot', type: 'learn', img: 'mandelbrot.png', alt: 'The Mandelbrot set, a black shape with a glowing, endlessly detailed edge', title: 'To Infinity and Beyond with Imaginary Numbers', text: 'Square a number, add a constant, repeat. However far you zoom in on the Mandelbrot set, its edge is never smooth, though your computer may eventually run out of room to process it.', lead: 'Square a number, add a constant, repeat. That one short rule draws the Mandelbrot set.', course: 'fractals',
+      codeUses: ['drawing'],
       tags: 'fractals, complex numbers, geometry, art, computer art, graphics, infinity, chaos, math',
       end: ['Why do you think I put “infinity” in the title?', 'There’s more than one good answer. Write and tell me yours.'] },
     { id: 'trig', type: 'learn', img: 'trig.webp', alt: 'A circle of green crops seen from the air, surrounded by golden grass, with a long irrigation arm reaching from its center to its edge', title: 'Trig from the Ground Up', text: 'You can find the sine of any angle with nothing but arithmetic. Want to help me figure out why?',
+      codeUses: ['drawing'],
       tags: 'trigonometry, geometry, triangles, angles, circles, sine, cosine, calculus, Taylor series, algorithms, math',
       end: ['If you can explain to me why the signs flip, please do.', 'I’d really like to know.'] },
     { id: 'voronoi', type: 'learn', img: 'voronoi.svg', alt: 'A picture divided into about ninety colorful shapes with straight sides, each with one dot inside', title: 'The Closest Point Wins', text: 'Scatter some points at random, give every spot to the point it’s closest to, and you get a Voronoi tessellation.',

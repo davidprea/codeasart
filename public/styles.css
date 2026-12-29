@@ -65,6 +65,8 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 #say:not(:empty){display:grid;gap:14px;justify-items:start;margin-bottom:24px}#say p:only-child{font-weight:650}
 .card .found{font-size:16px;font-style:italic;border-left:3px solid var(--mint);padding-left:12px;overflow-wrap:anywhere}.found mark{background:var(--sun);color:inherit;padding:0 2px;border-radius:2px}
 @media(max-width:1000px){.shelf{grid-template-columns:minmax(0,1fr)}}
+/* "Where to go next", above the ending of a Learning Resource */
+.next{display:grid;gap:16px}.prose .next ul{padding-left:0;list-style:none;display:grid;gap:14px}.wide .next{max-width:680px}.wide .next h2{margin:0}
 /* splits */
 .split.bio{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}#write a{color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}

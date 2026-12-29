@@ -42,6 +42,19 @@ function shelf(type) {
   return Array.from({ length: Math.max(learn.length, essays.length) }, (_, i) => [essays[i], learn[i]]).flat().filter(Boolean);
 }
 
+/* ---------- what to read before and after a Learning Resource ---------- */
+const pieceLink = p => `<a href="#read-${p.id}">${p.title}</a>`, pieces = ids => (ids ?? []).map(piece).filter(Boolean);
+function before(p) {
+  const and = a => a.map(pieceLink).join(' and '), needs = pieces(p.buildsOn), code = pieces(p.codeUses);
+  return (needs.length ? `<p>It helps to have read ${and(needs)} first.</p>` : '') + (code.length ? `<p>To write the code yourself, it helps to have read ${and(code)} first.</p>` : '');
+}
+function after(p) {
+  const all = pieces(SITE.learnOrder), at = all.indexOf(p); if (at < 0) return '';
+  const next = [...new Set([...all.filter(q => q.buildsOn?.includes(p.id)), ...all.slice(at + 1)])].slice(0, 2);
+  if (!next.length && at > 0) next.push(all[at - 1]); // the last one points back to its neighbor
+  return next.length ? `<div class="next"><h2>Where to go next</h2><ul>${next.map(q => `<li><strong>${pieceLink(q)}</strong><br>${q.lead ?? q.text}</li>`).join('')}</ul></div>` : '';
+}
+
 /* ---------- search on the Library page ---------- */
 const plainWords = s => s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const single = w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w;
@@ -150,8 +163,8 @@ const pages = {
 
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
-      band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p></div>${pic(p.img, p.alt)}</div>`)
-      + (live ? mandelArticle(ending(p)) : band('white', `<article class="prose essay-text${e.wide ? ' wide' : ''}">${prose(e.text, e.parts)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
+      band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p>${before(p)}</div>${pic(p.img, p.alt)}</div>`)
+      + (live ? mandelArticle(after(p) + ending(p)) : band('white', `<article class="prose essay-text${e.wide ? ' wide' : ''}">${prose(e.text, e.parts)}${after(p)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
       + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${/[a-z] [A-Z]/.test(c.title) ? c.title.replace(/^The /, '') : c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
       run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
 
