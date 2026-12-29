@@ -19,10 +19,18 @@ const teacher = band('white', `<div class="teacher">${face}<div class="stack"><h
 // Closes each essay and learning resource, in the piece's own column.
 const ending = p => `<aside class="ending">${face}<div><p><strong>${p.end[0]}</strong> ${p.end[1]}</p><p>${SITE.ending[0]}<a href="${mail(p.title)}">${SITE.ending[1]}</a>${SITE.ending[2]}</p></div></aside>`;
 const kind = p => p.type === 'learn' ? 'Learning Resource' : 'Essay';
+// The hammer (Learning Resources) and the pen nib (essays), in the color of the text around them.
+const icons = {
+  learn: '<path transform="rotate(40 12 12)" d="M3 4.6h4.4v1.2h6.8c3.6 0 6.2 1.7 7.8 5.4-2.3-1.5-4.5-2-7.2-1.9l.5 13a1.5 1.5 0 0 1-1.5 1.600h-1.900a1.5 1.5 0 0 1-1.5-1.6l.5-13H7.400v1.700H3z"/>',
+  essay: '<path transform="rotate(45 12 12)" fill-rule="evenodd" d="M7.6 0h8.8v3.4H7.6zM8 4.8h8l3 7.4c-1.2 4.3-4.9 7-6.4 12.3V15.6a2.1 2.1 0 1 0-1.2 0V24.5C9.9 19.2 6.2 16.5 5 12.2z"/>',
+};
+const icon = type => `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icons[type]}</svg>`;
+const minutes = p => Math.max(1, Math.round(bodyOf(p).length / 230)); // at 230 words a minute
+const gives = p => p.type === 'learn' ? 'Try it yourself' : `${minutes(p)}-minute read`; // what the reader will get
 const groups = `${SITE.groups} <a href="${mail('Small groups')}">Write to me</a>.`;
 const level = c => c.level ? `<p class="level">${c.level}</p>` : '';
 const courseCard = c => `<a class="card" href="#course-${c.id}">${pic(c.img)}<div><h3>${c.title}</h3>${level(c)}<p>${c.line}</p></div></a>`;
-const pieceCard = (p, found = '') => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<div><p class="kind ${p.type}">${kind(p)}</p><h3>${p.title}</h3><p>${p.text}</p>${found && `<p class="found">${found}</p>`}</div></a>`;
+const pieceCard = (p, found = '') => `<a class="card" href="#read-${p.id}">${pic(p.img, p.alt)}<p class="kind ${p.type}">${icon(p.type)}<span>${kind(p)}</span><span class="gives">${gives(p)}</span></p><div><h3>${p.title}</h3><p>${p.text}</p>${found && `<p class="found">${found}</p>`}</div></a>`;
 const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 /* Turns an essay's plain text into a page: paragraphs, ## headings, numbered and bulleted lists, images with captions, bold, italics and links. */
@@ -138,7 +146,7 @@ const pages = {
     + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
     + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
 
-  library: () => ({ html: band('deep', `<div class="shelf"><div class="stack"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="stack"><form role="search" id="find"><input type="search" id="q" aria-label="${SITE.search.label}" placeholder="${SITE.search.label}" autocomplete="off" enterkeyhint="search" maxlength="80"></form><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${n}</button>`).join('')}</div></div></div>`) + band('', '<div id="say" role="status"></div><div class="grid" id="cards"></div>') + teacher,
+  library: () => ({ html: band('deep', `<div class="shelf"><div class="stack"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="stack"><form role="search" id="find"><input type="search" id="q" aria-label="${SITE.search.label}" placeholder="${SITE.search.label}" autocomplete="off" enterkeyhint="search" maxlength="80"></form><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${icons[k] ? icon(k) : ''}${n}</button>`).join('')}</div></div></div>`) + band('', '<div id="say" role="status"></div><div class="grid" id="cards"></div>') + teacher,
     run() {
       const box = $('#q'), say = $('#say'), cards = $('#cards'); let wait;
       const ask = () => `${SITE.search.ask} <a href="${esc(mail(`Library idea: ${asked.trim()}`))}">${SITE.email}</a>.`;
@@ -163,7 +171,7 @@ const pages = {
 
   read: id => { const p = piece(id); const e = Object.hasOwn(ESSAYS, id) && ESSAYS[id], live = id === 'mandelbrot'; if (!p || !(e || live)) return; const c = p.course && course(p.course);
     return { nav: 'library', title: p.title, html:
-      band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p>${before(p)}</div>${pic(p.img, p.alt)}</div>`)
+      band('deep', `<div class="split"><div class="stack"><p class="byline"><span class="kind ${p.type}">${icon(p.type)}${kind(p)}</span><span>${gives(p)}</span></p><p>By <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p>${before(p)}</div>${pic(p.img, p.alt)}</div>`)
       + (live ? mandelArticle(after(p) + ending(p)) : band('white', `<article class="prose essay-text${e.wide ? ' wide' : ''}">${prose(e.text, e.parts)}${after(p)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
       + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${/[a-z] [A-Z]/.test(c.title) ? c.title.replace(/^The /, '') : c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
       run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
