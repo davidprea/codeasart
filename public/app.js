@@ -86,7 +86,7 @@ const pages = {
     return { nav: 'library', title: p.title, html:
       band('deep', `<div class="split"><div class="stack"><p>${kind(p)} by <a href="#about">${SITE.byline}</a></p><h1 tabindex="-1" style="font-size:clamp(34px,4.4vw,50px)">${p.title}</h1><p class="lead">${p.lead ?? p.text}</p></div>${pic(p.img, p.alt)}</div>`)
       + (live ? mandelArticle(ending(p)) : band('white', `<article class="prose essay-text">${prose(e.text, e.parts)}${ending(p)}${e.url ? `<p class="soft">First published on <a href="${e.url}">Medium</a>, ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</p>` : ''}</article>`))
-      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
+      + (c ? band('sun', `<div class="row between"><h2>Want to build this yourself?</h2><a class="btn" href="#course-${c.id}">See the ${/[a-z] [A-Z]/.test(c.title) ? c.title.replace(/^The /, '') : c.title.replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase())} course</a></div>`) : ''),
       run: live ? mandel : e.parts ? () => e.parts.run($) : null }; },
 
   about: () => ({ title: SITE.about.title, html: top(SITE.about.title)
