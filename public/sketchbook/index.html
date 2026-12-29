@@ -32,7 +32,11 @@ SOFTWARE.
 <head>
 <meta charset="utf-8">
 <script>/* Browsers keep saved sketches per address, so always use the one without www. */
-if (location.hostname === 'www.codeasart.com') location.replace('https://codeasart.com' + location.pathname + location.search + location.hash);</script>
+if (location.hostname === 'www.codeasart.com') location.replace('https://codeasart.com' + location.pathname + location.search + location.hash);
+/* Phones get a note instead (see #phone below). A phone is judged by its screen, so a narrow window on a computer and a tablet still get Sketchbook. */
+window.onPhone = Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches;
+try { if (sessionStorage.getItem('anyway')) onPhone = false; } catch (e) { /* fine */ }
+if (onPhone) document.documentElement.className = 'phone';</script>
 <title>Sketchbook | Code as Art</title>
 <meta name="description" content="Write Python in your browser and watch it draw. Nothing to install and no account. Your sketches, their history and your notes are saved as you work.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -45,7 +49,9 @@ if (location.hostname === 'www.codeasart.com') location.replace('https://codeasa
 --page:#fff;--code:#10272b;--gutter:#71858a;--line:#f2f6f4;--pick:#cdeee4;--k:#0b6b6a;--s:#b03318;--n:#8a5a00;--c:#5d7276;--d:#1d4fa3}
 .night{--page:#0b2a30;--code:#eaf5f2;--gutter:#7fa0a3;--line:#103840;--pick:#1f5a60;--k:#8fe3cb;--s:#ffb09c;--n:#ffd84d;--c:#93b0b2;--d:#a9cbff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
+#phone{display:none}.phone body{position:static;height:auto;min-height:100%;overflow:auto;background:var(--deep);color:#fff}.phone body>*{display:none}.phone #toast:not([hidden]){display:flex}
+.phone #phone{display:grid;gap:18px;justify-items:start;padding:32px 24px 48px;max-width:520px}#phone h1{margin:0;font-size:34px;line-height:1.1}#phone p{font-size:18px}#phone a{color:var(--sun)}#phone .btn{min-height:48px;font-size:18px}#phone .quiet{color:#d5e8e4;text-decoration:underline;padding:2px 0;min-height:44px}#phone .quiet:hover{background:none}
 body{position:fixed;inset:0;margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ground);color:var(--ink);font:16px/1.5 var(--face)}
 h2,h3,p,ul,ol{margin:0;padding:0}h2{font-size:26px;line-height:1.2}h3{font-size:17px;line-height:1.3}
 a{color:var(--teal);text-underline-offset:3px}
@@ -68,8 +74,8 @@ main{flex:1;display:flex;min-height:0}
 .ed{flex:1 1 50%;display:flex;flex-direction:column;background:var(--page)}.ed>.CodeMirror{flex:1 1 0;height:0;min-height:0}
 #split{flex:none;width:9px;cursor:col-resize;background:var(--deeper);touch-action:none}#split:hover,#split.on{background:var(--teal)}
 .out{flex:1 1 50%;display:flex;flex-direction:column;background:var(--deeper);color:#fff;overflow:hidden}
-#stage{flex:1 1 auto;min-height:120px;overflow:auto;display:flex;padding:20px;outline-offset:-4px}
-#stage>*{margin:auto;max-width:100%}#stage canvas{display:block;max-width:100%;height:auto!important;border-radius:6px;touch-action:none}#turtle-canvas{background:#fff}
+#stage{flex:1 1 0;min-height:120px;overflow:hidden;display:flex;padding:20px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage>*{margin:auto;max-width:100%}#stage canvas{display:block;border-radius:6px;touch-action:none}#turtle-canvas{background:#fff}
 #words{flex:0 1 auto;max-height:42%;overflow:auto;padding:14px 20px 18px;border-top:1px solid #1d4d54}
 #words:has(#wait[hidden]):has(#console-output:empty):has(#files:empty){display:none}
 .out.plain #words{flex:1;max-height:none;border:0}
@@ -120,6 +126,16 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::back
 </style>
 </head>
 <body>
+<section id="phone" aria-labelledby="t-phone">
+  <h1 id="t-phone">Sketchbook needs a real computer</h1>
+  <p>It’s a place to draw with code, and a phone doesn’t have room to write the code and watch it draw.</p>
+  <p id="phone-code" hidden>Send yourself this link and open it on a computer. The program in it will come along.</p>
+  <p id="phone-plain">Send yourself the link and open it on a computer.</p>
+  <button class="btn go" id="b-send" type="button">Copy the link</button>
+  <p>On your phone, you can still read <a href="https://codeasart.com/#read-drawing">Drawing with Python</a> and watch the examples run.</p>
+  <p><a href="https://codeasart.com/#library">Back to the Library</a></p>
+  <button class="quiet" id="b-anyway" type="button">Open it anyway</button>
+</section>
 <header class="top">
   <a class="home" href="https://codeasart.com/" title="Back to the Code as Art home page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Code as Art</a>
   <p class="brand"><strong>Sketchbook</strong><span>a place to draw with code <button type="button" id="b-about">What is this?</button></span></p>
@@ -877,7 +893,7 @@ addEventListener('pageshow', sync); document.addEventListener('visibilitychange'
 /* ==================== My sketches ==================== */
 /* Said once, when someone makes a second sketch and saving starts to matter. */
 function tellOnce() { if (store.ok && !pref('told') && store.all().length > 1) { pref('told', '1'); showToast('Your sketches are saved in this browser only. My sketches has a backup button.', null, 9000); } }
-for (const s of STARTS) { const b = make('button', 'btn' + (s.code ? ' line' : ''), s.code ? s.name : 'New blank sketch'); b.type = 'button'; b.onclick = () => { addSketch({ name: freshName(s.code ? s.name : 'Untitled sketch'), code: s.code }); $('d-list').close(); editor.focus(); tellOnce(); }; $('starts').append(b); if (!s.code) $('starts').append(make('span', 'small', 'Or start from an example:')); }
+for (const s of STARTS) { const b = make('button', 'btn' + (s.code ? ' line' : ''), s.code ? s.name : 'New blank sketch'); b.type = 'button'; b.onclick = () => { addSketch({ name: freshName(s.code ? s.name : 'Untitled sketch'), code: s.code }); $('d-list').close(); if (!touch) editor.focus(); tellOnce(); }; $('starts').append(b); if (!s.code) $('starts').append(make('span', 'small', 'Or start from an example:')); }
 function drawList() {
   $('list').replaceChildren(...store.all().map(s => {
     const li = make('li', s.id === now.id ? 'now' : ''), pic = make('button', 'pic'), info = make('div', 'info'), title = make('button', 'title', s.name), acts = make('div', 'acts');
@@ -989,7 +1005,7 @@ function openLink() {
   showToast(noteCount(now) ? noteCount(now) + '. See History.' : before.length ? 'Opened a fresh copy. The one you changed is in My sketches.' : 'This is your own copy. Change anything you like.');
   return true;
 }
-addEventListener('hashchange', openLink); // a lesson's link reusing this tab: the open sketch is saved first (see openSketch)
+addEventListener('hashchange', () => { if (!onPhone) openLink(); }); // a lesson's link reusing this tab: the open sketch is saved first (see openSketch)
 
 /* ==================== More menu ==================== */
 const menu = open => { $('more').hidden = !open; $('b-more').setAttribute('aria-expanded', open); };
@@ -1047,6 +1063,14 @@ function clearOutput() { $('console-output').replaceChildren(); $('files').repla
 function stage(which) { // 'p5', 'turtle' or nothing
   $('stage').hidden = !which; $('out').classList.toggle('plain', !which); $('turtle-canvas').hidden = which !== 'turtle'; $('p5-container').hidden = which !== 'p5';
 }
+/* Shrinks a drawing to fit its half of the page, so nothing needs scrolling. p5 allows for this when it works out mouseX and mouseY. */
+function fit() {
+  const box = $('stage'), c = $('turtle-canvas').hidden ? $('p5-container').querySelector('canvas') : $('turtle-canvas'); if (box.hidden || !c) return;
+  const w = c.id ? c.width : sketch ? sketch.width : 0, h = c.id ? c.height : sketch ? sketch.height : 0, edge = parseFloat(getComputedStyle(box).paddingLeft) * 2;
+  const k = Math.min(1, (box.clientWidth - edge) / w, (box.clientHeight - edge) / h); if (!(k > 0)) return;
+  c.style.width = w * k + 'px'; c.style.height = h * k + 'px';
+}
+new ResizeObserver(fit).observe($('stage'));
 let bad = null; function clearBad() { if (bad !== null) { editor.removeLineClass(bad, 'background', 'bad'); bad = null; } }
 /* Leaves out the parts of a Python error that are about this page, not the learner's program. */
 function showError(err) {
@@ -1083,7 +1107,7 @@ function startSketch(names) {
   const call = f => { try { return f(); } catch (e) { broke(e); } };
   new p5(s => {
     sketch = window._p5Sketch = s; const setup = fn('setup'), draw = fn('draw');
-    s.setup = () => { s.createCanvas(400, 400); if (setup) call(setup); };
+    s.setup = () => { s.createCanvas(400, 400); if (setup) call(setup); fit(); };
     if (draw) s.draw = () => { call(draw); };
     // p5 would call these by name. They aren't on the list, so say so instead of ignoring them.
     for (const n of P5_EVENTS) if (fn(n)) appendConsole(window._p5Missing(n).replace('p5.', ''), 'hint');
@@ -1104,7 +1128,7 @@ async function runCode(auto) {
       if (now.id !== mine || (auto && editor.getValue() !== code)) { $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; return; }
     }
     if (isTurtle) {
-      stage('turtle'); const c = $('turtle-canvas'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      stage('turtle'); const c = $('turtle-canvas'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); fit();
       window._turtleCanvas = c; window._turtleCtx = x; pyodide.globals.set('_TURTLE_SRC_TEXT', TURTLE_SRC);
       pyodide.runPython("import sys, types\n_ns = {}\nexec(_TURTLE_SRC_TEXT, _ns)\n_mod = types.ModuleType('turtle')\n_mod.__dict__.update(_ns)\nsys.modules['turtle'] = _mod");
     } else if (isP5) stage('p5');
@@ -1698,20 +1722,45 @@ async function tryRunWithInlineInput(code) {
   return true;
 }
 
+/* ==================== Touch screens ==================== */
+/* On an iPad, buttons don't take the focus, so the code would keep it and the keyboard would stay up, or come back when a panel closes.
+   Touching anything that isn't for typing puts the keyboard away. */
+addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !e.target.closest('.CodeMirror, input, textarea, label')) document.activeElement?.blur(); }, true);
+/* Keep the page inside the part of the screen the keyboard leaves free. */
+if (touch && window.visualViewport) {
+  const v = visualViewport, place = () => {
+    const open = v.scale < 1.05 && innerHeight - v.height > 80, b = document.body.style;
+    b.bottom = open ? 'auto' : ''; b.height = open ? v.height + 'px' : ''; b.top = open ? v.offsetTop + 'px' : ''; editor.refresh();
+  };
+  v.addEventListener('resize', place); v.addEventListener('scroll', () => { if (document.body.style.height) document.body.style.top = v.offsetTop + 'px'; });
+}
+
 /* ==================== Start ==================== */
 setSize(size); setNight(pref('night') === '1');
-if (!openLink()) {
-  let id = null; try { id = sessionStorage.getItem('now'); } catch (e) { /* fine */ }
-  const s = store.get(id) || store.get(pref('now')) || store.all()[0];
-  if (s) show(s);
-  else { // a first visit: show something already moving
-    addSketch({ name: STARTS[1].name, code: STARTS[1].code });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) runCode(true);
+function begin() {
+  if (!openLink()) {
+    let id = null; try { id = sessionStorage.getItem('now'); } catch (e) { /* fine */ }
+    const s = store.get(id) || store.get(pref('now')) || store.all()[0];
+    if (s) show(s);
+    else { // a first visit: show something already moving
+      addSketch({ name: STARTS[1].name, code: STARTS[1].code });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) runCode(true);
+    }
   }
+  $('b-tidy').disabled = false;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  python().catch(() => {}); // get Python ready in the background, so the first Run is quick
 }
-$('b-tidy').disabled = false;
-if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-python().catch(() => {}); // get Python ready in the background, so the first Run is quick
+if (!onPhone) begin();
+else { // nothing of Python downloads, and the address keeps its program, until someone asks for it
+  const code = location.hash.startsWith('#code='); $('phone-code').hidden = !code; $('phone-plain').hidden = code;
+  if (navigator.share) $('b-send').textContent = 'Send the link';
+  $('b-send').onclick = async () => {
+    if (navigator.share) { try { return await navigator.share({ title: 'Sketchbook', url: location.href }); } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(location.href); showToast('Link copied.'); } catch (e) { showToast('Copying was blocked. Copy the address from the top of the browser.'); }
+  };
+  $('b-anyway').onclick = () => { try { sessionStorage.setItem('anyway', '1'); } catch (e) { /* fine */ } onPhone = false; document.documentElement.className = ''; editor.refresh(); begin(); };
+}
 </script>
 </body>
 </html>
