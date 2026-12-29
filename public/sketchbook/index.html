@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<!--
+  Sketchbook for Code as Art.
+  Adapted from pyde by Miles Berry, https://github.com/milesberry/pyde
+  Changes and additions by Code as Art, https://codeasart.com. Full license texts: licenses.txt, beside this file.
+  Moving or renaming this page: see README.md first, so that links learners have shared keep working.
+  Everything runs in the reader's browser. Sketches are kept in localStorage, one entry per sketch.
+
+MIT License
+
+Copyright (c) 2026 Miles Berry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketchbook | Code as Art</title>
+<meta name="description" content="Write Python in your browser and watch it draw. Nothing to install and no account. Your sketches, their history and your notes are saved as you work.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{color-scheme:light;--deep:#06363d;--deeper:#03262b;--teal:#0b6b6a;--mint:#8fe3cb;--sun:#ffd84d;--rust:#b03318;--ink:#10272b;--soft:#4a5f63;--ground:#e9ebe8;
+--face:'Atkinson Hyperlegible Next',Verdana,sans-serif;--mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;--size:16px;
+--page:#fff;--code:#10272b;--gutter:#71858a;--line:#f2f6f4;--pick:#cdeee4;--k:#0b6b6a;--s:#b03318;--n:#8a5a00;--c:#5d7276;--d:#1d4fa3}
+.night{--page:#0b2a30;--code:#eaf5f2;--gutter:#7fa0a3;--line:#103840;--pick:#1f5a60;--k:#8fe3cb;--s:#ffb09c;--n:#ffd84d;--c:#93b0b2;--d:#a9cbff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{position:fixed;inset:0;margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ground);color:var(--ink);font:16px/1.5 var(--face)}
+h2,h3,p,ul,ol{margin:0;padding:0}h2{font-size:26px;line-height:1.2}h3{font-size:17px;line-height:1.3}
+a{color:var(--teal);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.top :focus-visible,.out :focus-visible{outline-color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 18px;border-radius:24px;border:2px solid transparent;background:var(--deep);color:#fff;font-weight:650;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#0a4a53}.btn.line{background:transparent;color:inherit;border-color:#7d989b}.btn.line:hover{background:#0000000d}
+.top .btn.line{border-color:#6f9a9c}.top .btn.line:hover,.top .btn.line[aria-expanded=true]{background:#ffffff1f}
+.btn.go,.btn.go:hover{background:var(--sun);color:var(--deep)}.btn.go{padding:6px 26px}.btn.go:hover{background:#ffe27a}
+.btn:disabled{opacity:.5;cursor:default}
+.top{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 20px}
+.brand{color:#fff;text-decoration:none;font-weight:750;line-height:1.2;margin-right:8px}.brand small{display:block;font-weight:500;font-size:14px;color:#d5e8e4}
+#name{flex:1 1 180px;max-width:360px;min-height:44px;padding:4px 12px;border:2px solid transparent;border-radius:8px;background:#ffffff14;color:#fff;font-size:19px;font-weight:650}
+#name:hover{background:#ffffff24}
+.keep{font-size:14px;color:#d5e8e4;min-width:62px}.push{margin-left:auto}
+.menu{position:relative}.menu>div{position:absolute;right:0;top:52px;z-index:20;width:250px;padding:8px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 12px 40px #03262b59}
+.menu>div button{display:flex;width:100%;min-height:44px;align-items:center;padding:6px 12px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer}.menu>div button:hover{background:var(--ground)}
+.menu .two{display:flex}.menu .two button{justify-content:center}
+main{flex:1;display:flex;min-height:0}
+.ed{flex:1 1 50%;display:flex;flex-direction:column;background:var(--page)}.ed>.CodeMirror{flex:1}
+#split{flex:none;width:9px;cursor:col-resize;background:var(--deeper);touch-action:none}#split:hover,#split.on{background:var(--teal)}
+.out{flex:1 1 50%;display:flex;flex-direction:column;background:var(--deeper);color:#fff;overflow:hidden}
+#stage{flex:1 1 auto;min-height:120px;overflow:auto;display:flex;padding:20px;outline-offset:-4px}
+#stage>*{margin:auto;max-width:100%}#stage canvas{display:block;max-width:100%;height:auto!important;border-radius:6px;touch-action:none}#turtle-canvas{background:#fff}
+#words{flex:0 1 auto;max-height:42%;overflow:auto;padding:14px 20px 18px;border-top:1px solid #1d4d54}
+#words:has(#wait[hidden]):has(#console-output:empty):has(#files:empty){display:none}
+.out.plain #words{flex:1;max-height:none;border:0}
+#console-output{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:var(--size)/1.5 var(--mono)}
+#console-output .stderr{color:#ffb09c}#console-output .hint,.wait{color:#b9d3cf}
+.console-inline-input{width:14em;max-width:60%;padding:0 4px;border:0;border-bottom:2px solid var(--sun);background:#ffffff14;color:#fff;font:inherit}
+#files{margin-top:12px;display:grid;gap:10px;font-size:15px}#files a{color:var(--sun)}#files pre{margin:4px 0 0;padding:10px;max-height:180px;overflow:auto;border-radius:6px;background:#ffffff14;font:14px/1.45 var(--mono)}
+#vfile{padding:14px 18px;border-top:1px solid #7d989b66;background:var(--ground);display:grid;gap:8px}#vfile .row{justify-content:space-between}
+#vfile input,#vfile textarea,#link{width:100%;padding:8px 10px;border:1px solid #7d989b;border-radius:6px;background:#fff;font-family:var(--mono)}#vfile input{width:180px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}.small{font-size:15px}
+.note{padding:10px 16px 14px;background:var(--ground);display:grid;gap:4px}.note label{font-size:15px;font-weight:600}.note input,#jot{width:100%;min-height:44px;padding:8px 12px;border:1px solid #7d989b;border-radius:8px;background:#fff}
+.jot{padding:12px 16px;display:grid;gap:4px;border-bottom:1px solid #d3dad7}.jot label{font-weight:650;font-size:15px}#jot{resize:vertical}#vers em{font-style:normal;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.tick{display:flex;gap:10px;align-items:start;cursor:pointer}.tick input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal)}
+/* editor */
+.CodeMirror{height:auto;background:var(--page);color:var(--code);font:var(--size)/1.6 var(--mono);font-variant-ligatures:none}
+.CodeMirror-lines{padding:14px 0}.CodeMirror pre.CodeMirror-line{padding:0 14px}
+.CodeMirror-gutters{background:var(--page);border:0}.CodeMirror-linenumber{color:var(--gutter);padding:0 6px 0 12px}
+.CodeMirror-cursor{border-left:2px solid var(--code)}.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:var(--pick)}
+.cm-s-caa .cm-keyword{color:var(--k);font-weight:600}.cm-s-caa .cm-string{color:var(--s)}.cm-s-caa .cm-number,.cm-s-caa .cm-atom{color:var(--n)}.cm-s-caa .cm-comment{color:var(--c)}.cm-s-caa .cm-def,.cm-s-caa .cm-builtin{color:var(--d)}
+.cm-s-caa .CodeMirror-matchingbracket{color:inherit!important;background:var(--pick)}.CodeMirror .bad{background:#f2644433}
+/* drawers and dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}dialog::backdrop{background:#03262b99}
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,100vw);height:100%;max-height:none;max-width:none}
+.drawer[open]{display:flex;flex-direction:column}
+.dh{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px}
+.body{overflow:auto;padding:0 20px 24px;flex:1}
+.starts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}.starts span{flex:1 0 100%;margin-top:4px}.starts .btn{min-height:44px;padding:4px 14px;font-size:15px}
+#list{list-style:none;padding:4px;margin:0 -4px;display:grid;gap:12px}
+#list li{display:grid;grid-template-columns:104px 1fr;background:#fff;border-radius:8px;overflow:hidden}
+#list li.now{outline:3px solid var(--teal)}
+.open{display:contents;cursor:pointer}.pic{display:block;width:104px;height:104px;border:0;padding:0;cursor:pointer;background:var(--deeper);color:#cfe9e3;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}.pic pre{margin:0;padding:8px;font:7px/1.5 var(--mono);text-align:left;height:100%}
+.info{padding:8px 12px;display:grid;align-content:space-between}.title{border:0;background:none;padding:2px 0;text-align:left;font-weight:700;font-size:17px;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}.title:hover{text-decoration:underline}
+.acts{display:flex;gap:2px;margin-left:-8px}.acts button,.quiet{min-height:36px;padding:2px 8px;border:0;border-radius:6px;background:none;color:var(--teal);font-weight:600;font-size:15px;cursor:pointer}.acts button:hover,.quiet:hover{background:var(--ground)}
+.foot{padding:14px 20px;background:#fff;display:grid;gap:4px}
+#hist{width:min(1080px,96vw);height:min(720px,92vh);max-width:none;border-radius:12px;overflow:hidden}#hist[open]{display:flex;flex-direction:column}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:300px 1fr}
+#vers{list-style:none;overflow:auto;padding:0 12px 16px}#vers button{width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;display:grid}
+#vers button:hover{background:#fff8}#vers button[aria-current=true]{background:var(--deep);color:#fff}#vers button[aria-current=true] span{color:#d5e8e4}#vers span{font-size:14px;color:var(--soft)}
+.seen{display:flex;flex-direction:column;background:#fff}#old{flex:1;overflow:auto;margin:0;padding:12px 0;font:15px/1.6 var(--mono)}
+#old div{padding:0 16px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid transparent;min-height:1.6em}#old .add{background:#d9f3ea;border-color:var(--teal)}#old .del{background:#fbe3dc;border-color:var(--rust);color:#7c2a17;text-decoration:line-through}
+.seen .row{padding:12px 16px;background:var(--ground)}
+.box{width:min(560px,94vw);border-radius:12px;padding:24px}.box[open]{display:grid;gap:14px}.credits{padding-left:20px;display:grid;gap:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;max-width:92vw;display:flex;gap:14px;align-items:center;padding:10px 20px;border-radius:26px;background:var(--ink);color:#fff;box-shadow:0 8px 30px #0006}#toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:36px;cursor:pointer}
+@media(max-width:800px){.top{padding:10px 12px;gap:8px}.brand small,.keep{display:none}.brand{font-size:15px}.btn{padding:4px 14px}#name{order:-1;flex:1 1 60%;max-width:none}.brand{order:-2}main{flex-direction:column}#split{display:none}.ed,.out{flex:1 1 50%!important}#stage{padding:10px}.cols{grid-template-columns:1fr;grid-template-rows:150px 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://codeasart.com/">Code as Art<small>Sketchbook</small></a>
+  <button class="btn line" id="b-list" type="button">My sketches</button>
+  <input id="name" aria-label="Name of this sketch" maxlength="80" spellcheck="false" autocomplete="off">
+  <span class="keep" id="keep" role="status"></span>
+  <span class="push"></span>
+  <button class="btn line" id="b-hist" type="button">History</button>
+  <button class="btn line" id="b-share" type="button">Share</button>
+  <div class="menu"><button class="btn line" id="b-more" type="button" aria-expanded="false">More</button>
+    <div id="more" hidden>
+      <button type="button" id="b-down">Download as a .py file</button>
+      <button type="button" id="b-up">Open a file</button>
+      <button type="button" id="b-tidy">Tidy up the spacing</button>
+      <button type="button" id="b-vfile">Give the program a text file</button>
+      <button type="button" id="b-night">Dark editor</button>
+      <div class="two"><button type="button" id="b-small">Smaller text</button><button type="button" id="b-big">Larger text</button></div>
+      <button type="button" id="b-about">About and credits</button>
+    </div></div>
+  <button class="btn line" id="b-stop" type="button" hidden>Stop</button>
+  <button class="btn go" id="b-run" type="button" title="Run (Ctrl or Cmd + Enter)">Run</button>
+</header>
+<main>
+  <section class="ed" id="ed" aria-label="Code">
+    <textarea id="editor"></textarea>
+    <div class="note"><label for="note">What did you change, and what do you expect to happen?</label><input id="note" autocomplete="off" maxlength="500" placeholder="A note to yourself (optional)"></div>
+    <div id="vfile" hidden><div class="row"><label for="vfile-name">The program can read this with <code>open("…")</code></label><button class="quiet" id="b-vclose" type="button">Close</button></div>
+      <input id="vfile-name" value="input.txt" aria-label="File name"><textarea id="vfile-content" rows="4" aria-label="What the file says" placeholder="Paste the file’s text here"></textarea></div>
+  </section>
+  <div id="split" title="Drag to resize"></div>
+  <section class="out plain" id="out" aria-label="What the program does">
+    <div id="stage" tabindex="-1" hidden><canvas id="turtle-canvas" width="560" height="440" hidden></canvas><div id="p5-container" hidden></div></div>
+    <div id="words"><p class="wait" id="wait">Press Run to see what this does.</p><pre id="console-output" aria-live="polite"></pre><div id="files"></div></div>
+  </section>
+</main>
+
+<dialog class="drawer" id="d-list" aria-labelledby="t-list">
+  <div class="dh"><h2 id="t-list">My sketches</h2><button class="btn line" data-close type="button">Close</button></div>
+  <div class="starts" id="starts"></div>
+  <div class="body"><ul id="list"></ul></div>
+  <div class="foot small"><p>Sketches are saved in this browser, on this computer only.</p><div class="acts"><button type="button" id="b-backup">Save a backup file</button><button type="button" id="b-restore">Bring back a backup</button></div></div>
+</dialog>
+
+<dialog id="hist" aria-labelledby="t-hist">
+  <div class="dh"><div><h2 id="t-hist">History and journal</h2><p class="soft small">Each time you change something and press Run, that version is kept here with your note.</p><p id="count"><strong></strong></p></div><button class="btn line" data-close type="button">Close</button></div>
+  <div class="cols"><ul id="vers"></ul><div class="seen"><div class="jot"><label for="jot">Your note</label><textarea id="jot" rows="2" maxlength="2000" placeholder="What did you change? What happened? What surprised you?"></textarea></div><div id="old" tabindex="0" aria-label="The code in this version"></div>
+    <div class="row"><button class="btn" id="b-back" type="button">Go back to this version</button><button class="btn line" id="b-copy" type="button">Open as a new sketch</button></div></div></div>
+</dialog>
+
+<dialog class="box" id="d-share" aria-labelledby="t-share">
+  <h2 id="t-share">Share this sketch</h2>
+  <p>The whole program is inside this link. Whoever opens it gets their own copy, so nothing they do changes yours. If you change the sketch, send a new link.</p>
+  <label class="tick"><input type="checkbox" id="with"> <span>Include my history and notes<br><span class="soft small" id="withnote"></span></span></label>
+  <input id="link" readonly aria-label="Link to this sketch"><p id="linknote" class="small" hidden></p>
+  <div class="row"><button class="btn" id="b-copylink" type="button">Copy the link</button><button class="btn line" id="b-sendfile" type="button">Save as a file to send</button><button class="btn line" data-close type="button">Close</button></div>
+</dialog>
+
+<dialog class="box" id="d-about" aria-labelledby="t-about">
+  <h2 id="t-about">About this page</h2>
+  <p>Python runs inside your own browser. Your code isn’t sent to a server, and there is no account.</p>
+  <p>If a program gets stuck in an endless loop, the page freezes. Reload it. Your code was saved before it ran.</p>
+  <p>A link can carry any program, so read the code before you run one from someone you don’t know.</p>
+  <h3 id="credits">Credits and licenses</h3>
+  <p class="small">This page is adapted from <a href="https://github.com/milesberry/pyde" target="_blank" rel="noopener">pyde</a>, © 2026 Miles Berry, used under the MIT License. It also uses the free software below, unchanged. Each name links to its source code.</p>
+  <ul class="credits small">
+    <li><a href="https://github.com/processing/p5.js/tree/v1.9.4" target="_blank" rel="noopener">p5.js 1.9.4</a>, the drawing commands, by the p5.js contributors and the Processing Foundation. GNU LGPL 2.1.</li>
+    <li><a href="https://github.com/pyodide/pyodide/tree/0.26.2" target="_blank" rel="noopener">Pyodide 0.26.2</a>, which runs Python in the browser, by the Pyodide contributors. Mozilla Public License 2.0.</li>
+    <li><a href="https://github.com/python/cpython" target="_blank" rel="noopener">Python 3.12</a>, © Python Software Foundation. PSF License.</li>
+    <li><a href="https://github.com/codemirror/codemirror5/tree/5.65.16" target="_blank" rel="noopener">CodeMirror 5.65.16</a>, the code editor, © 2017 Marijn Haverbeke and others. MIT License.</li>
+    <li><a href="https://github.com/pieroxy/lz-string" target="_blank" rel="noopener">lz-string 1.5.0</a>, which packs programs into links, © 2013 pieroxy. MIT License.</li>
+    <li><a href="https://github.com/hhatto/autopep8" target="_blank" rel="noopener">autopep8</a> and <a href="https://github.com/PyCQA/pycodestyle" target="_blank" rel="noopener">pycodestyle</a> (MIT License), fetched by <a href="https://github.com/pyodide/micropip" target="_blank" rel="noopener">micropip</a> (Mozilla Public License 2.0), only for “Tidy up the spacing”.</li>
+    <li><a href="https://github.com/googlefonts/atkinson-hyperlegible-next" target="_blank" rel="noopener">Atkinson Hyperlegible Next</a> and <a href="https://github.com/googlefonts/atkinson-hyperlegible-next-mono" target="_blank" rel="noopener">Mono</a>, the lettering, © 2020-2024 their project authors. SIL Open Font License 1.1.</li>
+  </ul>
+  <p class="small"><a href="licenses.txt" target="_blank" rel="noopener">Read the full licenses</a></p>
+  <div class="row"><button class="btn" data-close type="button">Close</button></div>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+<input type="file" id="f-py" accept=".py,.txt,.json" hidden><input type="file" id="f-backup" accept=".json" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<script>
+/* ==================== Python modules (from pyde) ==================== */
+/* ---------- Python shim source: canvas-backed turtle module ---------- */
+const TURTLE_SRC = `
+import math
+from js import _turtleCanvas as _turtle_canvas, _turtleCtx as _turtle_ctx
+
+def _parse_color(args):
+    if len(args) == 1:
+        c = args[0]
+        if isinstance(c, (tuple, list)) and len(c) == 3:
+            r, g, b = c
+            return "rgb(%d,%d,%d)" % (int(r), int(g), int(b))
+        return str(c)
+    if len(args) == 3:
+        r, g, b = args
+        return "rgb(%d,%d,%d)" % (int(r), int(g), int(b))
+    return "#000000"
+
+def _tx(x, y):
+    return _turtle_canvas.width / 2 + x, _turtle_canvas.height / 2 - y
+
+class Turtle:
+    def __init__(self):
+        self._x = 0.0
+        self._y = 0.0
+        self._heading = 0.0
+        self._is_down = True
+        self._pen_color = "#000000"
+        self._fill_color = "#000000"
+        self._pen_size = 1
+        self._visible = True
+        self._filling = False
+        self._fill_points = []
+
+    def _move_to(self, nx, ny):
+        if self._is_down:
+            x1, y1 = _tx(self._x, self._y)
+            x2, y2 = _tx(nx, ny)
+            _turtle_ctx.beginPath()
+            _turtle_ctx.strokeStyle = self._pen_color
+            _turtle_ctx.lineWidth = self._pen_size
+            _turtle_ctx.moveTo(x1, y1)
+            _turtle_ctx.lineTo(x2, y2)
+            _turtle_ctx.stroke()
+        if self._filling:
+            self._fill_points.append((nx, ny))
+        self._x, self._y = nx, ny
+
+    def forward(self, dist):
+        rad = math.radians(self._heading)
+        self._move_to(self._x + dist * math.cos(rad), self._y + dist * math.sin(rad))
+    fd = forward
+
+    def backward(self, dist):
+        self.forward(-dist)
+    bk = backward
+    back = backward
+
+    def right(self, angle):
+        self._heading -= angle
+    rt = right
+
+    def left(self, angle):
+        self._heading += angle
+    lt = left
+
+    def setheading(self, angle):
+        self._heading = angle
+    seth = setheading
+
+    def heading(self):
+        return self._heading
+
+    def home(self):
+        self._move_to(0, 0)
+        self._heading = 0
+
+    def goto(self, x, y=None):
+        if y is None:
+            x, y = x[0], x[1]
+        self._move_to(x, y)
+    setpos = goto
+    setposition = goto
+
+    def setx(self, x):
+        self._move_to(x, self._y)
+
+    def sety(self, y):
+        self._move_to(self._x, y)
+
+    def position(self):
+        return (self._x, self._y)
+    pos = position
+
+    def xcor(self):
+        return self._x
+
+    def ycor(self):
+        return self._y
+
+    def distance(self, x, y=None):
+        if y is None:
+            x, y = x[0], x[1]
+        return math.hypot(x - self._x, y - self._y)
+
+    def penup(self):
+        self._is_down = False
+    pu = penup
+    up = penup
+
+    def pendown(self):
+        self._is_down = True
+    pd = pendown
+    down = pendown
+
+    def isdown(self):
+        return self._is_down
+
+    def pensize(self, w=None):
+        if w is None:
+            return self._pen_size
+        self._pen_size = w
+    width = pensize
+
+    def pencolor(self, *args):
+        if not args:
+            return self._pen_color
+        self._pen_color = _parse_color(args)
+
+    def fillcolor(self, *args):
+        if not args:
+            return self._fill_color
+        self._fill_color = _parse_color(args)
+
+    def color(self, *args):
+        if not args:
+            return (self._pen_color, self._fill_color)
+        if len(args) == 2:
+            self._pen_color = _parse_color([args[0]])
+            self._fill_color = _parse_color([args[1]])
+        else:
+            c = _parse_color(args)
+            self._pen_color = c
+            self._fill_color = c
+
+    def begin_fill(self):
+        self._filling = True
+        self._fill_points = [(self._x, self._y)]
+
+    def end_fill(self):
+        self._filling = False
+        pts = self._fill_points
+        if len(pts) > 2:
+            _turtle_ctx.beginPath()
+            _turtle_ctx.fillStyle = self._fill_color
+            x0, y0 = _tx(*pts[0])
+            _turtle_ctx.moveTo(x0, y0)
+            for p in pts[1:]:
+                px, py = _tx(*p)
+                _turtle_ctx.lineTo(px, py)
+            _turtle_ctx.closePath()
+            _turtle_ctx.fill()
+        self._fill_points = []
+
+    def circle(self, radius, extent=360, steps=None):
+        if steps is None:
+            steps = max(12, int(abs(extent) / 6))
+        angle = extent / steps
+        chord = 2 * abs(radius) * math.sin(math.radians(angle) / 2)
+        turn = angle if radius >= 0 else -angle
+        for _ in range(steps):
+            self.forward(chord)
+            self.left(turn)
+
+    def dot(self, size=None, color=None):
+        if size is None:
+            size = max(self._pen_size + 4, 8)
+        col = _parse_color([color]) if color is not None else self._pen_color
+        cx, cy = _tx(self._x, self._y)
+        _turtle_ctx.beginPath()
+        _turtle_ctx.fillStyle = col
+        _turtle_ctx.arc(cx, cy, size / 2, 0, 2 * math.pi)
+        _turtle_ctx.fill()
+
+    def write(self, text, move=False, align="left", font=None):
+        cx, cy = _tx(self._x, self._y)
+        _turtle_ctx.fillStyle = self._pen_color
+        _turtle_ctx.font = "14px monospace"
+        _turtle_ctx.textAlign = align if align in ("left", "center", "right") else "left"
+        _turtle_ctx.fillText(str(text), cx, cy)
+
+    def showturtle(self):
+        self._visible = True
+    st = showturtle
+
+    def hideturtle(self):
+        self._visible = False
+    ht = hideturtle
+
+    def isvisible(self):
+        return self._visible
+
+    def speed(self, s=None):
+        pass
+
+    def reset(self):
+        self._x = self._y = 0.0
+        self._heading = 0.0
+        self._is_down = True
+
+    def clear(self):
+        _turtle_ctx.clearRect(0, 0, _turtle_canvas.width, _turtle_canvas.height)
+        _turtle_ctx.fillStyle = "#ffffff"
+        _turtle_ctx.fillRect(0, 0, _turtle_canvas.width, _turtle_canvas.height)
+
+Pen = Turtle
+
+class _Screen:
+    def bgcolor(self, *args):
+        if not args:
+            return "#ffffff"
+        col = _parse_color(args)
+        _turtle_ctx.fillStyle = col
+        _turtle_ctx.fillRect(0, 0, _turtle_canvas.width, _turtle_canvas.height)
+
+    def title(self, t):
+        pass
+
+    def setup(self, *a, **k):
+        pass
+
+    def screensize(self, *a, **k):
+        pass
+
+    def mainloop(self):
+        pass
+
+    def exitonclick(self):
+        pass
+
+    def tracer(self, *a, **k):
+        pass
+
+    def update(self):
+        pass
+
+    def clear(self):
+        _turtle_ctx.clearRect(0, 0, _turtle_canvas.width, _turtle_canvas.height)
+        _turtle_ctx.fillStyle = "#ffffff"
+        _turtle_ctx.fillRect(0, 0, _turtle_canvas.width, _turtle_canvas.height)
+
+_screen = _Screen()
+
+def Screen():
+    return _screen
+
+_default = Turtle()
+
+def forward(d): _default.forward(d)
+def fd(d): _default.forward(d)
+def backward(d): _default.backward(d)
+def bk(d): _default.backward(d)
+def back(d): _default.backward(d)
+def right(a): _default.right(a)
+def rt(a): _default.right(a)
+def left(a): _default.left(a)
+def lt(a): _default.left(a)
+def setheading(a): _default.setheading(a)
+def seth(a): _default.setheading(a)
+def heading(): return _default.heading()
+def home(): _default.home()
+def goto(x, y=None): _default.goto(x, y)
+def setpos(x, y=None): _default.goto(x, y)
+def setposition(x, y=None): _default.goto(x, y)
+def setx(x): _default.setx(x)
+def sety(y): _default.sety(y)
+def position(): return _default.position()
+def pos(): return _default.position()
+def xcor(): return _default.xcor()
+def ycor(): return _default.ycor()
+def distance(x, y=None): return _default.distance(x, y)
+def penup(): _default.penup()
+def pu(): _default.penup()
+def up(): _default.penup()
+def pendown(): _default.pendown()
+def pd(): _default.pendown()
+def down(): _default.pendown()
+def isdown(): return _default.isdown()
+def pensize(w=None): return _default.pensize(w)
+def width(w=None): return _default.pensize(w)
+def pencolor(*a): return _default.pencolor(*a)
+def fillcolor(*a): return _default.fillcolor(*a)
+def color(*a): return _default.color(*a)
+def begin_fill(): _default.begin_fill()
+def end_fill(): _default.end_fill()
+def circle(r, extent=360, steps=None): _default.circle(r, extent, steps)
+def dot(size=None, color=None): _default.dot(size, color)
+def write(text, move=False, align="left", font=None): _default.write(text, move, align, font)
+def showturtle(): _default.showturtle()
+def st(): _default.showturtle()
+def hideturtle(): _default.hideturtle()
+def ht(): _default.hideturtle()
+def isvisible(): return _default.isvisible()
+def speed(s=None): pass
+def reset(): _default.reset()
+def clear(): _default.clear()
+def bgcolor(*a): return _screen.bgcolor(*a)
+def title(t): pass
+def setup(*a, **k): pass
+def screensize(*a, **k): pass
+def mainloop(): pass
+def done(): pass
+def exitonclick(): pass
+def tracer(*a, **k): pass
+def update(): pass
+`;
+
+/* The p5 commands learners can use (David's list, 2026-12-29). To show or hide one, change it here and nowhere else. */
+const P5_COMMANDS = ['createCanvas', 'background',
+  'point', 'line', 'circle', 'ellipse', 'rect', 'quad', 'triangle',
+  'beginShape', 'vertex', 'endShape',
+  'fill', 'noFill', 'stroke', 'noStroke', 'strokeWeight'];
+const P5_VALUES = ['mouseX', 'mouseY', 'mouseIsPressed', 'width', 'height']; // these change while the sketch runs
+const P5_CONSTANTS = ['CLOSE', 'POINTS', 'LINES', 'TRIANGLES', 'TRIANGLE_FAN', 'TRIANGLE_STRIP', 'QUADS', 'QUAD_STRIP']; // for beginShape and endShape
+/* Hidden on purpose, because a learner can write them with the commands above. Anything else that's hidden gets a plainer message. */
+const P5_BUILDABLE = ['translate', 'rotate', 'scale', 'shearX', 'shearY', 'square', 'arc', 'rectMode', 'ellipseMode', 'bezier', 'curve', 'bezierVertex', 'curveVertex', 'quadraticVertex',
+  'dist', 'lerp', 'map', 'norm', 'constrain', 'mag', 'sq', 'lerpColor', 'mousePressed', 'mouseReleased', 'mouseClicked', 'mouseDragged', 'mouseMoved', 'pmouseX', 'pmouseY', 'frameCount'];
+const P5_EVENTS = ['mousePressed', 'mouseReleased', 'mouseClicked', 'mouseDragged', 'mouseMoved', 'doubleClicked', 'mouseWheel', 'keyPressed', 'keyReleased', 'keyTyped', 'touchStarted', 'touchMoved', 'touchEnded'];
+const p5Has = n => !!window.p5 && (n in window.p5.prototype || P5_EVENTS.includes(n));
+window._p5Rules = JSON.stringify({ commands: P5_COMMANDS, values: P5_VALUES, constants: P5_CONSTANTS });
+window._p5Missing = n => P5_BUILDABLE.includes(n) ? "p5." + n + ": That one isn't here. Can you build it?" : p5Has(n) ? "p5." + n + ": That one isn't here." : '';
+
+const P5_MODULE_SRC = `
+import sys, types, json, difflib
+import js as _js
+
+_rules = json.loads(_js._p5Rules)
+
+def _p5_command(name):
+    def command(*args):
+        sketch = getattr(_js, "_p5Sketch", None)
+        if sketch is None:
+            raise RuntimeError("p5." + name + " only works inside setup() or draw()")
+        return getattr(sketch, name)(*args)
+    command.__name__ = name
+    return command
+
+class _P5Module(types.ModuleType):
+    def __getattr__(self, name):
+        if name in _rules["constants"]:
+            return getattr(_js.p5.prototype, name)
+        if name in _rules["values"]:
+            sketch = getattr(_js, "_p5Sketch", None)
+            if sketch is None:
+                raise RuntimeError("p5." + name + " only works inside setup() or draw()")
+            return getattr(sketch, name)
+        if name.startswith("__"):
+            raise AttributeError(name)
+        message = _js._p5Missing(name)
+        if not message:
+            near = difflib.get_close_matches(name, _rules["commands"] + _rules["values"] + _rules["constants"], 1)
+            message = "p5 has no " + name + (". Did you mean p5." + near[0] + "?" if near else "")
+        raise AttributeError(message, name="", obj=None)
+
+_p5_module = _P5Module("p5")
+for _name in _rules["commands"]:
+    setattr(_p5_module, _name, _p5_command(_name))
+_p5_module.__all__ = _rules["commands"] + _rules["constants"]
+sys.modules["p5"] = _p5_module
+`;
+
+/* ==================== Editor keys (from pyde) ==================== */
+/* Cmd-D / Ctrl-D: select word under cursor, then add each further match as an
+   extra selection (like VS Code / Sublime "select next occurrence"). */
+function selectNextOccurrence(cm) {
+  const selections = cm.listSelections();
+  const last = selections[selections.length - 1];
+
+  if (CodeMirror.cmpPos(last.anchor, last.head) === 0) {
+    const cur = last.head;
+    const line = cm.getLine(cur.line);
+    let start = cur.ch, end = cur.ch;
+    while (start > 0 && /\w/.test(line.charAt(start - 1))) start--;
+    while (end < line.length && /\w/.test(line.charAt(end))) end++;
+    if (start === end) return;
+    const from = { line: cur.line, ch: start };
+    const to = { line: cur.line, ch: end };
+    const newSelections = selections.slice(0, -1).concat([{ anchor: from, head: to }]);
+    cm.setSelections(newSelections, newSelections.length - 1);
+    return;
+  }
+
+  const word = cm.getRange(last.anchor, last.head);
+  if (!word) return;
+  const searchFrom = CodeMirror.cmpPos(last.anchor, last.head) < 0 ? last.head : last.anchor;
+
+  const isDuplicate = (from, to) => selections.some(s =>
+    (CodeMirror.cmpPos(s.anchor, from) === 0 && CodeMirror.cmpPos(s.head, to) === 0) ||
+    (CodeMirror.cmpPos(s.anchor, to) === 0 && CodeMirror.cmpPos(s.head, from) === 0)
+  );
+
+  let cursor = cm.getSearchCursor(word, searchFrom);
+  let from = null, to = null;
+  for (let i = 0; i < selections.length + 1; i++) {
+    if (!cursor.findNext()) {
+      cursor = cm.getSearchCursor(word, { line: 0, ch: 0 });
+      if (!cursor.findNext()) return;
+    }
+    from = cursor.from();
+    to = cursor.to();
+    if (!isDuplicate(from, to)) break;
+  }
+  if (!from) return;
+
+  const newSelections = selections.concat([{ anchor: from, head: to }]);
+  cm.setSelections(newSelections, newSelections.length - 1);
+  cm.scrollIntoView({ from, to });
+}
+
+/* Tab: indent the selected lines when something is selected, otherwise just
+   insert a soft tab at the cursor. */
+function smartTab(cm) {
+  if (cm.somethingSelected()) {
+    cm.execCommand('indentMore');
+  } else {
+    cm.replaceSelection('    ');
+  }
+}
+
+/* '#' with a selection: toggle a "# " comment prefix on every selected line,
+   instead of replacing the selection with a literal '#'. */
+function toggleLineComment(cm) {
+  if (!cm.somethingSelected()) return CodeMirror.Pass;
+  const lineSet = new Set();
+  cm.listSelections().forEach(sel => {
+    const fromLine = Math.min(sel.anchor.line, sel.head.line);
+    const toLine = Math.max(sel.anchor.line, sel.head.line);
+    for (let l = fromLine; l <= toLine; l++) lineSet.add(l);
+  });
+  const lines = [...lineSet].sort((a, b) => a - b);
+  const codeLines = lines.filter(l => cm.getLine(l).trim() !== '');
+  const shouldUncomment = codeLines.length > 0 && codeLines.every(l => /^\s*#/.test(cm.getLine(l)));
+
+  cm.operation(() => {
+    lines.forEach(l => {
+      const text = cm.getLine(l);
+      if (text.trim() === '') return;
+      if (shouldUncomment) {
+        const m = text.match(/^(\s*)#\s?/);
+        if (m) cm.replaceRange('', { line: l, ch: m[1].length }, { line: l, ch: m[0].length });
+      } else {
+        const indent = text.match(/^\s*/)[0].length;
+        cm.replaceRange('# ', { line: l, ch: indent }, { line: l, ch: indent });
+      }
+    });
+  });
+}
+
+/* Backspace at the start of an indented line (only whitespace before the
+   cursor) deletes back to the previous indent stop, not just one space. */
+function smartBackspace(cm) {
+  if (cm.somethingSelected()) return CodeMirror.Pass;
+  const cur = cm.getCursor();
+  const beforeCursor = cm.getLine(cur.line).slice(0, cur.ch);
+  if (!/^\s+$/.test(beforeCursor)) return CodeMirror.Pass;
+  const tabSize = cm.getOption('indentUnit') || 4;
+  const deleteCount = cur.ch % tabSize === 0 ? tabSize : cur.ch % tabSize;
+  cm.replaceRange('', { line: cur.line, ch: cur.ch - deleteCount }, cur);
+}
+</script>
+<script>
+/* ==================== Small helpers ==================== */
+const $ = id => document.getElementById(id);
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let toastTimer, undo = null;
+function showToast(msg, onUndo) {
+  const t = $('toast'), [s, b] = t.children;
+  s.textContent = msg; undo = onUndo || null; b.hidden = !undo; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 3500);
+}
+$('toast').children[1].onclick = () => { $('toast').hidden = true; undo && undo(); };
+const when = t => {
+  const d = new Date(t), days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5);
+  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return days === 0 ? 'Today, ' + time : days === 1 ? 'Yesterday, ' + time : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + time;
+};
+function saveFile(name, text, type) {
+  const a = make('a'), url = URL.createObjectURL(new Blob([text], { type }));
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+async function copyText(text, field) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) { field.focus(); field.select(); try { return document.execCommand('copy'); } catch (e2) { return false; } }
+}
+
+/* ==================== Starting points ==================== */
+const STARTS = [
+  { name: 'Blank sketch', code: '' },
+  { name: 'Follow the mouse', code: `import p5
+
+def setup():
+    p5.createCanvas(400, 400)
+
+def draw():
+    p5.background("white")
+    p5.fill("tomato")
+    p5.circle(p5.mouseX, p5.mouseY, 60)
+` },
+  { name: 'Bouncing ball', code: `import p5
+
+x = 200
+speed = 3
+
+def setup():
+    p5.createCanvas(400, 400)
+
+def draw():
+    global x, speed
+    p5.background("white")
+    p5.fill("gold")
+    p5.circle(x, 200, 60)
+    x = x + speed
+    if x > 370 or x < 30:
+        speed = -speed
+` },
+  { name: 'Click to paint', code: `import p5
+
+def setup():
+    p5.createCanvas(400, 400)
+    p5.background("white")
+    p5.noStroke()
+
+def draw():
+    if p5.mouseIsPressed:
+        p5.fill("teal")
+        p5.circle(p5.mouseX, p5.mouseY, 20)
+` },
+  { name: 'Turtle star', code: `import turtle
+
+turtle.pensize(3)
+turtle.color("teal")
+turtle.penup()
+turtle.goto(-85, 0)
+turtle.pendown()
+
+for i in range(36):
+    turtle.forward(170)
+    turtle.left(170)
+` },
+  { name: 'Ask a question', code: `name = input("What is your name? ")
+print("Hello,", name)
+` }
+];
+
+/* ==================== Storage ====================
+   sketch:<id>  = {id, name, code, vname, vtext, created, updated, thumb, from, draft, versions: [{t, code, note, auto}]}
+   `note` is the learner's own journal note, `auto` is written by the page, `draft` is a note typed but not yet run.
+   Versions are oldest first. Saving to an account later means replacing `store` and nothing else. */
+const KEY = 'sketch:', MAX_VERSIONS = 100;
+const store = {
+  ok: true,
+  get(id) { try { return JSON.parse(localStorage.getItem(KEY + id)); } catch (e) { return null; } },
+  all() {
+    const out = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(KEY)) { const s = this.get(k.slice(KEY.length)); if (s && typeof s.code === 'string') out.push(s); } } } catch (e) { /* storage is off */ }
+    return out.sort((a, b) => b.updated - a.updated);
+  },
+  put(s) {
+    // Past the limit, the oldest versions without a journal note go first. Versions with a note are never dropped.
+    let extra = s.versions.length - MAX_VERSIONS; if (extra > 0) s.versions = s.versions.filter((v, i) => v.note || i >= s.versions.length - 20 || extra-- <= 0);
+    try { localStorage.setItem(KEY + s.id, JSON.stringify(s)); this.ok = true; } catch (e) { this.ok = false; }
+    return this.ok;
+  },
+  del(id) { try { localStorage.removeItem(KEY + id); } catch (e) { /* storage is off */ } }
+};
+const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem('pref:' + k); localStorage.setItem('pref:' + k, v); } catch (e) { return null; } };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const cleanVersions = a => (Array.isArray(a) ? a : []).filter(v => v && typeof v.code === 'string').map(v => ({ t: Number.isFinite(v.t) ? v.t : Date.now(), code: v.code, ...(typeof v.note === 'string' && v.note && { note: v.note }), ...(typeof v.auto === 'string' && v.auto && { auto: v.auto }) }));
+/* How many of the learner's own changes have a note. The starting version, and versions the page made itself, don't count. */
+function noteCount(s) { const c = s.versions.slice(1).filter(v => !v.auto), n = c.filter(v => v.note && v.note.trim()).length; return c.length ? `Notes on ${n} of ${c.length} change${c.length === 1 ? '' : 's'}` : ''; }
+const freshName = base => { const used = new Set(store.all().map(s => s.name)); let n = base, i = 2; while (used.has(n)) n = base + ' ' + i++; return n; };
+const newSketch = o => ({ id: newId(), name: 'Untitled sketch', code: '', vname: 'input.txt', vtext: '', created: Date.now(), updated: Date.now(), thumb: '', from: '', draft: '', versions: [], ...o });
+
+/* ==================== Editor ==================== */
+const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+const editor = CodeMirror.fromTextArea($('editor'), {
+  mode: 'python', theme: 'caa', lineNumbers: true, matchBrackets: true, autoCloseBrackets: true, indentUnit: 4, tabSize: 4, lineWrapping: false,
+  inputStyle: touch ? 'contenteditable' : 'textarea',
+  extraKeys: { Tab: smartTab, 'Shift-Tab': 'indentLess', Backspace: smartBackspace, "'#'": toggleLineComment, 'Cmd-D': selectNextOccurrence, 'Ctrl-D': selectNextOccurrence, 'Cmd-Enter': () => runCode(), 'Ctrl-Enter': () => runCode() }
+});
+
+let now = null, loading = false, dirty = false, saveTimer;
+const say = t => { $('keep').textContent = t; };
+function save() {
+  clearTimeout(saveTimer);
+  if (!now || !dirty) return;
+  now.code = editor.getValue(); now.name = $('name').value.trim() || 'Untitled sketch';
+  now.vname = $('vfile-name').value.trim() || 'input.txt'; now.vtext = $('vfile-content').value; now.draft = $('note').value;
+  now.updated = Date.now(); dirty = false; keepIt();
+}
+function keepIt() {
+  if (store.put(now)) return say('Saved');
+  say('Not saved');
+  showToast('This browser has no room to save. Use More, then Download, to keep your work.');
+}
+function changed() { if (loading) return; dirty = true; say(''); clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
+editor.on('change', () => { clearBad(); changed(); });
+for (const id of ['name', 'note', 'vfile-name', 'vfile-content']) $(id).addEventListener('input', changed);
+$('note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) runCode(); });
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter') editor.focus(); });
+$('name').addEventListener('blur', () => { if (!$('name').value.trim()) { $('name').value = 'Untitled sketch'; changed(); } });
+addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/* Keeps the current code as a version, unless it matches the latest one. On Run, the learner's note goes with it;
+   a note written without changing the code is added to the latest version. */
+function keepVersion(auto, withNote) {
+  save();
+  const last = now.versions[now.versions.length - 1], note = withNote ? $('note').value.trim() : '';
+  if (!now.code.trim()) return;
+  if (!last || last.code !== now.code) now.versions.push({ t: Date.now(), code: now.code, ...(auto && { auto }), ...(note && { note }) });
+  else if (note) last.note = last.note ? last.note + '\n' + note : note;
+  else return;
+  if (note) { $('note').value = ''; now.draft = ''; }
+  keepIt();
+}
+function show(s) {
+  loading = true; now = s; dirty = false;
+  editor.setValue(s.code); editor.clearHistory();
+  $('name').value = s.name; $('note').value = s.draft || ''; $('vfile-name').value = s.vname; $('vfile-content').value = s.vtext; $('vfile').hidden = !s.vtext;
+  loading = false; say('');
+  document.title = s.name + ' | Sketchbook';
+  try { sessionStorage.setItem('now', s.id); } catch (e) { /* fine */ } pref('now', s.id);
+}
+function openSketch(s) { if (now && store.get(now.id)) { takeThumb(); keepVersion(); } stopAll(); clearOutput(); $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; show(s); }
+function addSketch(o) { const s = newSketch(o); openSketch(s); keepIt(); return s; }
+/* The same sketch open in two tabs: take in the other tab's saved work rather than overwrite it later. */
+addEventListener('storage', e => {
+  if (!now || e.key !== KEY + now.id || !e.newValue || dirty) return;
+  const s = store.get(now.id), at = editor.getCursor(); if (s) { show(s); editor.setCursor(at); }
+});
+
+/* ==================== My sketches ==================== */
+for (const s of STARTS) { const b = make('button', 'btn' + (s.code ? ' line' : ''), s.code ? s.name : 'New blank sketch'); b.type = 'button'; b.onclick = () => { addSketch({ name: freshName(s.code ? s.name : 'Untitled sketch'), code: s.code }); $('d-list').close(); editor.focus(); }; $('starts').append(b); if (!s.code) $('starts').append(make('span', 'small', 'Or start from an example:')); }
+function drawList() {
+  $('list').replaceChildren(...store.all().map(s => {
+    const li = make('li', s.id === now.id ? 'now' : ''), pic = make('button', 'pic'), info = make('div', 'info'), title = make('button', 'title', s.name), acts = make('div', 'acts');
+    pic.type = title.type = 'button'; pic.setAttribute('aria-label', 'Open ' + s.name); pic.tabIndex = -1;
+    if (/^data:image\/(jpeg|png|webp);base64,/.test(s.thumb)) { const im = make('img'); im.src = s.thumb; im.alt = ''; pic.append(im); } else pic.append(make('pre', '', s.code.slice(0, 400)));
+    pic.onclick = title.onclick = () => { if (s.id !== now.id) openSketch(store.get(s.id)); $('d-list').close(); };
+    const act = (label, fn) => { const b = make('button', '', label); b.type = 'button'; b.setAttribute('aria-label', label + ' ' + s.name); b.onclick = fn; acts.append(b); };
+    act('Make a copy', () => { addSketch({ name: freshName(s.name + ' copy'), code: s.code, vname: s.vname, vtext: s.vtext, thumb: s.thumb }); $('d-list').close(); });
+    act('Delete', () => {
+      store.del(s.id);
+      if (s.id === now.id) { now = null; const next = store.all()[0]; next ? openSketch(next) : addSketch({ name: STARTS[1].name, code: STARTS[1].code }); }
+      drawList(); $('d-list').close(); showToast('Deleted “' + s.name + '”', () => { store.put(s); openSketch(store.get(s.id) || s); });
+    });
+    info.append(title, make('span', 'soft small', when(s.updated)), acts); li.append(pic, info); return li;
+  }));
+}
+$('b-list').onclick = () => { save(); drawList(); $('d-list').showModal(); };
+$('b-backup').onclick = () => { save(); saveFile('my-sketches ' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify({ sketchbook: 1, sketches: store.all() }), 'application/json'); };
+$('b-restore').onclick = () => $('f-backup').click();
+$('f-backup').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) bringBack(f); };
+async function bringBack(f) {
+  try {
+    const d = JSON.parse(await f.text()); let n = 0, full = false, last = null; if (!Array.isArray(d.sketches)) throw 0;
+    const str = (v, or = '') => typeof v === 'string' ? v : or, num = v => Number.isFinite(v) ? v : Date.now();
+    for (const x of d.sketches) {
+      if (!x || typeof x.code !== 'string') continue;
+      const mine = store.all().find(m => m.id === x.id);
+      if (mine && mine.code === x.code && JSON.stringify(mine.versions) === JSON.stringify(cleanVersions(x.versions))) { last = mine; continue; } // already here
+      const s = newSketch({ name: freshName(str(x.name, 'Untitled sketch').slice(0, 80)), code: x.code, vname: str(x.vname, 'input.txt'), vtext: str(x.vtext), draft: str(x.draft), created: num(x.created), updated: num(x.updated), thumb: str(x.thumb), versions: cleanVersions(x.versions) });
+      if (!mine && /^[a-z0-9]+$/.test(str(x.id))) s.id = x.id;
+      if (store.put(s)) { n++; last = s; } else full = true;
+    }
+    if (d.sketches.length === 1 && last && !full) { $('d-list').close(); if (last.id !== now.id) openSketch(store.get(last.id)); return showToast(noteCount(last) ? noteCount(last) + '. See History.' : 'Opened “' + last.name + '”.'); }
+    drawList(); showToast(full ? 'There wasn’t room for all of them. Brought back ' + n + '.' : n ? 'Brought back ' + n + (n === 1 ? ' sketch.' : ' sketches.') : 'Those sketches are already here.');
+  } catch (err) { showToast('That isn’t a file from this page.'); }
+}
+
+/* ==================== History ==================== */
+/* Lines added and removed between two versions (longest common subsequence). */
+function diff(a, b) {
+  a = a.split('\n'); b = b.split('\n'); let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+  const A = a.slice(p, a.length - q), B = b.slice(p, b.length - q), out = a.slice(0, p).map(t => ['', t]), n = A.length, m = B.length;
+  if (n * m > 4e6) out.push(...A.map(t => ['del', t]), ...B.map(t => ['add', t]));
+  else {
+    const L = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0;
+    while (i < n || j < m) if (i < n && j < m && A[i] === B[j]) { out.push(['', A[i++]]); j++; } else if (i < n && (j === m || L[i + 1][j] >= L[i][j + 1])) out.push(['del', A[i++]]); else out.push(['add', B[j++]]);
+  }
+  return out.concat(a.slice(a.length - q).map(t => ['', t]));
+}
+let picked = 0, jotTimer;
+function drawVersion(i) {
+  picked = i; const v = now.versions[i], before = now.versions[i - 1];
+  [...$('vers').querySelectorAll('button')].forEach(b => b.setAttribute('aria-current', b.dataset.i === String(i)));
+  $('old').replaceChildren(...(before ? diff(before.code, v.code) : v.code.split('\n').map(t => ['', t])).map(([c, t]) => make('div', c, t)));
+  $('b-back').disabled = v.code === now.code; $('jot').value = v.note || '';
+}
+const drawCount = () => { $('count').firstChild.textContent = noteCount(now); };
+$('jot').oninput = () => {
+  const v = now.versions[picked], t = $('jot').value; if (t.trim()) v.note = t; else delete v.note;
+  $('vers').querySelector(`[data-i="${picked}"] em`).textContent = t; drawCount(); clearTimeout(jotTimer); jotTimer = setTimeout(keepIt, 400);
+};
+$('hist').addEventListener('close', () => { clearTimeout(jotTimer); keepIt(); });
+$('b-hist').onclick = () => {
+  keepVersion();
+  if (!now.versions.length) return showToast('No history yet. Write something and press Run.');
+  $('vers').replaceChildren(...now.versions.map((v, i) => {
+    const li = make('li'), b = make('button'), before = now.versions[i - 1]; b.type = 'button'; b.dataset.i = i; b.append(make('strong', '', when(v.t)));
+    let note = 'First version';
+    if (before) { const d = diff(before.code, v.code), add = d.filter(x => x[0] === 'add').length, del = d.filter(x => x[0] === 'del').length; note = [add && add + (add === 1 ? ' line' : ' lines') + ' added', del && del + ' removed'].filter(Boolean).join(', '); }
+    b.append(make('span', '', v.code === now.code && i === now.versions.length - 1 ? 'What you have now' : v.auto || note), make('em', '', v.note || '')); b.onclick = () => drawVersion(i); li.append(b); return li;
+  }).reverse());
+  drawCount(); $('hist').showModal(); drawVersion(now.versions.length - 1);
+};
+$('b-back').onclick = () => {
+  const v = now.versions[picked]; $('hist').close();
+  editor.setValue(v.code); keepVersion('Went back to ' + when(v.t));
+  showToast('Went back. The newer versions are still in History.');
+};
+$('b-copy').onclick = () => { const v = now.versions[picked], n = now; $('hist').close(); addSketch({ name: freshName(n.name + ' copy'), code: v.code, vname: n.vname, vtext: n.vtext }); };
+
+/* ==================== Sharing ==================== */
+/* The part after # is never sent to a server. Links made by pyde open here too. */
+function drawLink() {
+  const all = $('with').checked, url = location.href.split('#')[0] + '#code=' + LZString.compressToEncodedURIComponent(JSON.stringify({ code: now.code, name: now.name, ...(now.vtext && { vfileName: now.vname, vfileContent: now.vtext }), ...(all && { versions: now.versions }) }));
+  $('link').value = url;
+  const note = url.length > 8000 ? 'This is a very long link, and some email and chat programs may cut it short. Saving it as a file to send is safer.' : location.protocol === 'file:' ? 'You’re using a trial copy from a file, so this link opens only on this computer.' : '';
+  $('linknote').textContent = note; $('linknote').hidden = !note;
+}
+$('with').onchange = drawLink;
+$('b-share').onclick = () => {
+  keepVersion(); $('with').checked = false;
+  $('withnote').textContent = 'They’ll see your earlier versions and what you wrote. ' + (noteCount(now) ? noteCount(now) + '.' : '');
+  drawLink(); $('d-share').showModal();
+};
+$('b-sendfile').onclick = () => { $('d-share').close(); if ($('with').checked) saveFile(fileName() + '.json', JSON.stringify({ sketchbook: 1, sketches: [{ ...now, draft: '', from: '' }] }), 'application/json'); else $('b-down').click(); };
+$('b-copylink').onclick = async () => { const ok = await copyText($('link').value, $('link')); $('d-share').close(); showToast(ok ? 'Link copied.' : 'Copying was blocked. Open Share again and copy the link by hand.'); };
+function openLink() {
+  if (!location.hash.startsWith('#code=')) return false;
+  const packed = location.hash.slice(6); let d = null;
+  try { const text = LZString.decompressFromEncodedURIComponent(packed); if (text) { try { d = JSON.parse(text); } catch (e) { /* plain code */ } if (!d || typeof d.code !== 'string') d = { code: text }; } } catch (e) { /* damaged */ }
+  try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* fine */ }
+  if (!d) { showToast('That link is damaged or was cut short. Ask for it again.'); return false; }
+  const from = packed.length + ':' + [...packed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7), before = store.all().filter(s => s.from === from), same = before.find(s => s.code === d.code);
+  if (same) { openSketch(same); return true; }
+  addSketch({ name: freshName(String(d.name || 'Shared sketch').slice(0, 80)), code: d.code, vname: String(d.vfileName || 'input.txt'), vtext: String(d.vfileContent || ''), from, versions: cleanVersions(d.versions) });
+  showToast(noteCount(now) ? noteCount(now) + '. See History.' : before.length ? 'Opened a fresh copy. The one you changed is in My sketches.' : 'This is your own copy. Change anything you like.');
+  return true;
+}
+addEventListener('hashchange', openLink);
+
+/* ==================== More menu ==================== */
+const menu = open => { $('more').hidden = !open; $('b-more').setAttribute('aria-expanded', open); };
+$('b-more').onclick = () => menu($('more').hidden);
+addEventListener('pointerdown', e => { if (!e.target.closest('.menu')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+const item = (id, fn, stay) => { $(id).onclick = () => { if (!stay) menu(false); fn(); }; };
+const fileName = () => now.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'sketch';
+item('b-down', () => { save(); saveFile(fileName() + '.py', now.code, 'text/x-python'); });
+item('b-up', () => $('f-py').click());
+$('f-py').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (/\.json$/i.test(f.name)) return bringBack(f); addSketch({ name: freshName(f.name.replace(/\.\w+$/, '').slice(0, 80)), code: (await f.text()).replace(/\r\n?/g, '\n') }); };
+item('b-vfile', () => { $('vfile').hidden = false; $('vfile-content').focus(); editor.refresh(); });
+$('b-vclose').onclick = () => { $('vfile').hidden = true; editor.refresh(); };
+item('b-about', () => $('d-about').showModal());
+let size = +pref('size') || 16;
+const setSize = n => { size = Math.max(12, Math.min(32, n)); document.documentElement.style.setProperty('--size', size + 'px'); pref('size', size); editor.refresh(); };
+item('b-small', () => setSize(size - 2), true); item('b-big', () => setSize(size + 2), true);
+const setNight = on => { $('ed').classList.toggle('night', on); $('b-night').textContent = on ? 'Light editor' : 'Dark editor'; pref('night', on ? '1' : '0'); };
+item('b-night', () => setNight(!$('ed').classList.contains('night')));
+item('b-tidy', async () => {
+  showToast('Tidying…');
+  try { await python(); await pyodide.loadPackage('micropip'); await pyodide.pyimport('micropip').install('autopep8');
+    keepVersion(); const code = pyodide.pyimport('autopep8').fix_code(editor.getValue()); if (code === editor.getValue()) return showToast('Already tidy.');
+    const at = editor.getCursor(); editor.setValue(code); editor.setCursor(at); keepVersion('Tidied up'); showToast('Tidied up. The version before is in History.');
+  } catch (e) { showToast('Couldn’t tidy it. Check that you’re online and the code runs.'); }
+});
+for (const d of document.querySelectorAll('dialog')) { d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); }
+{ // drag to resize
+  const s = $('split'); let on = false; const set = f => { $('ed').style.flex = '0 0 ' + (f * 100) + '%'; editor.refresh(); }; let f = +pref('split');
+  if (f > .15 && f < .85) set(f);
+  s.onpointerdown = e => { on = true; s.setPointerCapture(e.pointerId); s.classList.add('on'); };
+  s.onpointermove = e => { if (on) set(f = Math.max(.2, Math.min(.8, e.clientX / innerWidth))); };
+  s.onpointerup = s.onpointercancel = () => { if (on) { on = false; s.classList.remove('on'); pref('split', f); } };
+}
+
+/* ==================== Running programs ==================== */
+let pyodide = null, pythonPromise = null, running = false, sketch = null, p5Promise = null, thumbTimer;
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js', P5 = 'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js';
+const script = src => new Promise((ok, no) => { const s = make('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); });
+function python() {
+  return pythonPromise ||= (async () => {
+    if (!window.loadPyodide) await script(PYODIDE);
+    const p = await loadPyodide();
+    p.setStdout({ batched: m => appendConsole(m, 'stdout') }); p.setStderr({ batched: m => appendConsole(m, 'stderr') });
+    for (const src of [P5_MODULE_SRC, INPUT_OVERRIDE_SRC, SPEECH_MODULE_SRC, MUSIC_MODULE_SRC, INPUT_GENERATOR_SRC]) await p.runPythonAsync(src, { filename: 'sketchbook' });
+    pyodide = p; return p;
+  })().catch(e => { pythonPromise = null; throw e; });
+}
+/* Each run starts with fresh names, so nothing is left over from the last program.
+   Later, unlocking max, sum and so on can start here, by handing over a cut-down __builtins__. */
+const freshNames = () => pyodide.runPython('{"__name__": "__main__", "__builtins__": __import__("builtins")}');
+
+function appendConsole(msg, cls) { $('console-output').append(make('span', cls, msg + '\n')); $('words').scrollTop = $('words').scrollHeight; }
+function clearOutput() { $('console-output').replaceChildren(); $('files').replaceChildren(); $('wait').hidden = true; clearBad(); }
+function stage(which) { // 'p5', 'turtle' or nothing
+  $('stage').hidden = !which; $('out').classList.toggle('plain', !which); $('turtle-canvas').hidden = which !== 'turtle'; $('p5-container').hidden = which !== 'p5';
+}
+let bad = null; function clearBad() { if (bad !== null) { editor.removeLineClass(bad, 'background', 'bad'); bad = null; } }
+/* Leaves out the parts of a Python error that are about this page, not the learner's program. */
+function showError(err) {
+  const lines = String(err.message || err).trimEnd().split('\n'), out = []; let mine = true, at = null;
+  for (const l of lines) {
+    const m = /^\s+File "([^"]*)", line (\d+)/.exec(l);
+    if (m) { mine = m[1] === '<exec>'; if (mine) { at = +m[2]; out.push('  Line ' + m[2] + (/, in (?!<module>|__pyde_main)(.+)$/.exec(l) ? ', in ' + RegExp.$1 : '')); } continue; }
+    if (/^\S/.test(l)) mine = true;
+    if (mine && !/^Traceback/.test(l) && !/^\s+[\^~]+\s*$/.test(l)) out.push(l);
+  }
+  const wanted = /^ImportError: cannot import name '(\w+)' from 'p5'/m.exec(out.join('\n'))?.[1];
+  if (wanted) out[out.length - 1] = P5_VALUES.includes(wanted) ? 'Write import p5, then p5.' + wanted + '.' : window._p5Missing(wanted) || 'p5 has no ' + wanted;
+  const name = /^NameError: name '(\w+)' is not defined/m.exec(out.join('\n'))?.[1]; // after "from p5 import *", names come without p5.
+  if (name && /\bp5\b/.test(editor.getValue())) {
+    if (P5_VALUES.includes(name) || (P5_COMMANDS.includes(name) && /^\s*import p5\b/m.test(editor.getValue()))) out.push('Write p5.' + name + ' instead.');
+    else if (/from\s+p5\s+import/.test(editor.getValue()) && window._p5Missing(name)) out.push(window._p5Missing(name).replace('p5.', ''));
+  }
+  appendConsole(out.join('\n').replace(/^AttributeError: (?=p5[. ])/m, ''), 'stderr');
+  if (at && at <= editor.lineCount()) { clearBad(); bad = editor.addLineClass(at - 1, 'background', 'bad'); editor.scrollIntoView({ line: at - 1, ch: 0 }, 80); }
+}
+function takeThumb() {
+  const c = !$('turtle-canvas').hidden ? $('turtle-canvas') : $('p5-container').querySelector('canvas'); if (!now || !c || !c.width || $('stage').hidden) return;
+  const t = make('canvas'), n = Math.min(c.width, c.height); t.width = t.height = 160; const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 160, 160);
+  try { x.drawImage(c, (c.width - n) / 2, (c.height - n) / 2, n, n, 0, 0, 160, 160); now.thumb = t.toDataURL('image/jpeg', .7); store.put(now); } catch (e) { /* no picture */ }
+}
+function stopAll() {
+  clearTimeout(thumbTimer); if (sketch) { sketch.remove(); sketch = null; } window._p5Sketch = null; $('p5-container').replaceChildren(); stage(''); $('b-stop').hidden = true; stopSpeechIfSpeaking(); window._pydeMusicStop();
+}
+$('b-stop').onclick = () => { takeThumb(); clearTimeout(thumbTimer); if (sketch) sketch.noLoop(); stopSpeechIfSpeaking(); window._pydeMusicStop(); $('b-stop').hidden = true; };
+
+function startSketch(names) {
+  const broke = e => { showError(e); if (sketch) sketch.noLoop(); $('b-stop').hidden = true; };
+  const fn = n => { const f = names.get(n); return typeof f === 'function' || (f && f.call) ? f : null; };
+  const call = f => { try { return f(); } catch (e) { broke(e); } };
+  new p5(s => {
+    sketch = window._p5Sketch = s; const setup = fn('setup'), draw = fn('draw');
+    s.setup = () => { s.createCanvas(400, 400); if (setup) call(setup); };
+    if (draw) s.draw = () => { call(draw); };
+    // p5 would call these by name. They aren't on the list, so say so instead of ignoring them.
+    for (const n of P5_EVENTS) if (fn(n)) appendConsole(window._p5Missing(n).replace('p5.', ''), 'hint');
+  }, $('p5-container'));
+}
+async function runCode() {
+  if (running) return; running = true; $('b-run').disabled = true;
+  keepVersion('', true); stopAll(); clearOutput(); unlockSpeech();
+  const code = editor.getValue(), mine = now.id; if (/\bmusic\b/.test(code)) unlockMusic();
+  const isTurtle = /\bimport\s+turtle\b|\bfrom\s+turtle\s+import\b/.test(code), isP5 = !isTurtle && (/\bimport\s+p5\b|\bfrom\s+p5\s+import\b/.test(code) || /def\s+draw\s*\(\s*\)\s*:/.test(code));
+  try {
+    if (!pyodide || (isP5 && !window.p5)) {
+      $('wait').hidden = false; $('wait').textContent = 'Getting Python ready. The first time takes a few seconds…';
+      try { await python(); if (isP5 && !window.p5) await (p5Promise ||= script(P5).catch(e => { p5Promise = null; throw e; })); }
+      catch (e) { $('wait').textContent = 'Python couldn’t load. Check your internet connection and press Run again.'; return; }
+      $('wait').hidden = true;
+      if (now.id !== mine) { $('wait').hidden = false; $('wait').textContent = 'Press Run to see what this does.'; return; }
+    }
+    if (isTurtle) {
+      stage('turtle'); const c = $('turtle-canvas'), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      window._turtleCanvas = c; window._turtleCtx = x; pyodide.globals.set('_TURTLE_SRC_TEXT', TURTLE_SRC);
+      pyodide.runPython("import sys, types\n_ns = {}\nexec(_TURTLE_SRC_TEXT, _ns)\n_mod = types.ModuleType('turtle')\n_mod.__dict__.update(_ns)\nsys.modules['turtle'] = _mod");
+    } else if (isP5) stage('p5');
+    try { pyodide.FS.writeFile(now.vname, now.vtext); } catch (e) { /* not a usable name */ }
+    const before = listFiles();
+    try {
+      if (isTurtle || isP5 || !await tryRunWithInlineInput(code)) {
+        const names = freshNames(); await pyodide.runPythonAsync(code, { globals: names });
+        if (isP5) { startSketch(names); $('b-run').blur(); $('stage').focus({ preventScroll: true }); $('b-stop').hidden = !names.get('draw'); }
+      }
+      if (!isTurtle && !isP5 && !$('console-output').childNodes.length) { $('wait').hidden = false; $('wait').textContent = 'It ran, but it didn’t print or draw anything.'; }
+    } catch (e) { showError(e); if (isP5) stage(''); }
+    if (isTurtle || isP5) thumbTimer = setTimeout(takeThumb, isTurtle ? 0 : 1500);
+    showFiles(before);
+  } finally { running = false; $('b-run').disabled = false; }
+}
+$('b-run').onclick = runCode;
+
+/* Files the program wrote */
+function listFiles() {
+  const out = {}; for (const n of pyodide.FS.readdir('.')) { try { const s = pyodide.FS.stat(n); if (pyodide.FS.isFile(s.mode)) out[n] = +s.mtime; } catch (e) { /* skip */ } } return out;
+}
+function showFiles(before) {
+  const after = listFiles();
+  for (const n in after) if (before[n] !== after[n]) {
+    const data = pyodide.FS.readFile(n), div = make('div'), a = make('a', '', 'Download ' + n); a.href = URL.createObjectURL(new Blob([data])); a.download = n; div.append('Your program wrote a file. ', a);
+    try { div.append(make('pre', '', new TextDecoder('utf-8', { fatal: true }).decode(data).slice(0, 5000))); } catch (e) { /* not text */ } $('files').append(div);
+  }
+}
+/* input() bridge: override Python's builtin input() to show a real browser
+   prompt() dialog with the exact prompt text, rather than relying on
+   Pyodide's line-buffered stdin (which doesn't flush an unterminated
+   prompt string in time to be useful). */
+window._ideInputBridge = function (promptText) {
+  const value = window.prompt(promptText);
+  const result = value === null ? '' : value;
+  appendConsole(promptText + result, 'stdout');
+  return result;
+};
+const INPUT_OVERRIDE_SRC = `
+import builtins
+import js as _js
+
+def _ide_input(prompt=''):
+    return _js._ideInputBridge(str(prompt))
+
+builtins.input = _ide_input
+`;
+
+/* Text-to-speech: the Web Speech API's speechSynthesis, exposed to Python as
+   `import speech`. say() only queues - it returns straight away and the
+   browser talks in the background while the program carries on, so several
+   say() calls just speak one after another. */
+const _hasSpeech = 'speechSynthesis' in window;
+if (_hasSpeech) speechSynthesis.getVoices(); // Chrome loads the voice list lazily
+window._pydeSay = function (text, rate, pitch, voiceName, lang) {
+  if (!_hasSpeech) throw new Error('Text-to-speech is not supported in this browser');
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = rate;
+  u.pitch = pitch;
+  if (lang) u.lang = lang;
+  if (voiceName) {
+    const voices = speechSynthesis.getVoices();
+    const wanted = String(voiceName).toLowerCase();
+    const match = voices.find(v => v.name.toLowerCase().includes(wanted));
+    if (match) u.voice = match;
+    else if (voices.length) throw new Error('No voice matching "' + voiceName + '" - try speech.voices()');
+  }
+  speechSynthesis.speak(u);
+};
+window._pydeSpeechStop = function () { if (_hasSpeech) speechSynthesis.cancel(); };
+window._pydeVoices = function () {
+  return _hasSpeech ? speechSynthesis.getVoices().map(v => v.name + ' (' + v.lang + ')') : [];
+};
+/* iOS only lets speech start from inside a tap, so the first Run click makes a
+   silent utterance to unlock it for the programs that run afterwards. */
+let _speechUnlocked = false;
+function unlockSpeech() {
+  if (_speechUnlocked || !_hasSpeech) return;
+  _speechUnlocked = true;
+  const u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  speechSynthesis.speak(u);
+}
+function stopSpeechIfSpeaking() {
+  if (_hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+}
+const SPEECH_MODULE_SRC = `
+import sys, types
+import js as _js
+
+def _pyde_speech_say(text, rate=1.0, pitch=1.0, voice=None, lang=None):
+    _js._pydeSay(str(text), float(rate), float(pitch), voice, lang)
+
+def _pyde_speech_stop():
+    _js._pydeSpeechStop()
+
+def _pyde_speech_voices():
+    return list(_js._pydeVoices().to_py())
+
+_pyde_speech_say.__name__ = 'say'
+_pyde_speech_stop.__name__ = 'stop'
+_pyde_speech_voices.__name__ = 'voices'
+
+_pyde_speech_mod = types.ModuleType('speech')
+_pyde_speech_mod.say = _pyde_speech_say
+_pyde_speech_mod.speak = _pyde_speech_say
+_pyde_speech_mod.stop = _pyde_speech_stop
+_pyde_speech_mod.voices = _pyde_speech_voices
+_pyde_speech_mod.__all__ = ['say', 'speak', 'stop', 'voices']
+sys.modules['speech'] = _pyde_speech_mod
+`;
+
+/* Music: simple note sequencing with Web Audio oscillators, exposed to Python
+   as `import music`. Each note is scheduled on the audio clock rather than
+   played "now", so a program queues a whole tune instantly and the browser
+   plays it in the background - even if the program goes on to hog the page. */
+let _audioCtx = null, _musicGain = null, _musicNext = 0, _musicWave = 'sine', _musicVol = 0.3;
+const _musicVoices = new Set();
+function _getAudioCtx() {
+  if (!_audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('Music is not supported in this browser');
+    _audioCtx = new AC();
+    _musicGain = _audioCtx.createGain();
+    _musicGain.gain.value = _musicVol;
+    _musicGain.connect(_audioCtx.destination);
+  }
+  if (_audioCtx.state === 'suspended') _audioCtx.resume();
+  return _audioCtx;
+}
+window._pydeNote = function (freq, secs) {
+  const ctx = _getAudioCtx();
+  const start = Math.max(_musicNext, ctx.currentTime + 0.03);
+  _musicNext = start + secs;
+  if (freq <= 0) return; // a rest: just moves the clock on
+  if (_musicVoices.size >= 3000) throw new Error('Too many notes queued at once');
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  osc.type = _musicWave;
+  osc.frequency.value = freq;
+  const att = Math.min(0.01, secs / 4), rel = Math.min(0.04, secs / 4);
+  env.gain.setValueAtTime(0, start);
+  env.gain.linearRampToValueAtTime(1, start + att);
+  env.gain.setValueAtTime(1, start + secs - rel);
+  env.gain.linearRampToValueAtTime(0, start + secs);
+  osc.connect(env);
+  env.connect(_musicGain);
+  osc.start(start);
+  osc.stop(start + secs + 0.01);
+  osc._pydeStart = start;
+  _musicVoices.add(osc);
+  osc.onended = () => { _musicVoices.delete(osc); osc.disconnect(); env.disconnect(); };
+};
+/* Returns how many of the notes it cancelled hadn't started playing yet, so a
+   program calling music.stop() right after queueing a tune can be told that
+   it just silenced the whole thing. */
+window._pydeMusicStop = function () {
+  const now = _audioCtx ? _audioCtx.currentTime : 0;
+  let notYetPlayed = 0;
+  _musicVoices.forEach(osc => {
+    if (osc._pydeStart > now) notYetPlayed++;
+    try { osc.stop(); } catch (e) { /* already stopped */ }
+  });
+  _musicVoices.clear(); // everything is stopped now - don't rely on each note's "ended" event to forget it
+  _musicNext = 0;
+  return notYetPlayed;
+};
+window._pydeMusicHint = function (msg) { appendConsole(msg, 'hint'); };
+window._pydeMusicWave = function (name) { _musicWave = name; };
+window._pydeMusicVolume = function (v) {
+  _musicVol = v;
+  if (_musicGain) _musicGain.gain.value = v;
+};
+/* Same iOS rule as speech: audio has to be unlocked from inside a tap, so a
+   Run click on code that mentions music creates and resumes the context. */
+function unlockMusic() { try { _getAudioCtx(); } catch (e) { /* surfaces when a note is played */ } }
+const MUSIC_MODULE_SRC = `
+import sys, types, re
+import js as _js
+
+_PYDE_NOTE_RE = re.compile(r'^([A-Ga-g])([#b]?)(-?[0-9]+)?$')
+_PYDE_SEMITONES = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+_PYDE_MUSIC = {'bpm': 120.0}
+
+def _pyde_music_midi(pitch):
+    if isinstance(pitch, str):
+        m = _PYDE_NOTE_RE.match(pitch.strip())
+        if not m:
+            raise ValueError("Not a note name: %r - use a letter A-G, an optional # or b, then an octave, e.g. 'C4' or 'F#3'" % pitch)
+        letter, accidental, octave = m.groups()
+        midi = 12 * (int(octave if octave else 4) + 1) + _PYDE_SEMITONES[letter.upper()]
+        midi += 1 if accidental == '#' else -1 if accidental == 'b' else 0
+    elif isinstance(pitch, (int, float)) and not isinstance(pitch, bool):
+        midi = pitch
+    else:
+        raise TypeError("A note must be a name like 'C4' or a MIDI number like 60, not %r" % (pitch,))
+    if not 0 <= midi <= 127:
+        raise ValueError("Note %r is outside the playable range (MIDI 0-127)" % (pitch,))
+    return midi
+
+def _pyde_music_secs(beats):
+    if isinstance(beats, bool) or not isinstance(beats, (int, float)) or beats <= 0:
+        raise ValueError("Length must be a positive number of beats, not %r" % (beats,))
+    return beats * 60.0 / _PYDE_MUSIC['bpm']
+
+def _pyde_music_note(pitch, beats=1):
+    midi = _pyde_music_midi(pitch)
+    _js._pydeNote(440.0 * 2 ** ((midi - 69) / 12), _pyde_music_secs(beats))
+
+def _pyde_music_tone(hz, beats=1):
+    if isinstance(hz, bool) or not isinstance(hz, (int, float)) or not 20 <= hz <= 20000:
+        raise ValueError("A tone's frequency must be between 20 and 20000 Hz, not %r" % (hz,))
+    _js._pydeNote(float(hz), _pyde_music_secs(beats))
+
+def _pyde_music_rest(beats=1):
+    _js._pydeNote(0, _pyde_music_secs(beats))
+
+def _pyde_music_play(notes):
+    items = notes.split() if isinstance(notes, str) else notes
+    for item in items:
+        if isinstance(item, (tuple, list)):
+            if len(item) != 2:
+                raise ValueError("Use (note, beats) pairs, e.g. ('C4', 2) - got %r" % (item,))
+            pitch, beats = item
+        else:
+            pitch, beats = item, 1
+        if pitch is None or (isinstance(pitch, str) and pitch.lower() in ('r', 'rest', '-')):
+            _pyde_music_rest(beats)
+        else:
+            _pyde_music_note(pitch, beats)
+
+def _pyde_music_tempo(bpm=None):
+    if bpm is not None:
+        if isinstance(bpm, bool) or not isinstance(bpm, (int, float)) or not 20 <= bpm <= 400:
+            raise ValueError("Tempo must be between 20 and 400 beats per minute, not %r" % (bpm,))
+        _PYDE_MUSIC['bpm'] = float(bpm)
+    return _PYDE_MUSIC['bpm']
+
+def _pyde_music_wave(name):
+    if name not in ('sine', 'square', 'triangle', 'sawtooth'):
+        raise ValueError("Wave must be 'sine', 'square', 'triangle' or 'sawtooth', not %r" % (name,))
+    _js._pydeMusicWave(name)
+
+def _pyde_music_volume(level):
+    if isinstance(level, bool) or not isinstance(level, (int, float)) or not 0 <= level <= 1:
+        raise ValueError("Volume must be between 0 and 1, not %r" % (level,))
+    _js._pydeMusicVolume(float(level))
+
+def _pyde_music_stop():
+    cancelled = int(_js._pydeMusicStop())
+    if cancelled:
+        _js._pydeMusicHint(
+            "music.stop() cancelled %d note%s that hadn't played yet. Notes are queued instantly and play in the background, "
+            "so stop() cuts the tune off - leave it out to let the tune finish."
+            % (cancelled, "" if cancelled == 1 else "s")
+        )
+
+_pyde_music_funcs = {
+    'note': _pyde_music_note, 'tone': _pyde_music_tone, 'rest': _pyde_music_rest,
+    'play': _pyde_music_play, 'tempo': _pyde_music_tempo, 'wave': _pyde_music_wave,
+    'volume': _pyde_music_volume, 'stop': _pyde_music_stop,
+}
+_pyde_music_mod = types.ModuleType('music')
+for _name, _fn in _pyde_music_funcs.items():
+    _fn.__name__ = _name
+    setattr(_pyde_music_mod, _name, _fn)
+_pyde_music_mod.__all__ = list(_pyde_music_funcs)
+sys.modules['music'] = _pyde_music_mod
+`;
+
+/* Non-blocking input(): rewrites input() calls into `yield` points and runs
+   the script as a generator, so JS can drive it and show an inline text box
+   in the console at each pause instead of a popup.
+
+   input() calls at plain top-level code (inside loops/conditionals is fine,
+   they don't introduce a scope) are the easy case. But calling input() from
+   inside a helper function is very common (and good practice), so a "tainted"
+   top-level function — one that calls input() directly, or calls another
+   tainted top-level function — is also converted into a generator, and every
+   *call site* of a tainted function is rewritten into `yield from` so the
+   pause propagates back out to the top.
+
+   This only rewrites plain `name(...)` calls to functions defined directly
+   at module level. The moment anything is ambiguous enough that a blind
+   name-based rewrite could be wrong — a tainted function called through an
+   alias or attribute, passed around as a value, decorated, recursive, or
+   whose name is shadowed by a parameter/loop variable/nested def anywhere in
+   the file — the whole thing bails out to the window.prompt() fallback
+   rather than risk silently miscompiling the program. Likewise input() (or a
+   reference to a tainted function) found inside a lambda, comprehension,
+   class body, or nested (non-top-level) function forces a bail-out, since
+   none of those are rewritten. Used only for plain (non-turtle, non-p5)
+   programs — see runCode(). */
+const INPUT_GENERATOR_SRC = `
+import ast
+
+
+class _PydeUnsafe(Exception):
+    pass
+
+
+def _pyde_call_name(node):
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        return node.func.id
+    return None
+
+
+class _PydeScanner(ast.NodeVisitor):
+    def __init__(self, top_level_funcs):
+        self.top_level_funcs = top_level_funcs
+        self.direct_input = set()
+        self.call_edges = {}
+        self.bound_names = set()
+        self.referenced_bare = set()
+        self.scope_stack = ['<module>']
+
+    def _edges(self):
+        return self.call_edges.setdefault(self.scope_stack[-1], set())
+
+    def _bind(self, name):
+        if isinstance(name, str):
+            self.bound_names.add(name)
+
+    def _bind_target(self, target):
+        for node in ast.walk(target):
+            if isinstance(node, ast.Name):
+                self._bind(node.id)
+
+    def visit_FunctionDef(self, node):
+        self._visit_function(node)
+
+    def visit_AsyncFunctionDef(self, node):
+        self._visit_function(node)
+
+    def _visit_function(self, node):
+        is_top_level = (
+            self.scope_stack[-1] == '<module>' and node.name in self.top_level_funcs
+        )
+        if not is_top_level:
+            self._bind(node.name)
+        for arg in node.args.posonlyargs + node.args.args + node.args.kwonlyargs:
+            self._bind(arg.arg)
+        if node.args.vararg:
+            self._bind(node.args.vararg.arg)
+        if node.args.kwarg:
+            self._bind(node.args.kwarg.arg)
+
+        if node.decorator_list:
+            for dec in node.decorator_list:
+                self.visit(dec)
+            if is_top_level:
+                self.referenced_bare.add(node.name)
+
+        if is_top_level:
+            self.scope_stack.append(node.name)
+            for stmt in node.body:
+                self.visit(stmt)
+            self.scope_stack.pop()
+        else:
+            self._scan_forbidden_scope(node)
+
+    def visit_Lambda(self, node):
+        self._scan_forbidden_scope(node)
+
+    def visit_ClassDef(self, node):
+        self._bind(node.name)
+        self._scan_forbidden_scope(node)
+
+    def visit_ListComp(self, node):
+        self._scan_forbidden_scope(node)
+
+    visit_SetComp = visit_ListComp
+    visit_DictComp = visit_ListComp
+    visit_GeneratorExp = visit_ListComp
+
+    def _scan_forbidden_scope(self, node):
+        for child in ast.walk(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                self._bind(child.name)
+            elif isinstance(child, ast.arg):
+                self._bind(child.arg)
+            elif isinstance(child, ast.Call) and _pyde_call_name(child) == 'input':
+                raise _PydeUnsafe('input() used somewhere too complex to safely rewrite')
+            elif isinstance(child, ast.Name) and child.id in self.top_level_funcs:
+                raise _PydeUnsafe('a function is referenced somewhere too complex to safely rewrite')
+
+    def visit_Assign(self, node):
+        for target in node.targets:
+            self._bind_target(target)
+        self.generic_visit(node)
+
+    def visit_AugAssign(self, node):
+        self._bind_target(node.target)
+        self.generic_visit(node)
+
+    def visit_AnnAssign(self, node):
+        self._bind_target(node.target)
+        self.generic_visit(node)
+
+    def visit_For(self, node):
+        self._bind_target(node.target)
+        self.generic_visit(node)
+
+    def visit_With(self, node):
+        for item in node.items:
+            if item.optional_vars:
+                self._bind_target(item.optional_vars)
+        self.generic_visit(node)
+
+    def visit_ExceptHandler(self, node):
+        self._bind(node.name)
+        self.generic_visit(node)
+
+    def visit_Global(self, node):
+        for name in node.names:
+            self._bind(name)
+        self.generic_visit(node)
+
+    def visit_Nonlocal(self, node):
+        for name in node.names:
+            self._bind(name)
+        self.generic_visit(node)
+
+    def visit_Call(self, node):
+        name = _pyde_call_name(node)
+        if name == 'input':
+            self.direct_input.add(self.scope_stack[-1])
+        elif name is not None and name in self.top_level_funcs:
+            self._edges().add(name)
+        else:
+            self.visit(node.func)
+        for arg in node.args:
+            self.visit(arg)
+        for kw in node.keywords:
+            self.visit(kw.value)
+
+    def visit_Name(self, node):
+        if node.id in self.top_level_funcs and not isinstance(node.ctx, ast.Store):
+            self.referenced_bare.add(node.id)
+
+
+class _PydeRewriter(ast.NodeTransformer):
+    def __init__(self, tainted):
+        self.tainted = tainted
+
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        name = _pyde_call_name(node)
+        if name == 'input':
+            prompt_arg = node.args[0] if node.args else ast.Constant(value='')
+            return ast.copy_location(ast.Yield(value=prompt_arg), node)
+        if name in self.tainted:
+            return ast.copy_location(ast.YieldFrom(value=node), node)
+        return node
+
+
+def _pyde_find_cycle(tainted, call_edges):
+    visiting, visited = set(), set()
+
+    def dfs(name):
+        if name in visited:
+            return False
+        if name in visiting:
+            return True
+        visiting.add(name)
+        for nxt in call_edges.get(name, ()):
+            if nxt in tainted and dfs(nxt):
+                return True
+        visiting.discard(name)
+        visited.add(name)
+        return False
+
+    return any(dfs(name) for name in tainted)
+
+
+def _pyde_make_input_generator(source):
+    try:
+        tree = ast.parse(source, mode='exec')
+    except SyntaxError:
+        return None
+
+    top_level_funcs = {
+        node.name: node for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+
+    scanner = _PydeScanner(top_level_funcs)
+    try:
+        scanner.visit(tree)
+    except _PydeUnsafe:
+        return None
+
+    tainted = set(scanner.direct_input) & set(top_level_funcs)
+    changed = True
+    while changed:
+        changed = False
+        for name in top_level_funcs:
+            if name in tainted:
+                continue
+            if scanner.call_edges.get(name, set()) & tainted:
+                tainted.add(name)
+                changed = True
+
+    if tainted & scanner.referenced_bare:
+        return None
+    if tainted & scanner.bound_names:
+        return None
+    if _pyde_find_cycle(tainted, scanner.call_edges):
+        return None
+
+    new_tree = _PydeRewriter(tainted).visit(tree)
+    body = new_tree.body if new_tree.body else [ast.Pass()]
+    # (Code as Art) make top-level names real globals, so 'global score' works in the learner's functions
+    import symtable
+    names = [s.get_name() for s in symtable.symtable(source, '<exec>', 'exec').get_symbols()
+             if s.is_assigned() or s.is_imported() or s.is_namespace()]
+    if names:
+        body = [ast.Global(names=names)] + body
+    func_def = ast.FunctionDef(
+        name='__pyde_main',
+        args=ast.arguments(
+            posonlyargs=[], args=[], vararg=None,
+            kwonlyargs=[], kw_defaults=[], kwarg=None, defaults=[]
+        ),
+        body=body,
+        decorator_list=[],
+        returns=None,
+    )
+    wrapper = ast.Module(body=[func_def], type_ignores=[])
+    ast.fix_missing_locations(wrapper)
+    ns = {'__name__': '__main__'}
+    exec(compile(wrapper, '<exec>', 'exec'), ns)
+    return ns['__pyde_main']()
+`;
+
+/* Shows an inline, in-console text box for one input() request and resolves
+   with what the student typed once they press Enter. Unlike window.prompt(),
+   this keeps the whole console scrollback visible the whole time. */
+function requestInlineInput(promptText) {
+  return new Promise((resolve) => {
+    const pre = document.getElementById('console-output');
+    const line = document.createElement('span');
+    line.className = 'console-input-line';
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'stdout';
+    promptSpan.textContent = promptText;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'console-inline-input';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    line.appendChild(promptSpan);
+    line.appendChild(input);
+    pre.appendChild(line);
+    pre.scrollTop = pre.scrollHeight;
+    input.focus();
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const value = input.value;
+        line.remove();
+        appendConsole(promptText + value, 'stdout');
+        resolve(value);
+      }
+    });
+  });
+}
+
+/* Attempts the non-blocking inline-input path for a plain (non-graphics)
+   program. Returns false (without side effects) if the code has no input()
+   calls, or if the AST transform couldn't safely rewrite them (input() used
+   inside a nested function) — the caller then falls back to running the
+   code normally, where input() still works via the window.prompt() bridge. */
+async function tryRunWithInlineInput(code) {
+  if (!/\binput\s*\(/.test(code)) return false;
+  let gen;
+  try {
+    gen = pyodide.globals.get('_pyde_make_input_generator')(code);
+  } catch (e) {
+    return false;
+  }
+  if (!gen) return false;
+  let sendValue;
+  while (true) {
+    const result = gen.next(sendValue);
+    if (result.done) break;
+    sendValue = await requestInlineInput(String(result.value));
+  }
+  return true;
+}
+
+/* ==================== Start ==================== */
+setSize(size); setNight(pref('night') === '1');
+if (!openLink()) {
+  let id = null; try { id = sessionStorage.getItem('now'); } catch (e) { /* fine */ }
+  const s = store.get(id) || store.get(pref('now')) || store.all()[0];
+  s ? show(s) : addSketch({ name: STARTS[1].name, code: STARTS[1].code });
+}
+$('b-tidy').disabled = false;
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+python().catch(() => {}); // get Python ready in the background, so the first Run is quick
+</script>
+</body>
+</html>
