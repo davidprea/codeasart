@@ -179,3 +179,13 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .follow>p{grid-column:1/-1;max-width:none;margin:0;padding:16px 22px 0;min-height:112px;font-size:18px;border-top:1px solid #ffffff2e}.follow>.row{grid-column:1/-1;padding:0 22px 20px;gap:10px}
 .follow .btn{min-height:44px;padding:6px 20px;font-size:17px;background:var(--sun);color:var(--deep)}.follow .btn.line{background:none;color:#fff;border-color:#ffffff80}.follow .btn[aria-disabled=true]{opacity:.45;cursor:default}.follow :focus-visible{outline-color:var(--mint)}
 @media(max-width:560px){.follow{grid-template-columns:minmax(0,1fr)}.follow dl{display:flex;flex-wrap:wrap;gap:8px 22px}.follow-side{padding:12px 18px}.follow li{padding:3px 12px}.essay-text .follow li code{font-size:13.5px}.follow>p{padding:14px 18px 0;min-height:138px}.follow>.row{padding:0 18px 18px}}
+
+/* How to Write a Loop: numbers and lines marked in a listing, and the before and after */
+.marked mark{background:none;color:var(--sun);font-weight:700;border-bottom:2px solid}.marked .m0{color:var(--mint)}.marked .m2{color:#ffb09c}.marked .m3{color:#a9d2ff}
+.marked .same{display:block;border:2px solid var(--sun);border-radius:8px;padding:8px 14px;margin-bottom:14px;width:max-content;min-width:100%}.marked .more{color:#d5e8e4;font-family:var(--face)}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}.sides h3{font-size:21px;line-height:1.35}
+@media(max-width:860px){.sides{grid-template-columns:minmax(0,1fr)}}
+/* Long programs are shown whole here, with the words staying beside them and the drawing at the top */
+.whole .py-panels>*{max-height:none}.whole .py-result{place-items:start center}
+@media(min-width:861px){.whole .cmd .stack{position:sticky;top:24px}}
+.sides .listing{width:100%}
