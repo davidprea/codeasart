@@ -196,6 +196,12 @@ const pages = {
     + band('', `<p class="quote"><a href="#read-why">${piece('why').title}</a></p>`) }),
 };
 
+pages.pricing = () => { const s = SITE.pricing; return { title: s.title, about: s.about, html:
+  band('deep', `<div class="split"><div class="stack" style="gap:20px"><h1 tabindex="-1">${s.title}</h1><p class="lead">${s.intro}</p><div class="row">${talk('Lessons')}<a class="btn line" href="#courses">See the courses</a></div></div><div class="stack price"><h2>${s.offer.name}</h2><p class="sum">${s.offer.price}</p><p>${s.offer.text}</p></div></div>`)
+  + band('white', `<div class="split offer"><div class="yes"><h2>${s.listTitle}</h2><ul>${s.list.map(i => `<li>${i.text}</li>`).join('')}</ul></div><div class="stack" style="gap:36px"><div class="stack"><h2>${s.groups.title}</h2><p>${s.groups.text} ${groups}</p></div><div class="stack"><h2>${s.free.title}</h2><p>${s.free.text}</p></div></div></div>`)
+  + band('', `<h2 style="margin-bottom:28px">${s.questionsTitle}</h2><div class="cols asked">${s.questions.map(i => `<div class="stack"><h3>${i.q}</h3><p class="soft">${i.a}</p></div>`).join('')}</div>`)
+  + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }; };
+
 pages.credits = () => ({ title: SITE.credits.title, html: top(SITE.credits.title, SITE.credits.intro)
   + band('white', `<dl class="credits">${SITE.credits.items.map(c => `<div><dt><a href="${c.url}">${c.name}</a> by ${c.by}</dt><dd>${c.use}</dd><dd>${c.text ? `<a href="${c.text}">${c.license}</a>` : c.license}</dd></div>`).join('')}</dl><p class="note">${SITE.credits.note}</p>`) });
 
@@ -258,7 +264,7 @@ function mandel() {
 /* ---------- router ---------- */
 let sizer = null, quoteTimer = 0, first = true;
 const homeTitle = document.title; // set in index.html, for search engines
-const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['workbench/', 'Workbench'], ['about', 'About']]; // a name ending in / is a page of its own
+const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['pricing', 'Pricing'], ['library', 'Library'], ['workbench/', 'Workbench'], ['about', 'About']]; // a name ending in / is a page of its own
 const menu = at => links.map(([i, t]) => i.endsWith('/') ? `<a href="${i}">${t}</a>` : `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 // Everything about one page: what to show, its title, and which menu item is current.
 function make(h) {

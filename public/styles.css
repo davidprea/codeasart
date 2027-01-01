@@ -223,3 +223,7 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 [data-cell],[data-tile]{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:8px;border:2px dashed #10272b55;font:700 24px/1 var(--face);cursor:pointer;user-select:none;-webkit-user-select:none}[data-cell]{aspect-ratio:1;font-size:32px;background:#fff}[data-tile]{width:48px;height:48px}
 :is([data-cell],[data-tile]).full{background:var(--sun);border:2px solid var(--ink);color:var(--ink);touch-action:none;cursor:grab}:is([data-cell],[data-tile]).held{outline:4px solid var(--teal);outline-offset:1px}:is([data-cell],[data-tile]):focus-visible{outline:3px solid var(--teal);outline-offset:3px}:is([data-cell],[data-tile]).drag{position:relative;z-index:5;cursor:grabbing;box-shadow:0 8px 18px #10272b44;pointer-events:none}
 .won .mq-sum{color:var(--teal)}.won [data-cell].full{background:var(--mint)}.mq-say{font-weight:650;min-height:32px;text-align:center}
+
+/* Services and pricing */
+.price{gap:8px;border-left:4px solid var(--sun);padding-left:clamp(20px,3vw,36px)}.price h2{font-size:22px}.price .sum{font-size:clamp(28px,3vw,36px);line-height:1.2;font-weight:700;color:var(--sun)}
+.offer{align-items:start}.offer .yes{margin-top:0;gap:18px}.asked .stack{gap:8px}

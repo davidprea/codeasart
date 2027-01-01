@@ -120,6 +120,32 @@ This one is for students who have already written some programs of their own. If
   },
 
   /* type: 'learn' or 'essay'. Essays also need a file in essays/. */
+  /* The Services and pricing page. */
+  pricing: {
+    title: 'Services and pricing',
+    about: 'One-to-one online sessions in coding and math. Start with 4 sessions for $400.', // shown in search results
+    intro: 'Live, one-to-one sessions in coding and math, online. Take any course, or bring an idea of your own.',
+    offer: { name: 'Starter package', price: '4 sessions for $400', text: 'Each session is one hour, one-to-one, at $100 an hour.' },
+    listTitle: 'What you get',
+    list: [
+      { text: 'A mentor’s full attention, on something the learner is curious about' },
+      { text: 'Sessions paced to the learner, who writes all the code' },
+      { text: 'A journal of drafts, wrong turns and fixes that shows what they learned' },
+      { text: 'Help between sessions: send one question or program, and get a written answer within two weekdays' },
+    ],
+    groups: { title: 'Small groups', text: 'In a group, learners help each other solve problems.' },
+    free: { title: 'Free for everyone', text: 'Read anything in the <a href="#library">Library</a>, and write and run Python in <a href="workbench/">Workbench</a>. You don’t need an account for either.' },
+    questionsTitle: 'Common questions',
+    questions: [
+      { q: 'How do we start?', a: 'Write and say a little about the learner, and what they’re curious about. Then pick a course together.' },
+      { q: 'How long is a session?', a: 'One hour.' },
+      { q: 'How do I pay?', a: 'Begin with the starter package: 4 sessions for $400. After that, continue in packages of four at the same rate.' },
+      { q: 'What if we need to change a session?', a: 'Give 24 hours’ notice and it moves to another time.' },
+      { q: 'How old should a learner be?', a: 'Usually about 13 and up. What matters more is reading comfortably, typing a little, and enjoying a hard puzzle. Not sure? <a href="mailto:hello@codeasart.com?subject=Is%20this%20a%20good%20fit%3F">Write to me</a>.' },
+      { q: 'Do you help with homework or test prep?', a: 'No, and there are no grades or certificates. <a href="#fit">See who this is a good fit for</a>.' },
+    ],
+  },
+
   /* The Credits page, linked at the bottom of every page. Licenses require some of these lines, so don't remove one while the site still uses it. Full texts: licenses.txt and workbench/licenses.txt. */
   credits: {
     title: 'Credits',
