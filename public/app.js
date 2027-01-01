@@ -8,7 +8,22 @@ const pic = (f, alt = '') => `<img src="images/${f}" alt="${alt}" width="960" he
 const mail = subject => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 const talk = (subject, cls = '') => `<a class="btn ${cls}" href="${mail(subject)}">Let’s talk</a>`;
 const address = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
-let shown = 'all', asked = ''; // which cards the Library page shows, and what's in its search box
+// Which cards the Library page shows, and what's in its search box. Remembered while the tab is open, so going back to the Library doesn't lose them.
+const memory = (() => { try { return sessionStorage; } catch { return {}; } })();
+let shown = memory.shown ?? 'all', asked = memory.asked ?? '';
+
+/* ---------- addresses ----------
+   Links are written as #courses, #course-primes or #read-trig everywhere. build.mjs makes each page a real address, such as /library/trig-from-the-ground-up/,
+   and marks it with data-page; on those pages, linked() swaps every # link for its address. Opened straight from this folder, or in the private preview,
+   there is no data-page and the # links work as they are. */
+const page = document.documentElement.dataset.page;
+const slug = x => x.slug ?? x.id;
+function path(key) {
+  const [, k, id] = /^(course|read)-(.+)$/.exec(key) ?? [], it = k === 'course' ? course(id) : k === 'read' ? piece(id) : null;
+  if (k) return it ? `/${k === 'course' ? 'courses' : 'library'}/${slug(it)}/` : undefined;
+  return key === 'home' ? '/' : key === 'fit' ? '/#fit' : Object.hasOwn(pages, key) && !['course', 'read'].includes(key) ? `/${key}/` : undefined;
+}
+const linked = html => page === undefined ? html : html.replace(/href="#([\w-]+)"/g, (all, key) => path(key) ? `href="${path(key)}"` : all);
 
 const band = (cls, html) => `<section class="band ${cls}"><div class="in">${html}</div></section>`;
 const top = (h, p = '', more = '') => band('deep', `<div class="stack"><h1 tabindex="-1">${h}</h1>${p && `<p class="lead">${p}</p>`}${more}</div>`);
@@ -146,16 +161,16 @@ const pages = {
     + band('', `<div class="stack together"><h2>${SITE.approach.together.title}</h2><div class="cols">${SITE.approach.together.items.map(i => `<div class="stack"><h3>${i.title}</h3>${i.planned ? '<p class="tbd">Planned, not available yet</p>' : ''}<p class="soft">${i.text}</p>${i.groups ? `<p>${groups}</p>` : ''}</div>`).join('')}</div></div>`)
     + band('sun', `<div class="row between"><h2>Want to ask about lessons?</h2>${talk('Lessons')}</div>`) }),
 
-  library: () => ({ html: band('deep', `<div class="shelf"><div class="stack"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="stack"><form role="search" id="find"><input type="search" id="q" aria-label="${SITE.search.label}" placeholder="${SITE.search.label}" autocomplete="off" enterkeyhint="search" maxlength="80"></form><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${icons[k] ? icon(k) : ''}${n}</button>`).join('')}</div></div></div>`) + band('', '<div id="say" role="status"></div><div class="grid" id="cards"></div>') + teacher,
+  library: () => ({ html: band('deep', `<div class="shelf"><div class="stack"><h1 tabindex="-1">Library</h1><p class="lead">Things to explore if you’re learning to code, and essays on how learning works.</p></div><div class="stack"><form role="search" id="find"><input type="search" id="q" aria-label="${SITE.search.label}" placeholder="${SITE.search.label}" autocomplete="off" enterkeyhint="search" maxlength="80"></form><div class="row" role="group" aria-label="Show">${[['all', 'All'], ['learn', 'Learning Resources'], ['essay', 'Essays']].map(([k, n]) => `<button class="btn line" type="button" data-show="${k}">${icons[k] ? icon(k) : ''}${n}</button>`).join('')}</div></div></div>`) + band('', `<div id="say" role="status"></div><div class="grid" id="cards">${shelf('all').map(p => pieceCard(p)).join('')}</div>`) + teacher,
     run() {
       const box = $('#q'), say = $('#say'), cards = $('#cards'); let wait;
       const ask = () => `${SITE.search.ask} <a href="${esc(mail(`Library idea: ${asked.trim()}`))}">${SITE.email}</a>.`;
       const show = () => {
-        clearTimeout(wait); asked = box.value; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === shown));
+        clearTimeout(wait); asked = memory.asked = box.value; memory.shown = shown; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === shown));
         const pieces = shelf(shown);
-        if (!plainWords(asked).length) { say.innerHTML = ''; cards.innerHTML = pieces.map(p => pieceCard(p)).join(''); return; }
+        if (!plainWords(asked).length) { say.innerHTML = ''; cards.innerHTML = linked(pieces.map(p => pieceCard(p)).join('')); return; }
         const { hits, close } = search(asked, pieces), whole = search(asked, shelf('all'));
-        cards.innerHTML = hits.map(h => pieceCard(h.p, h.found)).join('');
+        cards.innerHTML = linked(hits.map(h => pieceCard(h.p, h.found)).join(''));
         if (hits.length && !close) say.innerHTML = `<p>${hits.length} ${hits.length === 1 ? 'match' : 'matches'}</p>`;
         else if (shown !== 'all' && whole.hits.length && (!whole.close || !hits.length)) {
           cards.innerHTML = ''; say.innerHTML = `<h2>Nothing on that in ${shown === 'learn' ? 'Learning Resources' : 'Essays'}.</h2><button class="btn" type="button">Search the whole library</button>`;
@@ -244,16 +259,24 @@ function mandel() {
 let sizer = null, quoteTimer = 0, first = true;
 const homeTitle = document.title; // set in index.html, for search engines
 const links = [['home', 'Home'], ['courses', 'Courses'], ['approach', 'Approach'], ['library', 'Library'], ['workbench/', 'Workbench'], ['about', 'About']]; // a name ending in / is a page of its own
+const menu = at => links.map(([i, t]) => i.endsWith('/') ? `<a href="${i}">${t}</a>` : `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+// Everything about one page: what to show, its title, and which menu item is current.
+function make(h) {
+  const [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
+  const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home'), name = p.title || (at !== 'home' && links.find(l => l[0] === at)?.[1]);
+  return { html: linked(p.html), run: p.run, about: p.about, title: name ? `${name} | ${SITE.name}` : homeTitle, nav: linked(menu(at)), foot: linked(menu(at) + `<a href="#credits" ${at === 'credits' ? 'aria-current="page"' : ''}>Credits</a>`) };
+}
+const brand = `${SITE.name}<small>${SITE.tagline}</small>`, write = `${SITE.what}<br>${address}`;
 function go() {
   sizer?.disconnect(); sizer = null; clearInterval(quoteTimer);
-  const h = location.hash.slice(1) || 'home', [, k, id] = /^(course|read)-(.+)$/.exec(h) || [, h], key = Object.hasOwn(pages, k) ? k : 'home', p = pages[key](id) || pages.home();
-  $('#page').innerHTML = p.html; const at = p.nav || (Object.hasOwn(pages, h) ? h : 'home');
-  for (const n of ['#nav', '#foot']) $(n).innerHTML = links.map(([i, t]) => i.endsWith('/') ? `<a href="${i}">${t}</a>` : `<a href="#${i}" ${i === at ? 'aria-current="page"' : ''}>${t}</a>`).join('');
-  $('#foot').insertAdjacentHTML('beforeend', `<a href="#credits" ${at === 'credits' ? 'aria-current="page"' : ''}>Credits</a>`);
-  const name = p.title || (at !== 'home' && links.find(l => l[0] === at)?.[1]); document.title = name ? `${name} | ${SITE.name}` : homeTitle;
-  p.run?.(); if (h === 'fit') { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
+  const hash = location.hash.slice(1), p = make(page ?? (hash || 'home'));
+  $('#page').innerHTML = p.html; $('#nav').innerHTML = p.nav; $('#foot').innerHTML = p.foot; document.title = p.title;
+  p.run?.(); if (hash === 'fit' && $('#fit')) { $('#fit').scrollIntoView(); $('#fit h2').focus({ preventScroll: true }); } else if (!first) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } first = false;
 }
-$$('.brand').forEach(b => b.innerHTML = `${SITE.name}<small>${SITE.tagline}</small>`);
-$('#write').innerHTML = `${SITE.what}<br>${address}`;
-addEventListener('hashchange', go); go();
+if (globalThis.BUILD) Object.assign(BUILD, { keys: Object.keys(pages), make, path, brand, write });
+else {
+  $$('.brand').forEach(b => b.innerHTML = brand); $('#write').innerHTML = write;
+  if (page === undefined) addEventListener('hashchange', go);
+  go();
+}
 }

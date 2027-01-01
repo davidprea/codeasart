@@ -2,8 +2,10 @@
   // The name must match the Worker's name in the Cloudflare dashboard.
   "name": "codeasart",
   "compatibility_date": "2026-12-26",
+  // Gives every page its own address. The website is what this puts in dist.
+  "build": { "command": "node build.mjs" },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   }
 }
