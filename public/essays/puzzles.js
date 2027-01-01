@@ -1,5 +1,5 @@
 /* What Color Is the Bear? Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; ## is a heading.
-   A picture goes just before its puzzle's title, and ends up in the margin beside it. {{scale}}, {{tower}} and {{cipher}} are the things to play with, just below. There are no answers on this page, or in this file, on purpose. */
+   A picture goes just before its puzzle's title, and ends up in the margin beside it. {{scale}}, {{tower}}, {{cipher}} and {{magic}} are the things to play with, just below. There are no answers on this page, or in this file, on purpose. */
 {
 const secret = 'B AWJY W KYTQYX, WHE BX BK XABK: XAY PYKX MWQX RI W MNFFCY BK HRX XAY WHKDYQ. BX BK XAY LRLYHX SNKX PYIRQY, DAYH URN XQU WH BEYW, WHE BX IBXK, WHE XAY QYKX RI XAY CYXXYQK KXWQX XR IWCC BHXR MCWTY.';
 
@@ -111,6 +111,51 @@ function tower(box) {
   start();
 }
 
+/* ---------- the magic square: click a number and then a square, or drag ----------
+   It adds up each line once the line is full. It never says what the sum should be. */
+function magic(box) {
+  const find = s => box.querySelector(s), tiles = [...box.querySelectorAll('[data-tile]')], cells = [...box.querySelectorAll('[data-cell]')], sums = [...box.querySelectorAll('[data-line]')];
+  let at, held = null, drag = null, skip = false; // at[n - 1] is the square that n is in, or null while it waits below
+  const on = c => { const i = at.indexOf(c); return i < 0 ? null : i + 1; };
+  const line = el => el.dataset.line.split('').map(c => on(+c));
+  function draw() {
+    cells.forEach((b, c) => { const n = on(c); b.textContent = n ?? ''; b.classList.toggle('full', !!n); b.classList.toggle('held', !!n && n === held); b.setAttribute('aria-label', `Row ${(c / 3 | 0) + 1}, column ${c % 3 + 1}: ${n ?? 'empty'}${n && n === held ? ', picked up' : ''}`); });
+    tiles.forEach((b, i) => { const here = at[i] === null; b.textContent = here ? i + 1 : ''; b.classList.toggle('full', here); b.classList.toggle('held', here && held === i + 1); b.setAttribute('aria-label', here ? `Number ${i + 1}${held === i + 1 ? ', picked up' : ''}` : `Put ${i + 1} back`); });
+    sums.forEach(e => { const l = line(e); e.querySelector('b').textContent = l.every(Boolean) ? l.reduce((a, b) => a + b) : ''; });
+    const all = sums.map(e => e.textContent.trim().split(' ').pop()), full = at.every(c => c !== null), won = full && new Set(all).size === 1;
+    box.classList.toggle('won', won);
+    find('.mq-say').textContent = won ? 'You did it! Every row, column and diagonal has the same sum. Is that the only way to do it?' : full ? 'Not yet. Those sums aren’t all the same.' : '';
+  }
+  function put(n, c) { const was = at[n - 1], there = on(c); if (there) at[there - 1] = was; at[n - 1] = c; } // two numbers trade places
+  const source = b => b.dataset.tile ? (at[b.dataset.tile - 1] === null ? +b.dataset.tile : null) : on(+b.dataset.cell);
+  function choose(b) {
+    const n = source(b);
+    if (held === null) held = n ?? (b.dataset.tile ? (at[b.dataset.tile - 1] = null) : null);
+    else if (n === held) held = null;
+    else if (b.dataset.cell) { put(held, +b.dataset.cell); held = null; }
+    else if (at[held - 1] === null) held = n ?? held;
+    else { at[held - 1] = null; held = null; }
+    draw();
+  }
+  box.addEventListener('click', e => { const b = e.target.closest('[data-tile],[data-cell]'); if (b && !skip) choose(b); });
+  box.addEventListener('pointerdown', e => { const b = e.target.closest('[data-tile],[data-cell]'), n = b && !e.button && source(b); drag = n ? { b, n, x: e.clientX, y: e.clientY } : null; });
+  box.addEventListener('pointermove', e => {
+    if (!drag) return; const x = e.clientX - drag.x, y = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(x, y) < 8) return;
+    if (!drag.moved) { drag.moved = true; held = null; draw(); drag.b.classList.add('drag'); box.setPointerCapture(e.pointerId); }
+    drag.b.style.transform = `translate(${x}px,${y}px)`;
+  });
+  const end = e => {
+    const d = drag; drag = null; if (!d?.moved) return;
+    d.b.style.transform = ''; d.b.classList.remove('drag'); skip = true; setTimeout(() => { skip = false; });
+    if (e.type === 'pointerup') { const over = document.elementFromPoint(e.clientX, e.clientY), c = over?.closest('[data-cell]'); if (c && box.contains(c)) put(d.n, +c.dataset.cell); else at[d.n - 1] = null; }
+    draw();
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  const start = () => { at = Array(9).fill(null); held = null; draw(); };
+  find('.mq-again').onclick = start; start();
+}
+
 /* Puts each picture, small, in the margin beside the title and text that follow it. Clicking a picture opens it full size. */
 function rows(article) {
   let to = null, row = null;
@@ -136,7 +181,9 @@ ESSAYS.puzzles = { wide: true, parts: {
   scale: () => `<div class="toybox" id="scale"><div class="sc-pic"></div><p class="soft">Tap a coin once for the left side, twice for the right, and a third time to take it off.</p><div class="sc-coins">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-coin="${i}">${i + 1}<small></small></button>`).join('')}</div><div class="row"><button type="button" class="btn sc-weigh">Weigh</button><button type="button" class="btn line sc-clear">Clear the scale</button><button type="button" class="btn line sc-again">Start over</button></div><p class="sc-say" role="status"></p><div class="row sc-name" hidden><select aria-label="The fake coin">${Array.from({ length: 12 }, (_, i) => `<option value="${i}">Coin ${i + 1}</option>`).join('')}</select><button type="button" class="btn sc-heavy">is heavier</button><button type="button" class="btn sc-light">is lighter</button></div><ol class="sc-log"></ol></div>`,
   cipher: () => '<div class="toybox" id="cipher"><div class="ci-text"></div><div class="row"><button type="button" class="btn line ci-clear">Clear my guesses</button></div></div>',
   tower: () => `<div class="toybox" id="tower"><p class="soft">Click a pole to pick up its top disk, then click the pole where you want it. Or drag it.</p><div class="tw-stage"><svg viewBox="0 0 900 360" aria-hidden="true"><path class="tw-base" d="M20 330h860v22H20z"/><path class="tw-pole" d="M150 330V96M450 330V96M750 330V96"/><g class="tw-disks"></g></svg>${[0, 1, 2].map(i => `<button type="button" data-pole="${i}"></button>`).join('')}</div><p class="tw-say" role="status"></p><div class="row between"><div class="row tw-count"><button type="button" class="btn line tw-less" aria-label="One disk fewer">−</button><strong class="tw-size" aria-live="polite"></strong><button type="button" class="btn line tw-more" aria-label="One disk more">+</button></div><strong class="tw-moves"></strong><button type="button" class="btn line tw-again">Start over</button></div><p class="soft tw-best"></p></div>`,
-  run($) { rows($('.essay-text')); scale($('#scale')); tower($('#tower')); cipher($('#cipher')); },
+  magic: () => { const sum = (cells, name) => `<span class="mq-sum" data-line="${cells}"><span class="sr">${name}: </span><b></b></span>`, cell = c => `<button type="button" data-cell="${c}"></button>`;
+    return `<div class="toybox" id="magic"><p class="soft">Click a number, then click the square where you want it. Or drag it. The sums appear as you fill each line.</p><div class="mq-grid">${[0, 1, 2].map(r => `<span></span>${[0, 1, 2].map(c => cell(r * 3 + c)).join('')}${sum([0, 1, 2].map(c => r * 3 + c).join(''), `Row ${r + 1}`)}`).join('')}${sum('246', 'Diagonal from the top right')}${[0, 1, 2].map(c => sum(`${c}${c + 3}${c + 6}`, `Column ${c + 1}`)).join('')}${sum('048', 'Diagonal from the top left')}</div><div class="mq-tiles">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-tile="${n}"></button>`).join('')}</div><p class="mq-say" role="status"></p><div class="row"><button type="button" class="btn line mq-again">Start over</button></div></div>`; },
+  run($) { magic($('#magic')); rows($('.essay-text')); scale($('#scale')); tower($('#tower')); cipher($('#cipher')); },
 }, text: `
 *You only get one chance per puzzle per lifetime.*
 
@@ -241,6 +288,16 @@ A school has a hundred doors in a row, all closed, and a hundred students.
 The first student opens every door. The second student goes to every second door and closes it. The third goes to every third door, and changes it: if it’s open, they close it, and if it’s closed, they open it. The fourth changes every fourth door, and so on, until all hundred students have had a turn.
 
 Which doors are open at the end? And why those?
+
+![An empty square, divided into three rows of three, with a question mark in the middle.](images/square.svg)
+
+## The Magic Square
+
+Put the numbers 1 to 9 in a three-by-three square, one in each space, so that every row, every column and both diagonals have the same sum.
+
+Play around with it for a little bit. Then pause, and ask yourself: what *must* be true about the solution?
+
+{{magic}}
 
 ![Four people crowd together at the edge of a gorge at night: a giant of a man, an old man with a staff, a grinning child, and a boy pointing a flashlight at a rickety rope bridge that disappears into the dark.](images/flashlight-bridge.webp)
 
