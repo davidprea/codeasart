@@ -209,3 +209,8 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 @media(max-width:860px){.margins{--pic:150px;--gap:24px}}
 @media(max-width:620px){.margins{--pic:120px;--gap:16px}.margins>:is(.words,.next,.ending){margin-left:0}.puzzle{align-items:center;gap:16px}.puzzle .words{display:contents}.puzzle .words>*,.puzzle .toybox{grid-column:1/-1}.puzzle .words>h2{grid-column:2;grid-row:1}.smallpic{margin:0}}
 @media(prefers-reduced-motion:reduce){.smallpic img{transition:none}}
+
+.tw-stage{position:relative;touch-action:none;cursor:pointer;user-select:none}.tw-stage svg{display:block;width:100%;height:auto;overflow:visible}.tw-stage button{all:unset;position:absolute;top:0;bottom:0;width:33.33%;border-radius:8px}.tw-stage button:nth-of-type(2){left:33.33%}.tw-stage button:nth-of-type(3){left:66.67%}.tw-stage button:focus-visible{outline:3px solid var(--teal);outline-offset:-2px}
+.tw-base{fill:#8a5a2b;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.tw-pole{stroke:#8a5a2b;stroke-width:16;stroke-linecap:round}.disk rect{fill:#f0c987;stroke:var(--ink);stroke-width:3}.disk path{stroke:#a9743a;stroke-width:2;stroke-linecap:round}.disk:nth-child(even) rect{fill:#dba55c}.disk{transition:transform .18s}.dragging,.dragging button{cursor:grabbing}.dragging .disk{transition:none}
+.tw-say{font-weight:650;min-height:32px}.tw-count .btn{min-height:44px;width:48px;padding:0;font-size:24px}.tw-size{min-width:70px;text-align:center}.tw-moves{min-width:80px;text-align:center}.tw-best:empty{display:none}
+@media(prefers-reduced-motion:reduce){.disk{transition:none}}

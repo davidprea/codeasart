@@ -1,5 +1,5 @@
 /* What Color Is the Bear? Edit the text between the last pair of backticks. A blank line starts a new paragraph; *word* is italic; ## is a heading.
-   A picture goes just before its puzzle's title, and ends up in the margin beside it. {{scale}} and {{cipher}} are the two things to play with, just below. There are no answers on this page, or in this file, on purpose. */
+   A picture goes just before its puzzle's title, and ends up in the margin beside it. {{scale}}, {{tower}} and {{cipher}} are the things to play with, just below. There are no answers on this page, or in this file, on purpose. */
 {
 const secret = 'B AWJY W KYTQYX, WHE BX BK XABK: XAY PYKX MWQX RI W MNFFCY BK HRX XAY WHKDYQ. BX BK XAY LRLYHX SNKX PYIRQY, DAYH URN XQU WH BEYW, WHE BX IBXK, WHE XAY QYKX RI XAY CYXXYQK KXWQX XR IWCC BHXR MCWTY.';
 
@@ -60,6 +60,57 @@ function cipher(box) {
   box.querySelector('.ci-clear').onclick = () => { for (const k in guess) delete guess[k]; draw(); };
 }
 
+/* ---------- the tower: click a pole to pick up its top disk and another to put it down, or drag ----------
+   It counts moves and remembers the best for each number of disks. It never says what the fewest possible is. */
+function tower(box) {
+  const find = s => box.querySelector(s), X = [150, 450, 750], names = ['left', 'middle', 'right'], best = {};
+  let size = 3, poles, held, moves, done, drag = null;
+  const say = t => { find('.tw-say').textContent = t; };
+  const count = n => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  const start = () => { poles = [Array.from({ length: size }, (_, i) => size - i), [], []]; held = null; moves = 0; done = false; build(); say('Move the whole stack to another pole.'); };
+  const wide = d => 76 + (d - 1) * (184 / Math.max(size - 1, 4)); // the biggest disk still leaves room between the poles
+  function build() {
+    find('.tw-disks').innerHTML = poles[0].map(d => `<g class="disk" data-d="${d}"><rect x="${-wide(d) / 2}" y="-28" width="${wide(d)}" height="28" rx="7"/><path d="M${-wide(d) / 2 + 12} -9H${wide(d) / 2 - 12}"/></g>`).join('');
+    draw();
+  }
+  function put(d, x, y) { find(`[data-d="${d}"]`).style.transform = `translate(${x}px,${y}px)`; }
+  function draw() {
+    poles.forEach((p, i) => p.forEach((d, n) => put(d, X[i], held && held.d === d ? 62 : 330 - n * 29)));
+    box.querySelectorAll('[data-pole]').forEach((b, i) => b.setAttribute('aria-label', `${names[i]} pole, ${poles[i].length ? `disks from the top: ${[...poles[i]].reverse().join(', ')}` : 'empty'}${held && held.from === i ? ', top disk picked up' : ''}`));
+    find('.tw-moves').textContent = count(moves); find('.tw-size').textContent = `${size} disks`; find('.tw-less').disabled = size === 3; find('.tw-more').disabled = size === 8;
+    const tried = Object.keys(best); find('.tw-best').textContent = tried.length ? `Your best so far: ${tried.map(n => `${n} disks in ${count(best[n])}`).join(', ')}.` : '';
+  }
+  const lift = i => { if (done || !poles[i].length) return; held = { d: poles[i].at(-1), from: i }; draw(); };
+  function drop(i) {
+    const { d, from } = held, top = poles[i].at(-1); held = null;
+    if (i !== from && top < d) say('You can’t put a disk on top of a smaller one.');
+    else if (i !== from) {
+      poles[i].push(poles[from].pop()); moves++; say('');
+      if (i && poles[i].length === size) { done = true; best[size] = Math.min(best[size] ?? Infinity, moves); say(`You moved all ${size}, in ${count(moves)}. Could anybody do it in fewer? How would you know?`); }
+    }
+    draw();
+  }
+  const choose = i => held ? drop(i) : lift(i), stage = find('.tw-stage');
+  const at = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 900, (e.clientY - r.top) / r.height * 360]; };
+  const nearest = x => x < 300 ? 0 : x < 600 ? 1 : 2;
+  stage.onpointerdown = e => {
+    if (e.button) return; const [x, y] = at(e), i = nearest(x), had = held;
+    if (had) { drag = { x, y, had }; } else { lift(i); drag = held && { x, y }; }
+    if (drag) stage.setPointerCapture(e.pointerId);
+  };
+  stage.onpointermove = e => {
+    if (!drag || !held) return; const [x, y] = at(e);
+    if (!drag.moved && Math.hypot(x - drag.x, y - drag.y) < 14) return;
+    drag.moved = true; stage.classList.add('dragging'); put(held.d, Math.max(60, Math.min(840, x)), Math.max(40, Math.min(330, y + 14)));
+  };
+  stage.onpointerup = e => { const d = drag; drag = null; stage.classList.remove('dragging'); if (held && d && (d.moved || d.had)) drop(nearest(at(e)[0])); };
+  stage.onpointercancel = () => { drag = null; held = null; stage.classList.remove('dragging'); draw(); };
+  // The pointer is handled above, so these only answer the keyboard and screen readers.
+  box.querySelectorAll('[data-pole]').forEach((b, i) => { b.onclick = e => { if (!e.detail) choose(i); }; });
+  find('.tw-less').onclick = () => { size--; start(); }; find('.tw-more').onclick = () => { size++; start(); }; find('.tw-again').onclick = start;
+  start();
+}
+
 /* Puts each picture, small, in the margin beside the title and text that follow it. Clicking a picture opens it full size. */
 function rows(article) {
   let to = null, row = null;
@@ -84,7 +135,8 @@ function rows(article) {
 ESSAYS.puzzles = { wide: true, parts: {
   scale: () => `<div class="toybox" id="scale"><div class="sc-pic"></div><p class="soft">Tap a coin once for the left side, twice for the right, and a third time to take it off.</p><div class="sc-coins">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-coin="${i}">${i + 1}<small></small></button>`).join('')}</div><div class="row"><button type="button" class="btn sc-weigh">Weigh</button><button type="button" class="btn line sc-clear">Clear the scale</button><button type="button" class="btn line sc-again">Start over</button></div><p class="sc-say" role="status"></p><div class="row sc-name" hidden><select aria-label="The fake coin">${Array.from({ length: 12 }, (_, i) => `<option value="${i}">Coin ${i + 1}</option>`).join('')}</select><button type="button" class="btn sc-heavy">is heavier</button><button type="button" class="btn sc-light">is lighter</button></div><ol class="sc-log"></ol></div>`,
   cipher: () => '<div class="toybox" id="cipher"><div class="ci-text"></div><div class="row"><button type="button" class="btn line ci-clear">Clear my guesses</button></div></div>',
-  run($) { rows($('.essay-text')); scale($('#scale')); cipher($('#cipher')); },
+  tower: () => `<div class="toybox" id="tower"><p class="soft">Click a pole to pick up its top disk, then click the pole where you want it. Or drag it.</p><div class="tw-stage"><svg viewBox="0 0 900 360" aria-hidden="true"><path class="tw-base" d="M20 330h860v22H20z"/><path class="tw-pole" d="M150 330V96M450 330V96M750 330V96"/><g class="tw-disks"></g></svg>${[0, 1, 2].map(i => `<button type="button" data-pole="${i}"></button>`).join('')}</div><p class="tw-say" role="status"></p><div class="row between"><div class="row tw-count"><button type="button" class="btn line tw-less" aria-label="One disk fewer">−</button><strong class="tw-size" aria-live="polite"></strong><button type="button" class="btn line tw-more" aria-label="One disk more">+</button></div><strong class="tw-moves"></strong><button type="button" class="btn line tw-again">Start over</button></div><p class="soft tw-best"></p></div>`,
+  run($) { rows($('.essay-text')); scale($('#scale')); tower($('#tower')); cipher($('#cipher')); },
 }, text: `
 When I tell people the riddle about the bear, most of them give up after a few minutes and ask me for the answer. I never tell them.
 
@@ -162,9 +214,11 @@ In 1883 the French mathematician Édouard Lucas invented a puzzle. There are thr
 
 There are two rules. You can only move one disk at a time. And you can never put a disk on top of a smaller one.
 
-You don’t need to buy anything. Use coins, and three spots on the table. Start with three coins, then try four.
+Try it here, or with coins and three spots on the table. Start with three, then try four.
 
 Solving it once is fun. But here’s the more interesting question: can you explain how to do it every time, for *any* number of disks, in the fewest possible moves?
+
+{{tower}}
 
 ![A black and white drawing of an impossible building. Students in uniform climb staircases that run sideways, upside down and in a circle, past dozens of closed doors.](images/doors.webp)
 
