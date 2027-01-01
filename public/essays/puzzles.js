@@ -194,7 +194,7 @@ How old are they?
 
 ## Why Are Manhole Covers Round?
 
-This one is different: there’s more than one good answer. Come up with as many as you can, and then decide which one you like best.
+You can probably come up with several answers to this one. But I’ve always thought there’s one *best* answer. Keep going until you find it.
 
 Then see if you can come up with another shape that would work.
 
