@@ -154,7 +154,7 @@ A hunter leaves his tent and walks one mile directly south, where he encounters 
 
 What color is the bear?
 
-(It’s not a joke, and everything you need is right there. I’ve seen kindergartners figure it out. It usually takes longer.)
+(It’s not a joke, and everything you need is right there. I’ve seen kindergartners figure it out. Adults usually take longer.)
 
 ![A painting in the style of a medieval manuscript. A merchant in a red hat frowns at twelve identical gold coins on a table, next to an empty balance scale.](images/coins.webp)
 
