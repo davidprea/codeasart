@@ -289,7 +289,7 @@ The first student opens every door. The second student goes to every second door
 
 Which doors are open at the end? And why those?
 
-![An empty square, divided into three rows of three, with a question mark in the middle.](images/square.svg)
+![A Chinese ink painting of a huge old turtle climbing out of a misty river. Its shell is divided into nine blank squares, three rows of three, and three villagers stare at it in astonishment.](images/turtle.webp)
 
 ## The Magic Square
 
