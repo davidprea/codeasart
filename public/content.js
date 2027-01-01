@@ -174,7 +174,7 @@ I’m passionate about what happens when a student doesn’t know what to do nex
 
 And it’s not really about the math, or even the coding. It’s about learning the skills of perseverance, curiosity, problem-solving, [asking questions](#read-blacksmith), and knowing *what to do when you don’t know what to do* that will be useful in any career.
 
-I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bikes more slowly than I used to. I geek out on hand-cut dovetails, forged knives, and smoked brisket. I’ve written for Climbing magazine and co-authored a game about Beowulf. I once finished a 24-hour mountain bike race without a working headlight. Decades before ChatGPT I wrote a program that evolves poetry, largely to impress an opera singer. (It got me interviewed by NPR and the BBC, but the opera singer remained insufficiently impressed.)
+I live in Steamboat Springs, Colorado, where I raise boys and ride mountain bikes more slowly than I used to. I geek out on hand-cut dovetails, forged knives, and smoked brisket. I’ve written for Climbing magazine and co-authored a tabletop game about Beowulf. I once finished a 24-hour mountain bike race without a working headlight. Decades before ChatGPT I wrote a program that evolves poetry, largely to impress an opera singer. (It got me interviewed by NPR and the BBC, but the opera singer remained insufficiently impressed.)
 `,
   },
 
