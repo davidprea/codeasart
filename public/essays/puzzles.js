@@ -176,13 +176,17 @@ You can use the scale three times. Find the fake, and say whether it’s heavier
 
 A census taker knocks on a door and asks the woman who answers how many children she has, and how old they are.
 
-“I have three daughters,” she says. “If you multiply their ages together, you get 36. If you add them up, you get the number on the house next door.”
+“I have three daughters,” she says. “If you multiply their ages together, you get 36.”
 
-The census taker walks over, looks at the number on the house next door, and comes back. “That’s not enough information,” he says.
+“That’s not enough information,” he says.
 
-“You’re right,” she says. “My oldest daughter plays the piano.”
+“Well, I would tell you what the sum of their ages is, but that wouldn’t be enough information either.”
 
-“Thank you,” he says, and writes down all three ages.
+The census taker is getting exasperated. “Can’t you tell me *anything* else?”
+
+“My oldest daughter likes horses.”
+
+Understanding dawns in the census taker’s eyes. “Thank you!” he says, and writes down their ages.
 
 How old are they?
 
