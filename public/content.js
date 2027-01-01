@@ -95,6 +95,7 @@ This one is for students who have already written some programs of their own. If
     { text: 'We can only see a short distance ahead, but we can see plenty there that needs to be done.', by: 'Alan Turing', from: 'Computing Machinery and Intelligence, 1950' },
     { text: 'The most beautiful experience we can have is the mysterious. It is the fundamental emotion that stands at the cradle of true art and true science.', by: 'Albert Einstein', from: 'The World As I See It' },
     { text: 'The traditional manner for handling very difficult problems is to give them to students and tell them they are easy.', by: 'Alan Kay (paraphrased)', from: 'Foreword to Watch What I Do, 1993' },
+    { text: 'A good problem is something you don’t know how to solve. That’s what makes it a good puzzle, and a good opportunity.', by: 'Paul Lockhart', from: 'A Mathematician’s Lament' },
   ],
 
   approach: {
