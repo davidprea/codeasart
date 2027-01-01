@@ -41,6 +41,7 @@ const SITE = {
     listTitle: 'This might be your child if they:',
     list: ['are bored by most math lessons, but light up at a harder puzzle', 'will keep playing with a problem after finding the “right” answer, but only if they find the problem interesting'],
     note: 'They don’t have to be “good at math.” They may even think they’re bad at it.',
+    try: ['Not sure? Leave ', 'a few of my favorite puzzles', ' lying around and see what happens.'], // the middle part links to the puzzles page
     notTitle: 'Probably not the right fit if you are just looking for:',
     notList: ['homework help', 'test prep', 'a certificate'],
   },
