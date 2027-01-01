@@ -194,7 +194,7 @@ How old are they?
 
 ## Why Are Manhole Covers Round?
 
-You can probably come up with several answers to this one. But I’ve always thought there’s one *best* answer. Keep going until you find it.
+There are many advantages to a round manhole cover, but one of them is absolutely critical. Which one?
 
 Then see if you can come up with another shape that would work.
 
