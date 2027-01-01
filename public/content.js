@@ -73,7 +73,7 @@ This one is for students who have already written some programs of their own. If
       note: '* Don’t be intimidated by the word “trigonometry”. I didn’t do well in trig in school, and quickly forgot it, but learned to love it through 3D graphics programming.',
       read: [] },
     { id: 'puzzles', slug: 'beyond-brute-force', img: 'euler.svg', title: 'Beyond Brute Force', line: 'Puzzles where trying everything would take the computer a thousand years, but a clever algorithm takes a second.',
-      about: 'The puzzles come from Project Euler, a free collection of problems meant to be solved with a program. Not all of them are about numbers. What makes many of them interesting is that brute force, trying every possibility, is too slow. To get an answer in a reasonable time, you have to find a clever algorithm.',
+      about: 'How many ways can you make change for a dollar? What’s the shortest route through a maze? Can you break a secret code? Some of the puzzles are about numbers, and others are about paths, games or arranging things. They’re easy to describe, and when they’re small, you can solve them with brute force: have the computer try every possibility. Make them bigger, and that could take longer than a lifetime. To get an answer in a reasonable time, you have to spot a pattern or find a clever algorithm.',
       make: ['Solutions you can explain to someone else', 'A journal of what you tried and why', 'A toolkit of your own functions to reuse'],
       meet: ['Breaking a problem into parts', 'When brute force works and when it fails', 'Being stuck, and what to do next'],
       read: [] },
