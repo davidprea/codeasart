@@ -214,3 +214,6 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--sun)}
 .tw-base{fill:#8a5a2b;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.tw-pole{stroke:#8a5a2b;stroke-width:16;stroke-linecap:round}.disk rect{fill:#f0c987;stroke:var(--ink);stroke-width:3}.disk path{stroke:#a9743a;stroke-width:2;stroke-linecap:round}.disk:nth-child(even) rect{fill:#dba55c}.disk{transition:transform .18s}.dragging,.dragging button{cursor:grabbing}.dragging .disk{transition:none}
 .tw-say{font-weight:650;min-height:32px}.tw-count .btn{min-height:44px;width:48px;padding:0;font-size:24px}.tw-size{min-width:70px;text-align:center}.tw-moves{min-width:80px;text-align:center}.tw-best:empty{display:none}
 @media(prefers-reduced-motion:reduce){.disk{transition:none}}
+
+/* the line at the top of the puzzles page */
+.margins>.words:first-child>p:first-child{text-align:center}

@@ -138,13 +138,17 @@ ESSAYS.puzzles = { wide: true, parts: {
   tower: () => `<div class="toybox" id="tower"><p class="soft">Click a pole to pick up its top disk, then click the pole where you want it. Or drag it.</p><div class="tw-stage"><svg viewBox="0 0 900 360" aria-hidden="true"><path class="tw-base" d="M20 330h860v22H20z"/><path class="tw-pole" d="M150 330V96M450 330V96M750 330V96"/><g class="tw-disks"></g></svg>${[0, 1, 2].map(i => `<button type="button" data-pole="${i}"></button>`).join('')}</div><p class="tw-say" role="status"></p><div class="row between"><div class="row tw-count"><button type="button" class="btn line tw-less" aria-label="One disk fewer">−</button><strong class="tw-size" aria-live="polite"></strong><button type="button" class="btn line tw-more" aria-label="One disk more">+</button></div><strong class="tw-moves"></strong><button type="button" class="btn line tw-again">Start over</button></div><p class="soft tw-best"></p></div>`,
   run($) { rows($('.essay-text')); scale($('#scale')); tower($('#tower')); cipher($('#cipher')); },
 }, text: `
+*You only get one chance per puzzle per lifetime.*
+
 When I tell people the riddle about the bear, most of them give up after a few minutes and ask me for the answer. I never tell them.
 
-You only get each puzzle once per lifetime. If I gave you the answer, I’d be robbing you of the joy of solving it yourself. So there are no answers on this page. (Yes, you could look them up. Please don’t.)
+If I gave you the answer, I’d be robbing you of the joy of solving it yourself. So there are no answers on this page. (Yes, you could look them up. Please don’t.)
 
 With the best puzzles, you don’t need anybody to tell you that you’re right. When you know the answer, you *know* you know the answer.
 
 And there’s no time limit. Go off and think about it for as long as you want. Share one with your family over dinner.
+
+Here are some of my favorites, none of which I get credit for creating.
 
 ![A pencil drawing of a bear’s paw print, with five toes and long claws, next to the print of a hiking boot.](images/tracks.webp)
 
@@ -182,7 +186,7 @@ A census taker knocks on a door and asks the woman who answers how many children
 
 “Well, I would tell you what the sum of their ages is, but that wouldn’t be enough information either.”
 
-The census taker is getting exasperated. “Can’t you tell me *anything* else?”
+The census taker, exasperated, asks, “Can’t you tell me *anything* else?”
 
 “My oldest daughter likes horses.”
 
@@ -216,7 +220,11 @@ Click on a letter and type your guess.
 
 In 1883 the French mathematician Édouard Lucas invented a puzzle. There are three poles, and on one of them is a stack of disks, each a different size, with the biggest at the bottom and the smallest on top. Move the whole stack to another pole.
 
-There are two rules. You can only move one disk at a time. And you can never put a disk on top of a smaller one.
+There are two rules:
+
+1. Only one disk at a time can be moved.
+
+2. Disks can only be placed on top of larger disks; a larger disk may never be placed on a smaller one.
 
 Try it here, or with coins and three spots on the table. Start with three, then try four.
 
